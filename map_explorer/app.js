@@ -272,17 +272,36 @@ function toUser(ev) {
 // itself, so e.target never carries __ab / __i / __dc. Resolve the element under the cursor instead,
 // and remember where the pointer went down so a pan release is not mistaken for a click.
 var DOWN_AT = null;
+function isPickable(n) { return n && (n.__dc != null || n.__i != null || n.__ab || n.__gen != null || n.__bus != null); }
 function pick(e) {
   var t = e.target;
-  if (t && (t.__dc != null || t.__i != null || t.__ab)) return t;
+  if (isPickable(t)) return t;
   if (!document.elementsFromPoint) return null;
   var list = document.elementsFromPoint(e.clientX, e.clientY);
+  // prefer a small point marker (plant, substation, facility) over the cell or state under it
+  var fallback = null;
   for (var k = 0; k < list.length; k++) {
     var n = list[k];
-    if (n.__dc != null || n.__i != null || n.__ab) return n;
+    if (n.__dc != null || n.__gen != null || n.__bus != null) return n;
+    if (!fallback && (n.__i != null || n.__ab)) fallback = n;
     if (n === svg) break;
   }
-  return null;
+  return fallback;
+}
+/* hover text for a power plant (national or Ceará table) and for an ONS substation */
+function genTip(G, q) {
+  var t = GEN[G.tech[q]] || {label: G.tech[q]};
+  var mw = G.mw[q] == null ? "—" : fmt(G.mw[q], G.mw[q] < 10 ? 1 : 0) + " MW";
+  return "<b>" + ((G.nm && G.nm[q]) || t.label + " plant") + "</b><span class='k'>" + t.label + " · " + (PLANT_STATUS[G.st[q]] || G.st[q]) + "</span>" +
+         "<br><span class='k'>capacity</span> <span class='mono'>" + mw + "</span>";
+}
+function busTip(i) {
+  var b = N.bus, h = "<b>" + (b.nm && b.nm[i] ? b.nm[i] : "ONS substation") + "</b><span class='k'>" + (b.kv[i] ? b.kv[i] + " kV" : "") + (b.st[i] ? " · " + b.st[i] : "") + "</span>";
+  h += "<br><span class='k'>installed</span> <span class='mono'>" + fmt(b.mw[i], 0) + " MW</span>";
+  if (b.gen) h += " · <span class='k'>generating</span> <span class='mono'>" + fmt(b.gen[i], 0) + " MW</span> · <span class='k'>load</span> <span class='mono'>" + fmt(b.load[i], 0) + " MW</span>";
+  if (b.mix && b.mix[i]) h += "<br><span class='k'>mix (MW)</span> " + b.mix[i];
+  if (b.ag && b.ag[i]) h += "<br><span class='k'>operator</span> " + b.ag[i];
+  return h;
 }
 /* every protected / indigenous boundary under the cursor (a point can sit inside several) */
 function boundariesAt(e) {
@@ -470,6 +489,7 @@ function drawInset() {
 function ceMove(e) {
     var t = pick(e), bs = boundariesAt(e);
     if (t && t.__dc != null) { showTip(e, dcTip(t.__dc)); return; }
+    if (t && t.__gen != null) { showTip(e, genTip(C.gen, t.__gen)); return; }
     if (t && t.__i != null && cellVisible(t.__i)) {
       var i = t.__i;
       showTip(e, "<b>" + (RESULT.isShort[i] ? "Recommended site" : RESULT.isFront[i] ? "On the frontier" : RESULT.isFeas[i] ? "Feasible" : "Excluded") + "</b>" +
@@ -527,7 +547,9 @@ function paintCeara() {
       if (!S.genStatus[g.st[k]]) continue;
       var rr = Math.max(95, Math.min(360, 75 + Math.sqrt(Math.max(g.mw[k], 0)) * 16));
       var col = (GEN[g.tech[k]] || {}).c || css("--outline");
-      OVER.gOv.appendChild(plantMarker(Q(g.lon[k]), R(g.lat[k]), rr, col, g.st[k], 1.3));
+      var cm = plantMarker(Q(g.lon[k]), R(g.lat[k]), rr, col, g.st[k], 1.3);
+      cm.__gen = k; cm.style.pointerEvents = "visible";
+      OVER.gOv.appendChild(cm);
     }
   }
   OVER.gDc.innerHTML = "";
@@ -637,6 +659,8 @@ function drawNational() {
 function natMove(e) {
     var t = pick(e);
     if (t && t.__dc != null) { showTip(e, dcTip(t.__dc)); return; }
+    if (t && t.__gen != null) { showTip(e, genTip(N.gen, t.__gen)); return; }
+    if (t && t.__bus != null) { showTip(e, busTip(t.__bus)); return; }
     if (t && t.__ab) {
       var s = byAb(t.__ab), m = natMetric();
       showTip(e, "<b>" + s.nm + "</b><span class='k'>" + m.name + "</span> <span class='mono'>" + fmt(m.get(s), m.d) + m.unit + "</span><br><span class='k'>rank</span> <span class='mono'>#" + s.rank + "</span> · " + s.tier.split(" - ")[0]);
@@ -686,12 +710,6 @@ function paintNational() {
     NATL.lines.appendChild(mk("path", {d: d230.join(""), fill: "none", stroke: css("--outline"), "stroke-width": .7, "stroke-opacity": .55, "vector-effect": "non-scaling-stroke"}));
     NATL.lines.appendChild(mk("path", {d: d500.join(""), fill: "none", stroke: SEQ[10], "stroke-width": 1.4, "stroke-opacity": .8, "vector-effect": "non-scaling-stroke"}));
   }
-  if (S.natOverlays.buses) {
-    var bb = N.bus, c = "";
-    for (var i = 0; i < bb.lat.length; i++) {
-      NATL.pts.appendChild(mk("circle", {cx: nx(bb.lon[i]).toFixed(0), cy: ny(bb.lat[i]).toFixed(0), r: 42, fill: SEQ[7], "fill-opacity": .55, stroke: "none"}));
-    }
-  }
   if (S.natOverlays.idc) {
     var ic = N.idc;
     for (var j = 0; j < ic.lat.length; j++) {
@@ -703,7 +721,21 @@ function paintNational() {
     for (var q = 0; q < gg.lat.length; q++) {
       if (!S.genStatus[gg.st[q]]) continue;
       var rr2 = Math.max(20, Math.min(190, 14 + Math.sqrt(Math.max(gg.mw[q], 0)) * 4.2));
-      NATL.pts.appendChild(plantMarker(+nx(gg.lon[q]).toFixed(0), +ny(gg.lat[q]).toFixed(0), +rr2.toFixed(0), (GEN[gg.tech[q]] || {}).c || css("--outline"), gg.st[q], 0.7));
+      var pm = plantMarker(+nx(gg.lon[q]).toFixed(0), +ny(gg.lat[q]).toFixed(0), +rr2.toFixed(0), (GEN[gg.tech[q]] || {}).c || css("--outline"), gg.st[q], 0.7);
+      pm.__gen = q; pm.style.pointerEvents = "visible";
+      NATL.pts.appendChild(pm);
+    }
+  }
+  if (S.natOverlays.buses) {
+    // substations sit above the plants so they stay hoverable; radius follows installed MW, and a
+    // transparent stroke widens the hit target without changing the look
+    var bb = N.bus;
+    for (var i = 0; i < bb.lat.length; i++) {
+      var br_ = Math.max(28, Math.min(150, 22 + Math.sqrt(Math.max(bb.mw[i], 0)) * 1.0));
+      var bc = mk("circle", {cx: nx(bb.lon[i]).toFixed(0), cy: ny(bb.lat[i]).toFixed(0), r: br_.toFixed(0), fill: SEQ[7], "fill-opacity": .6,
+                             stroke: "rgba(0,0,0,0)", "stroke-width": 70});
+      bc.__bus = i; bc.style.pointerEvents = "visible";
+      NATL.pts.appendChild(bc);
     }
   }
   NATL.dc.innerHTML = "";
@@ -879,7 +911,7 @@ function renderLeft() {
     go.body.appendChild(check("ovProt", "Protected areas", "Conservation units", S.overlays.protected, function (v) { S.overlays.protected = v; paintCeara(); }));
     go.body.appendChild(check("ovIndi", "Indigenous land", "Demarcated territories", S.overlays.indigenous, function (v) { S.overlays.indigenous = v; paintCeara(); }));
     go.body.appendChild(check("ovBox", "Study box", "75 km × 55 km", S.overlays.box, function (v) { S.overlays.box = v; paintCeara(); }));
-    go.body.appendChild(check("ovGen", "Power plants", "Colored by generation type", S.overlays.gen, function (v) { S.overlays.gen = v; paintCeara(); renderRight(); renderLeft(); }));
+    go.body.appendChild(check("ovGen", "Power plants", "Colored by generation type · hover for name and MW", S.overlays.gen, function (v) { S.overlays.gen = v; paintCeara(); renderRight(); renderLeft(); }));
     go.body.appendChild(subgroup(S.overlays.gen, statusChecks("ovGenSt", S.genStatus, function () { paintCeara(); renderRight(); })));
     go.body.appendChild(check("ovDc", "Data centers — curated list", "Facilities with status, MW and case files", S.overlays.dc, function (v) { S.overlays.dc = v; paintCeara(); renderRight(); renderLeft(); }));
     go.body.appendChild(subgroup(S.overlays.dc, statusChecks("ovDcSt", S.dcStatus, function () { paintCeara(); renderRight(); })));
@@ -916,10 +948,10 @@ function renderLeft() {
     var gnoS = section("natOverlays", "Overlays", nOn + " of " + Object.keys(S.natOverlays).length + " on");
     var gno = gnoS.body;
     gno.appendChild(check("nGrid", "Transmission network", "1,838 ONS lines", S.natOverlays.grid, function (v) { S.natOverlays.grid = v; paintNational(); renderRight(); }));
-    gno.appendChild(check("nBus", "Substations", "1,705 ONS buses", S.natOverlays.buses, function (v) { S.natOverlays.buses = v; paintNational(); renderRight(); }));
+    gno.appendChild(check("nBus", "Substations", "1,705 ONS buses · hover for installed, generating and load MW", S.natOverlays.buses, function (v) { S.natOverlays.buses = v; paintNational(); renderRight(); }));
     gno.appendChild(check("nDc", "Data centers — curated list", (N.dc ? N.dc.nm.length : 0) + " facilities with status, MW and cooling notes", S.natOverlays.dc, function (v) { S.natOverlays.dc = v; paintNational(); renderRight(); renderLeft(); }));
     gno.appendChild(subgroup(S.natOverlays.dc, statusChecks("nDcSt", S.dcStatus, function () { paintNational(); renderRight(); })));
-    gno.appendChild(check("nGen", "Power plants", "Colored by generation type", S.natOverlays.gen, function (v) { S.natOverlays.gen = v; paintNational(); renderRight(); renderLeft(); }));
+    gno.appendChild(check("nGen", "Power plants", "Colored by generation type · hover for name and MW", S.natOverlays.gen, function (v) { S.natOverlays.gen = v; paintNational(); renderRight(); renderLeft(); }));
     gno.appendChild(subgroup(S.natOverlays.gen, statusChecks("nGenSt", S.genStatus, function () { paintNational(); renderRight(); })));
     gno.appendChild(check("nIdc", "Fiber anchors · PeeringDB + OSM", "The 336 points the model measures distance to", S.natOverlays.idc, function (v) { S.natOverlays.idc = v; paintNational(); renderRight(); }));
     gno.appendChild(check("nProt", "Protected areas", "Largest conservation units", S.natOverlays.protected, function (v) { S.natOverlays.protected = v; paintNational(); renderRight(); }));
@@ -1102,7 +1134,7 @@ function renderRight() {
     var vals = N.states.map(m.get);
     n1.appendChild(rampLegend(m.ramp, Math.min.apply(null, vals), Math.max.apply(null, vals), m.d, m.unit));
     if (S.natOverlays.grid) { n1.appendChild(sw(SEQ[10], "Transmission line, 440 kV and above")); n1.appendChild(sw(css("--outline"), "Transmission line, below 440 kV")); }
-    if (S.natOverlays.buses) n1.appendChild(sw(SEQ[7], "ONS substation"));
+    if (S.natOverlays.buses) n1.appendChild(sw(SEQ[7], "ONS substation · size follows installed MW · hover for details"));
     if (S.natOverlays.idc) n1.appendChild(sw(CAT.orange, "Fiber anchor (PeeringDB / OSM)"));
     if (S.natOverlays.dc && N.dc) {
       var ndt = statusTally(N.dc.status);

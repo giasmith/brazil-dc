@@ -150,6 +150,9 @@ def num(v, d=None):
 
 buses = read_csv(f"{UP}/clean_data/ons_official_grid/ons_official_grid_buses.csv")
 bus_idx, blat, blon, bkv, bmw, bst = {}, [], [], [], [], []
+bnm, bag, bgen, bload, bmix = [], [], [], [], []   # hover data: substation, operator, generation / load MW, technology mix
+BUS_TECHS = [("hydropower", "hydro"), ("wind", "wind"), ("solar", "solar"), ("oil_gas", "oil & gas"), ("bioenergy", "bio"),
+             ("coal", "coal"), ("nuclear", "nuclear"), ("other_thermal", "other thermal"), ("other", "other")]
 for b in buses:
     la, lo = num(b["latitude"]), num(b["longitude"])
     if la is None or lo is None:
@@ -159,6 +162,12 @@ for b in buses:
     bkv.append(num(b["voltage_kv"], 0) or 0)
     bmw.append(num(b["installed_mw"], 0) or 0)
     bst.append(b.get("id_estado") or "")
+    bnm.append((b.get("nom_subestacao") or b.get("substation_norm") or "").strip().title())
+    bag.append((b.get("nom_agente_principal") or "").strip())
+    bgen.append(round(num(b.get("generation_mw"), 0) or 0, 1))
+    bload.append(round(num(b.get("load_mw"), 0) or 0, 1))
+    parts = sorted(((num(b.get(k), 0) or 0, lab) for k, lab in BUS_TECHS), reverse=True)
+    bmix.append("; ".join(f"{lab} {mw:,.0f}" for mw, lab in parts if mw >= 1)[:120])
 print("buses:", len(blat))
 
 branches = read_csv(f"{UP}/clean_data/ons_official_grid/ons_official_grid_branches.csv")
@@ -217,7 +226,7 @@ national = {
     "outline": json.load(open(f"{OUT}/data/brazil_states.json")),
     "protected": json.load(open(f"{OUT}/data/protected_national.json")),
     "indigenous": json.load(open(f"{OUT}/data/indigenous_national.json")),
-    "bus": {"lat": blat, "lon": blon, "kv": bkv, "mw": bmw, "st": bst},
+    "bus": {"lat": blat, "lon": blon, "kv": bkv, "mw": bmw, "st": bst, "nm": bnm, "ag": bag, "gen": bgen, "load": bload, "mix": bmix},
     "branch": br,
     "idc": {"lat": ilat, "lon": ilon, "nm": iname, "city": icity, "st": istate, "src": isrc},
 }
@@ -255,7 +264,7 @@ BX0 = min(p[0] for p in box_xy); BX1 = max(p[0] for p in box_xy)
 BY0 = min(p[1] for p in box_xy); BY1 = max(p[1] for p in box_xy)
 PAD = 0.04
 
-nat_gen = {"lat": [], "lon": [], "tech": [], "mw": [], "st": []}
+nat_gen = {"lat": [], "lon": [], "tech": [], "mw": [], "st": [], "nm": []}
 ce_gen = {"lat": [], "lon": [], "tech": [], "mw": [], "st": [], "nm": []}
 NAT_MIN_MW = 5.0
 
@@ -282,15 +291,15 @@ for fname, tech, capcol, ccols in GEN_FILES:
             status = gen_status(row.get("status"))
             if status is None:
                 continue
+            nm = ""
+            for c in NAME_COLS:
+                if row.get(c):
+                    nm = str(row[c])[:44]; break
             if mw >= NAT_MIN_MW:
                 nat_gen["lat"].append(round(la, 3)); nat_gen["lon"].append(round(lo, 3))
                 nat_gen["tech"].append(tech); nat_gen["mw"].append(round(mw, 1))
-                nat_gen["st"].append(status)
+                nat_gen["st"].append(status); nat_gen["nm"].append(nm)
             if BX0 - PAD <= lo <= BX1 + PAD and BY0 - PAD <= la <= BY1 + PAD:
-                nm = ""
-                for c in NAME_COLS:
-                    if row.get(c):
-                        nm = str(row[c])[:44]; break
                 ce_gen["lat"].append(round(la, 5)); ce_gen["lon"].append(round(lo, 5))
                 ce_gen["tech"].append(tech); ce_gen["mw"].append(round(mw, 1))
                 ce_gen["st"].append(status); ce_gen["nm"].append(nm)
