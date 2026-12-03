@@ -24,6 +24,9 @@ dependencies:
   - tifffile==2026.9.20
   - pillow
   - openpyxl==3.1.5
+  # incentive-feasibility framework (analysis/incentive_feasibility)
+  - h3-py==4.5.1
+  - pyarrow>=20
   # poster kit (agu26/poster): build and its 33 tests
   - python-pptx==1.0.2
   - pdfplumber==0.11.10

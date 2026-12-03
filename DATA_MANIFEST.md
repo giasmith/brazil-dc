@@ -72,3 +72,26 @@ figures `fig_nat_*.png`. Frozen copies for validation: `expected/`. Validation o
 Restricted or third-party material stays out of git (`.gitignore`): `/papers/`, `/gov_docs/` (PDFs not ours to
 redistribute), `/CoLab_budget/`, `.env`, Earth Engine credentials (`~/.config/earthengine/credentials`), and the
 large data above.
+
+## 7. Incentive–feasibility framework inputs (in git, `analysis/incentive_feasibility/inputs/`, made 2026-12-03)
+
+Made once by `inputs/make_inputs.py` (its docstring lists every raw file and processing step). Small enough to commit;
+together with the AGU folder's basins, GLDAS trend and placed inventory, they rebuild `cells_r*.parquet` anywhere.
+
+| File | Content | Source, licence |
+|---|---|---|
+| `indigenous_lands_2025.parquet` | 637 Indigenous lands, FUNAI phase and legal tier 1–3 | geobr (IPEA) `indigenouslands_2025`, from FUNAI |
+| `quilombolalands_202605.parquet` | 433 quilombola territories, INCRA stage | geobr `quilombolalands_202605`, from INCRA |
+| `conservation_units_202503.parquet` | 3,001 conservation units, class strict / sustainable / APA / RPPN, schematic flag | geobr `conservationunits_202503`, from MMA CNUC |
+| `biomes_2025.parquet`, `amazonialegal_2024.parquet` | biomes, Legal Amazon | geobr, from IBGE |
+| `renewables_gem.csv` | operating or under-construction solar, wind, hydro, bioenergy units: kind, status, MW, lat/lon | Global Energy Monitor trackers, CC BY 4.0 |
+| `substations_ons.csv` | ONS substations, highest voltage, lat/lon | ONS open data (clean_data/ons_official_grid) |
+| `ix_peeringdb.csv` | 54 internet exchanges in Brazil placed at their city's municipality point | PeeringDB API `ix?country=BR`, 2026-12-03 |
+| `slope_gmted_0p02.tif` | mean slope (deg) and share ≤ 5°, 0.02° grid | Earth Engine, USGS GMTED2010 |
+| `mapbiomas2024_frac_0p02.tif` | developable and native-vegetation shares, 0.02° grid | Earth Engine, MapBiomas Collection 10 (2024), CC BY 4.0 |
+| `chirps_cv_1994_2023_0p05.tif` | CV and mean of annual rainfall 1994–2023, 0.05° grid | Earth Engine, CHIRPS pentad (UCSB-CHG), public domain |
+
+`cells_r6.parquet` (in the folder above, ~28 MB) is the built table at H3 resolution 6. Resolution 7 (~1.6 million cells)
+is built on the HPC with `build_cells.py --res 7` and is not committed.
+Known data limits: the conservation-unit layer has no buffer-zone polygons; only 6 Indigenous lands are "em estudo";
+ocean pixels in the slope raster read as flat (affects coastal cells slightly).

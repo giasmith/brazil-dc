@@ -137,3 +137,16 @@ helpers (`caption`, `figure`, `numbered`, `table_auto`).
   119-row file in `inventory_updates/`, copy `brazil_territorial_layers.gpkg` into its `clean_data/`, put
   `peeringdb_br_classified_2026-12-02.csv` into a work folder as `pdb_br_classified.csv`, then
   `python scripts/update_dc_inventory_2026_12.py <root> <work> <out>` and diff `<out>` with the committed files.
+
+## 9. Tonight's plan (2026-12-03, Gia): AGU check first, then the framework sweep
+
+1. `sbatch -A <alloc> hpc/slurm/validate_agu.slurm` → expect 0 FAIL, 1 WARN (section 3).
+2. `bash hpc/run_framework.sh <alloc> quick` → a 2-config smoke test of the incentive-feasibility framework; read its
+   `REPORT.md`.
+3. `bash hpc/run_framework.sh <alloc>` → the full sweep (50 array tasks + summary). Read `REPORT.md`, look at
+   `baseline_robust_top_decile.png`, and report to Gia: share of attractive land removed by water and by rights rules,
+   Spearman/Jaccard T vs R, held-out CV metrics T vs R, the ReData-nudge effect on sensitive land, and which settings
+   move the results most (`summary_by_setting.csv`).
+4. Optional, if the sweep is done early: `python analysis/incentive_feasibility/build_cells.py --res 7` as a batch job
+   (about 1.6 million cells), then set `RES = 7` in `run_sweep.py` and re-run as a grain check.
+The framework's settings are provisional (folder README, "Provisional choices"); report results as a first pass.
