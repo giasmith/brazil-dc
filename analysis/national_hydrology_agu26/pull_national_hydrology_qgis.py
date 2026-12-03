@@ -67,7 +67,8 @@ def step_sites():
     """Place inventory rows: parsed coordinates, else municipality point-on-surface; state/region-only rows skipped."""
     rows = list(csv.DictReader(open(INVENTORY, encoding="utf-8-sig")))
     pat = re.compile(r'\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)')
-    T = ogr.Open(TERRITORIAL).GetLayerByName("all_layers")
+    TD = ogr.Open(TERRITORIAL)            # keep the dataset referenced: a chained ogr.Open(...).GetLayerByName(...)
+    T = TD.GetLayerByName("all_layers")   # returns a dead layer under GDAL 3.13 (found 2026-12-03)
     T.SetAttributeFilter("source_layer = 'municipalities'")
     muni = {(fold(f.GetField("name_muni")), f.GetField("abbrev_state")): f.GetGeometryRef().PointOnSurface() for f in T}
     placed, skipped = [], []
@@ -138,7 +139,8 @@ def step_microbasins(budget_s=95):
 
 def ugrh_fc():
     import ee
-    lyr = ogr.Open(WATER).GetLayerByName("surface_water_balance_ugrh_2020")
+    W = ogr.Open(WATER)                   # keep the dataset referenced (see step_sites)
+    lyr = W.GetLayerByName("surface_water_balance_ugrh_2020")
     return ee.FeatureCollection([{"type": "Feature", "geometry": json.loads(f.GetGeometryRef().SimplifyPreserveTopology(0.01).ExportToJson()),
                                   "properties": {"cdugf": int(f.GetField("cdugf"))}} for f in lyr])
 
