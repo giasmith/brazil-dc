@@ -24,6 +24,10 @@ Every number on the poster is reproduced by one script from committed inputs, an
 - NEAR_MAX sensitivity (0 to 0.02°) run: `validation/2026-12-03_near_max_sensitivity.csv`. The share of covered sites
   at ≥ 30 % of Q95 stays 63–65 %.
 - Poster draft 5 rebuilt from the branch: same text as the committed .pptx; 33/33 kit tests pass.
+- Re-pull check in QGIS on the Mac from the pushed branch (`validation/2026-12-03_mac_qgis_repull_check.md`):
+  steps `sites` and `export` byte-identical; ANA catchment values at all 164 sites identical; GRACE series identical
+  (15,232 rows); GLDAS identical for the 24 months re-pulled. The check found and fixed a GDAL 3.13 bug (chained
+  `ogr.Open(...).GetLayerByName(...)` returns a dead layer) that was already in the Mac copy of the script.
 
 ## 3. What to do next, in order (validation before 6 Dec)
 
@@ -32,8 +36,8 @@ Every number on the poster is reproduced by one script from committed inputs, an
    with unchanged inputs means a software difference: record versions (`environment/VERSIONS_RECORDED.md`) and diff.
 2. **NEAR_MAX sensitivity on Rivanna** (`hpc/slurm/near_max_sensitivity.slurm` + `hpc/summarize_sensitivity.py`) and
    compare with the committed CSV.
-3. **Independent re-pull of the catchment balance** (`hpc/slurm/repull_microbasins.slurm`): checks that ANA's file
-   still gives the committed values at all 164 sites. Test outbound HTTPS from a compute node first.
+3. **Independent re-pull of the catchment balance** (`hpc/slurm/repull_microbasins.slurm`): already identical on
+   the Mac on 2026-12-03; repeat on Rivanna only if time allows. Test outbound HTTPS from a compute node first.
 4. **Optional: independent Earth Engine re-pull** (`hpc/slurm/repull_earth_engine.slurm`), only if Gia authenticates
    Earth Engine on Rivanna herself. Then run the validator with `--inputs <re-pull folder>` (expect input WARNs; any
    number that moves is a finding to report, not to "fix").
@@ -63,6 +67,9 @@ write it up with the evidence and let her choose.
 - `headline_numbers.json` → `redata.median_cap_pct_q95` is 0.078; the poster prints 0.08 (2 dp).
 - `pull_national_hydrology_qgis.py` keeps its name for continuity with the Mac, but needs only GDAL + earthengine-api.
   Run with no `__file__` (exec in QGIS), it behaves exactly as on 2026-12-03.
+- In the exec globals, `"STEPS": []` is falsy and runs **all** steps (original behaviour). Name the steps.
+- Keep GDAL datasets referenced (`ds = ogr.Open(p); lyr = ds.GetLayerByName(n)`); a chained call gives a dead
+  layer under GDAL 3.13.
 - pandas 3 uses a string dtype where `NaN != NaN` after `astype(str)`; compare text columns with explicit `<NA>`.
 
 ## 5. Earth Engine on Rivanna (only for step 3.4)
