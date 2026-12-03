@@ -15,7 +15,7 @@
 #SBATCH --mem=4G
 #SBATCH --time=03:00:00
 #SBATCH --output=slurm-%x-%j.out
-set -euo pipefail
+set -eo pipefail   # not -u: conda's activate scripts read unset variables and would abort under set -u
 cd "${SLURM_SUBMIT_DIR:-.}"
 source hpc/config.local.sh 2>/dev/null || source hpc/config.example.sh
 module purge && module load miniforge

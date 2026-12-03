@@ -2,7 +2,7 @@
 # One-time setup on UVA Rivanna/Afton, run on a login node (conda solves need network; login nodes have it).
 #   bash hpc/setup_env.sh            # analysis env only (enough to validate the poster numbers)
 #   bash hpc/setup_env.sh --pull     # also the re-pull env (GDAL + earthengine-api)
-set -euo pipefail
+set -eo pipefail   # not -u: conda's activate scripts read unset variables and would abort under set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/config.local.sh" 2>/dev/null || source "$HERE/config.example.sh"
 
@@ -17,10 +17,12 @@ if [ "${1:-}" = "--pull" ] && [ ! -d "$AGU_PULL_ENV" ]; then
 fi
 
 source activate "$AGU_ENV"
+# An env built before 2026-12-03 evening lacks the framework's packages; add them (setup is otherwise skipped).
+python -c "import h3, pyarrow" 2>/dev/null || conda install -y -p "$AGU_ENV" -c conda-forge "h3-py=4.5.1" "pyarrow>=20"
 python - <<'EOF'
 import importlib.metadata as md, sys
 print("python", sys.version.split()[0])
-for p in ["numpy", "pandas", "matplotlib", "geopandas", "shapely", "pyproj", "pyogrio", "tifffile", "python-pptx", "pytest"]:
+for p in ["numpy", "pandas", "matplotlib", "geopandas", "shapely", "pyproj", "pyogrio", "tifffile", "h3", "pyarrow", "python-pptx", "pytest"]:
     print(f"  {p:12} {md.version(p)}")
 EOF
 echo "analysis env ready: source activate $AGU_ENV"

@@ -27,6 +27,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -274,7 +275,8 @@ def main():
     if not a.skip_run:
         cmd = [sys.executable, str(HERE / "national_hydrology_figures.py"), "--inputs", str(inp), "--out", str(run),
                "--inventory", str(a.inventory)]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        env = dict(os.environ, PROJ_NETWORK="OFF")  # committed values were made with PROJ's network off (see VERSIONS_RECORDED.md)
+        r = subprocess.run(cmd, capture_output=True, text=True, env=env)
         (run / "figures_stdout.txt").write_text(r.stdout + "\n--- stderr ---\n" + r.stderr)
         if r.returncode:
             log("FAIL", "run", f"national_hydrology_figures.py exited {r.returncode}; see figures_stdout.txt")

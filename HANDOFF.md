@@ -150,3 +150,22 @@ helpers (`caption`, `figure`, `numbered`, `table_auto`).
 4. Optional, if the sweep is done early: `python analysis/incentive_feasibility/build_cells.py --res 7` as a batch job
    (about 1.6 million cells), then set `RES = 7` in `run_sweep.py` and re-run as a grain check.
 The framework's settings are provisional (folder README, "Provisional choices"); report results as a first pass.
+
+## 10. Troubleshooting on Rivanna (added 2026-12-03, after the first runs)
+
+- **Validator FAILs only on `area_km2` (~1e-5 relative), every headline number fine:** conda's PROJ activation set
+  `PROJ_NETWORK=ON` (no `proj-data`), which changes the SAD69 datum shift for basin areas. The Slurm scripts and the
+  validator now set `PROJ_NETWORK=OFF`, which reproduces the committed areas exactly (Rivanna job 23866269 diagnosis).
+  Interactive runs: `export PROJ_NETWORK=OFF` after `source activate`.
+- **A job fails in seconds right after `source activate`:** the scripts used `set -u`, which conda's activation scripts
+  trip. Fixed in commit "Slurm fixes" (all scripts now `set -eo pipefail`). `git pull` and resubmit.
+- **`ModuleNotFoundError: h3` or `pyarrow`:** the env predates the framework. `bash hpc/setup_env.sh` now adds them to an
+  existing env (or: `conda install -p $AGU_ENV -c conda-forge h3-py=4.5.1 "pyarrow>=20"`).
+- **Framework summary job stuck in `PD (DependencyNeverSatisfied)`:** a sweep task failed. `scancel <summary id>`,
+  read `$BRAZIL_SCRATCH/logs/ifg-sweep-<job>_<task>.out`, fix, and run `bash hpc/run_framework.sh <alloc> quick` again.
+- The framework jobs are now ordinary bash job scripts (`hpc/slurm/framework_sweep.slurm`, `framework_summary.slurm`),
+  not `sbatch --wrap` one-liners (which run under /bin/sh, where `module` and `source activate` are unreliable).
+- Reservoir-reach WARN: explained by ANA's NT 75/2020 (CLAUDE.md, outstanding question 1). No STORM run needed.
+- Save a clean validation report (0 FAIL) as `analysis/national_hydrology_agu26/validation/2026-12-03_rivanna_<jobid>_report.md`
+  and commit it; a report from a run that died early is not worth keeping. `git pull` before committing.
+

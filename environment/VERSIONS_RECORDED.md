@@ -37,3 +37,13 @@ interpreters, not copied from a lock file.
 
 The repo's `pyproject.toml` and `uv.lock` (on `main`) describe the older Ceará pipeline's environment (Python >= 3.12) and
 were not used for the AGU analysis.
+
+## Environment setting that matters: `PROJ_NETWORK`
+
+The committed AGU outputs were made with PROJ's network access **off** (the default outside conda). On Rivanna
+(PROJ 9.9.0), conda's PROJ activation script sets `PROJ_NETWORK=ON` because `proj-data` is not installed; PROJ then
+downloads a datum grid for the SAD69-based `ESRI:102033` projection used for basin areas, and `area_km2` moves by up to
+5.7e-5 (8.8 km²). No headline number, flag or figure changes (the nearest basin is 6,928 km² from the 150,000 km² GRACE
+threshold), but the validator's 1e-9 table tolerance fails. The Slurm scripts and the validator therefore set
+`PROJ_NETWORK=OFF`; with it, PROJ 9.9.0 reproduces the committed areas to 2e-16 (checked on Rivanna, 2026-12-03).
+
