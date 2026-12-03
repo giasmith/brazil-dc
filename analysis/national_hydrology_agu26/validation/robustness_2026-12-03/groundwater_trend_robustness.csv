@@ -1,0 +1,513 @@
+check,cdugf,months,gws_trend_mm_yr,se,sig_decline,nmugf,gws_sig_decline,sites
+poster: AR(1) n_eff,1,260,-0.011473013304289634,2.431576648246879,False,Lagoa Mirim/Chuí,False,0
+poster: AR(1) n_eff,2,260,-0.3019856770291073,2.398162552290284,False,Uruguai,False,2
+poster: AR(1) n_eff,3,260,2.9900542904576244,1.796235755212152,False,Mampituba,False,0
+poster: AR(1) n_eff,4,260,0.13877041363064205,1.4621169439143034,False,Iguaçu,False,7
+poster: AR(1) n_eff,5,260,2.4168483104759786,0.8347099991099779,False,Bacias Interestaduais do Litoral SC/PR,False,0
+poster: AR(1) n_eff,6,260,1.3612889871640277,1.3005637963587948,False,Ribeira do Iguape,False,0
+poster: AR(1) n_eff,7,260,-3.4028872985682868,5.127718027754348,False,Paraná,False,68
+poster: AR(1) n_eff,8,260,-1.8004451627407139,3.0385481402524785,False,Paranapanema,False,3
+poster: AR(1) n_eff,9,260,-6.273199048917785,2.2478903925645666,True,PCJ,True,23
+poster: AR(1) n_eff,10,260,-3.6461495238532904,1.965661007577676,False,Paraíba do Sul,False,3
+poster: AR(1) n_eff,11,260,-0.2041840197477723,1.850078877500486,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+poster: AR(1) n_eff,12,260,-10.259701347228278,2.6163229247576294,True,Grande,True,3
+poster: AR(1) n_eff,13,260,-4.189584481862487,2.5820677066523663,False,Itabapoana,False,0
+poster: AR(1) n_eff,14,260,-3.322808865484772,4.771799818611551,False,Paraguai,False,2
+poster: AR(1) n_eff,15,260,-12.424235738662722,2.149058993694162,True,Paranaíba,True,13
+poster: AR(1) n_eff,16,260,-8.803183223505988,2.9797434433366257,True,Doce,True,0
+poster: AR(1) n_eff,17,260,-7.7732405977859855,3.1093700673411293,True,São Mateus,True,0
+poster: AR(1) n_eff,18,260,-5.707739160656668,2.4338494946487734,True,Itaúnas/Riacho Doce,True,0
+poster: AR(1) n_eff,19,260,-8.070113648362309,3.3543556372895633,True,Mucuri,True,0
+poster: AR(1) n_eff,20,260,-9.542846698891612,2.9266156432637502,True,Jequitinhonha,True,0
+poster: AR(1) n_eff,21,260,-5.0624300969781775,2.7382969182370305,False,Bacias Interestaduais do Litoral BA/MG,False,1
+poster: AR(1) n_eff,22,260,-10.681908897788702,2.834346784334705,True,Verde Grande,True,0
+poster: AR(1) n_eff,23,260,-5.362453119639762,2.669135111813387,True,Pardo,True,0
+poster: AR(1) n_eff,24,260,-2.6570024248473643,2.326696935563708,False,Real,False,0
+poster: AR(1) n_eff,25,260,-2.461618893616748,2.1943072446760374,False,Vaza-Barris,False,0
+poster: AR(1) n_eff,26,260,-2.1411258510273945,1.6152001369787354,False,Sergipe,False,1
+poster: AR(1) n_eff,27,260,-7.7420862328048,2.777043303895728,True,São Francisco,True,6
+poster: AR(1) n_eff,28,260,-0.1891706023286418,1.8242017896732268,False,Mundaú/Paraíba,False,1
+poster: AR(1) n_eff,29,260,-0.49455135688994684,2.111694901853342,False,Bacias Interestaduais do Litoral AL/PE,False,0
+poster: AR(1) n_eff,30,260,-2.8128283553880884,1.6593748273989102,False,Bacias Interestaduais do Litoral PE/PB,False,0
+poster: AR(1) n_eff,31,260,-2.764664727056924,1.961676170382203,False,Bacias Interestaduais do Litoral PB/RN,False,0
+poster: AR(1) n_eff,32,260,-0.684135620066508,2.177551143120964,False,Piancó-Piranhas-Açu,False,0
+poster: AR(1) n_eff,33,260,0.3275762512018511,2.2313287209301915,False,Córrego da Mata,False,0
+poster: AR(1) n_eff,34,260,-0.02492321116959289,4.039094710777844,False,Parnaíba,False,2
+poster: AR(1) n_eff,35,260,0.6262333631967136,2.8335665757278723,False,Gurupi,False,0
+poster: AR(1) n_eff,36,260,-0.6371529420564438,1.9641771920885052,False,Oiapoque,False,0
+poster: AR(1) n_eff,37,260,-2.101174249816519,2.4537229740656508,False,Jari,False,0
+poster: AR(1) n_eff,38,260,-6.111197734557035,1.9446520434450343,True,Tocantins-Araguaia,True,2
+poster: AR(1) n_eff,39,260,-6.340038025122619,2.033051749165288,True,Xingu e Interbacias Xingu-Tapajós,True,0
+poster: AR(1) n_eff,40,260,-4.274927334111227,2.3675005580792656,False,Tapajós e Interbacias Tapajós-Madeira,False,0
+poster: AR(1) n_eff,41,260,-4.3018775544254755,3.482804842372056,False,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+poster: AR(1) n_eff,42,260,-5.806893392710342,2.1590952701813086,True,Madeira e Interbacias Madeira-Purus,True,0
+poster: AR(1) n_eff,43,260,-2.9850549528680053,2.8479406613561444,False,Negro,False,1
+poster: AR(1) n_eff,44,260,-6.448791751173343,2.7259431785868316,True,Purus e Interbacias Purus-Juruá,True,0
+poster: AR(1) n_eff,45,260,-5.580393666715756,1.8553419131595086,True,Juruá e Interbacias Juruá-Jutaí,True,0
+poster: AR(1) n_eff,46,260,-3.733317510447436,1.29645568058666,True,Javari e Interbacias Javari-Juruá,True,0
+poster: AR(1) n_eff,47,260,-2.208249795453887,1.1680739330488568,False,Bacias Transf. da Margem Esquerda do Solimões,False,0
+poster: AR(1) n_eff,48,260,-0.10419318112434699,2.072521371540289,False,Bacias Litorâneas Estaduais do RS,False,12
+poster: AR(1) n_eff,49,260,2.6366148585788154,1.0281982478413145,False,Bacias Litorâneas Estaduais de SC,False,6
+poster: AR(1) n_eff,50,260,1.5685297594137257,0.633639691580221,False,Bacias Litorâneas Estaduais do PR,False,0
+poster: AR(1) n_eff,51,260,0.08376087904788225,0.9002052246493525,False,Bacias Litorâneas Estaduais de SP,False,2
+poster: AR(1) n_eff,52,260,-2.3438240150616814,1.9737488209101581,False,Bacias Litorâneas Estaduais do RJ,False,30
+poster: AR(1) n_eff,53,260,-5.328899942230898,2.7721275496810076,False,Bacias Litorâneas Estaduais do ES,False,4
+poster: AR(1) n_eff,54,260,-2.1680683689490516,1.9546890695608248,False,Bacias Litorâneas Estaduais da BA,False,10
+poster: AR(1) n_eff,55,260,-2.196664436640502,1.3896743920901717,False,Bacias Litorâneas Estaduais de SE,False,0
+poster: AR(1) n_eff,56,260,-1.1125025927822083,1.540843549123046,False,Bacias Litorâneas Estaduais de AL,False,1
+poster: AR(1) n_eff,57,260,-1.3369684868619516,1.8024759009284412,False,Bacias Litorâneas Estaduais de PE,False,2
+poster: AR(1) n_eff,58,260,-1.6931976843206253,1.754905406947709,False,Bacias Litorâneas Estaduais da PB,False,3
+poster: AR(1) n_eff,59,260,-1.3305548614436409,1.9893244504345924,False,Bacias Litorâneas Estaduais do RN,False,0
+poster: AR(1) n_eff,60,260,-0.8064621142815418,2.780000463118582,False,Bacias Litorâneas Estaduais do CE,False,22
+poster: AR(1) n_eff,61,260,3.340149794988689,3.6980546968554364,False,Bacias Litorâneas Estaduais do MA,False,0
+poster: AR(1) n_eff,62,260,-2.869369610002477,1.863158739614642,False,Bacias Litorâneas Estaduais do PA,False,0
+poster: AR(1) n_eff,63,260,-3.09817423408926,1.8704793596798523,False,Bacias Litorâneas Estaduais do AP,False,0
+poster: AR(1) n_eff,64,260,-2.677600119806179,3.088875708853424,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"Newey-West, lag 12",1,260,-0.011473013304289634,1.6549191668400856,False,Lagoa Mirim/Chuí,False,0
+"Newey-West, lag 12",2,260,-0.3019856770291073,1.3431632103213753,False,Uruguai,False,2
+"Newey-West, lag 12",3,260,2.9900542904576244,1.1300331956812255,False,Mampituba,False,0
+"Newey-West, lag 12",4,260,0.13877041363064205,0.9502038242234173,False,Iguaçu,False,7
+"Newey-West, lag 12",5,260,2.4168483104759786,0.5251355095500276,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"Newey-West, lag 12",6,260,1.3612889871640277,0.9151468992611209,False,Ribeira do Iguape,False,0
+"Newey-West, lag 12",7,260,-3.4028872985682868,2.444292558746454,False,Paraná,False,68
+"Newey-West, lag 12",8,260,-1.8004451627407139,1.5675575725143507,False,Paranapanema,False,3
+"Newey-West, lag 12",9,260,-6.273199048917785,1.270325682681795,True,PCJ,True,23
+"Newey-West, lag 12",10,260,-3.6461495238532904,1.2639059429261001,True,Paraíba do Sul,False,3
+"Newey-West, lag 12",11,260,-0.2041840197477723,1.1409429917295237,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"Newey-West, lag 12",12,260,-10.259701347228278,1.386013194416531,True,Grande,True,3
+"Newey-West, lag 12",13,260,-4.189584481862487,1.6599746172324372,True,Itabapoana,False,0
+"Newey-West, lag 12",14,260,-3.322808865484772,2.6957478888235005,False,Paraguai,False,2
+"Newey-West, lag 12",15,260,-12.424235738662722,1.32952136013015,True,Paranaíba,True,13
+"Newey-West, lag 12",16,260,-8.803183223505988,1.923423190958569,True,Doce,True,0
+"Newey-West, lag 12",17,260,-7.7732405977859855,2.1562725647242185,True,São Mateus,True,0
+"Newey-West, lag 12",18,260,-5.707739160656668,1.8619761725006898,True,Itaúnas/Riacho Doce,True,0
+"Newey-West, lag 12",19,260,-8.070113648362309,2.3694515730725025,True,Mucuri,True,0
+"Newey-West, lag 12",20,260,-9.542846698891612,2.1383806435843633,True,Jequitinhonha,True,0
+"Newey-West, lag 12",21,260,-5.0624300969781775,2.0686779945282994,True,Bacias Interestaduais do Litoral BA/MG,False,1
+"Newey-West, lag 12",22,260,-10.681908897788702,2.0629224639762738,True,Verde Grande,True,0
+"Newey-West, lag 12",23,260,-5.362453119639762,1.9037552132208568,True,Pardo,True,0
+"Newey-West, lag 12",24,260,-2.6570024248473643,1.2490284717792255,True,Real,False,0
+"Newey-West, lag 12",25,260,-2.461618893616748,1.2297685373982579,True,Vaza-Barris,False,0
+"Newey-West, lag 12",26,260,-2.1411258510273945,0.9469164747413431,True,Sergipe,False,1
+"Newey-West, lag 12",27,260,-7.7420862328048,1.7860861351152657,True,São Francisco,True,6
+"Newey-West, lag 12",28,260,-0.1891706023286418,1.0575828073760356,False,Mundaú/Paraíba,False,1
+"Newey-West, lag 12",29,260,-0.49455135688994684,1.3159360307403136,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"Newey-West, lag 12",30,260,-2.8128283553880884,1.0248832735573208,True,Bacias Interestaduais do Litoral PE/PB,False,0
+"Newey-West, lag 12",31,260,-2.764664727056924,0.9606629436057975,True,Bacias Interestaduais do Litoral PB/RN,False,0
+"Newey-West, lag 12",32,260,-0.684135620066508,0.982174688892703,False,Piancó-Piranhas-Açu,False,0
+"Newey-West, lag 12",33,260,0.3275762512018511,1.0156331229702018,False,Córrego da Mata,False,0
+"Newey-West, lag 12",34,260,-0.02492321116959289,1.8601324728884507,False,Parnaíba,False,2
+"Newey-West, lag 12",35,260,0.6262333631967136,2.0492694010911867,False,Gurupi,False,0
+"Newey-West, lag 12",36,260,-0.6371529420564438,1.5456154083263418,False,Oiapoque,False,0
+"Newey-West, lag 12",37,260,-2.101174249816519,1.639948289742826,False,Jari,False,0
+"Newey-West, lag 12",38,260,-6.111197734557035,1.129625443476616,True,Tocantins-Araguaia,True,2
+"Newey-West, lag 12",39,260,-6.340038025122619,1.1286624643027685,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"Newey-West, lag 12",40,260,-4.274927334111227,1.4689419178637568,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"Newey-West, lag 12",41,260,-4.3018775544254755,2.2216446592191845,False,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"Newey-West, lag 12",42,260,-5.806893392710342,1.2057822919000991,True,Madeira e Interbacias Madeira-Purus,True,0
+"Newey-West, lag 12",43,260,-2.9850549528680053,1.779019135392065,False,Negro,False,1
+"Newey-West, lag 12",44,260,-6.448791751173343,1.5794904929404785,True,Purus e Interbacias Purus-Juruá,True,0
+"Newey-West, lag 12",45,260,-5.580393666715756,1.0574364242419076,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"Newey-West, lag 12",46,260,-3.733317510447436,0.8292895288933256,True,Javari e Interbacias Javari-Juruá,True,0
+"Newey-West, lag 12",47,260,-2.208249795453887,0.9003663516636208,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"Newey-West, lag 12",48,260,-0.10419318112434699,1.2511218377208475,False,Bacias Litorâneas Estaduais do RS,False,12
+"Newey-West, lag 12",49,260,2.6366148585788154,0.6297519592005504,False,Bacias Litorâneas Estaduais de SC,False,6
+"Newey-West, lag 12",50,260,1.5685297594137257,0.45367945740616583,False,Bacias Litorâneas Estaduais do PR,False,0
+"Newey-West, lag 12",51,260,0.08376087904788225,0.7484497179311131,False,Bacias Litorâneas Estaduais de SP,False,2
+"Newey-West, lag 12",52,260,-2.3438240150616814,1.222274337071096,False,Bacias Litorâneas Estaduais do RJ,False,30
+"Newey-West, lag 12",53,260,-5.328899942230898,1.839494441665273,True,Bacias Litorâneas Estaduais do ES,False,4
+"Newey-West, lag 12",54,260,-2.1680683689490516,1.239084376093659,False,Bacias Litorâneas Estaduais da BA,False,10
+"Newey-West, lag 12",55,260,-2.196664436640502,0.9493069998204766,True,Bacias Litorâneas Estaduais de SE,False,0
+"Newey-West, lag 12",56,260,-1.1125025927822083,0.9990886454117205,False,Bacias Litorâneas Estaduais de AL,False,1
+"Newey-West, lag 12",57,260,-1.3369684868619516,1.0933001949028573,False,Bacias Litorâneas Estaduais de PE,False,2
+"Newey-West, lag 12",58,260,-1.6931976843206253,0.8572071392269612,False,Bacias Litorâneas Estaduais da PB,False,3
+"Newey-West, lag 12",59,260,-1.3305548614436409,0.8714647802920429,False,Bacias Litorâneas Estaduais do RN,False,0
+"Newey-West, lag 12",60,260,-0.8064621142815418,1.1186236342370923,False,Bacias Litorâneas Estaduais do CE,False,22
+"Newey-West, lag 12",61,260,3.340149794988689,1.8223597576597557,False,Bacias Litorâneas Estaduais do MA,False,0
+"Newey-West, lag 12",62,260,-2.869369610002477,1.3828139191089746,True,Bacias Litorâneas Estaduais do PA,False,0
+"Newey-West, lag 12",63,260,-3.09817423408926,1.4108745303343513,True,Bacias Litorâneas Estaduais do AP,False,0
+"Newey-West, lag 12",64,260,-2.677600119806179,1.9917944325470724,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"Newey-West, lag 24",1,260,-0.011473013304289634,1.658792889748524,False,Lagoa Mirim/Chuí,False,0
+"Newey-West, lag 24",2,260,-0.3019856770291073,1.4627697849117172,False,Uruguai,False,2
+"Newey-West, lag 24",3,260,2.9900542904576244,1.2260897033053286,False,Mampituba,False,0
+"Newey-West, lag 24",4,260,0.13877041363064205,1.0904893888713216,False,Iguaçu,False,7
+"Newey-West, lag 24",5,260,2.4168483104759786,0.5735414586923505,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"Newey-West, lag 24",6,260,1.3612889871640277,0.9724742293002155,False,Ribeira do Iguape,False,0
+"Newey-West, lag 24",7,260,-3.4028872985682868,2.9504044244557175,False,Paraná,False,68
+"Newey-West, lag 24",8,260,-1.8004451627407139,1.7809617392528279,False,Paranapanema,False,3
+"Newey-West, lag 24",9,260,-6.273199048917785,1.2522480090356705,True,PCJ,True,23
+"Newey-West, lag 24",10,260,-3.6461495238532904,1.4296280663753904,True,Paraíba do Sul,False,3
+"Newey-West, lag 24",11,260,-0.2041840197477723,1.3676777145200254,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"Newey-West, lag 24",12,260,-10.259701347228278,1.4714795287855709,True,Grande,True,3
+"Newey-West, lag 24",13,260,-4.189584481862487,1.910079192212225,True,Itabapoana,False,0
+"Newey-West, lag 24",14,260,-3.322808865484772,3.316014859634527,False,Paraguai,False,2
+"Newey-West, lag 24",15,260,-12.424235738662722,1.4385609948820284,True,Paranaíba,True,13
+"Newey-West, lag 24",16,260,-8.803183223505988,2.244812972920784,True,Doce,True,0
+"Newey-West, lag 24",17,260,-7.7732405977859855,2.586437291918537,True,São Mateus,True,0
+"Newey-West, lag 24",18,260,-5.707739160656668,2.2508975368079067,True,Itaúnas/Riacho Doce,True,0
+"Newey-West, lag 24",19,260,-8.070113648362309,2.86740726540266,True,Mucuri,True,0
+"Newey-West, lag 24",20,260,-9.542846698891612,2.571704670477495,True,Jequitinhonha,True,0
+"Newey-West, lag 24",21,260,-5.0624300969781775,2.5436080437442588,False,Bacias Interestaduais do Litoral BA/MG,False,1
+"Newey-West, lag 24",22,260,-10.681908897788702,2.4257171980331624,True,Verde Grande,True,0
+"Newey-West, lag 24",23,260,-5.362453119639762,2.368620730923905,True,Pardo,True,0
+"Newey-West, lag 24",24,260,-2.6570024248473643,1.5998149200061096,False,Real,False,0
+"Newey-West, lag 24",25,260,-2.461618893616748,1.5713174854381347,False,Vaza-Barris,False,0
+"Newey-West, lag 24",26,260,-2.1411258510273945,1.2094916498130683,False,Sergipe,False,1
+"Newey-West, lag 24",27,260,-7.7420862328048,2.143015470475887,True,São Francisco,True,6
+"Newey-West, lag 24",28,260,-0.1891706023286418,1.225054099413888,False,Mundaú/Paraíba,False,1
+"Newey-West, lag 24",29,260,-0.49455135688994684,1.5262500607926368,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"Newey-West, lag 24",30,260,-2.8128283553880884,1.1619768281351246,True,Bacias Interestaduais do Litoral PE/PB,False,0
+"Newey-West, lag 24",31,260,-2.764664727056924,1.0598167371555987,True,Bacias Interestaduais do Litoral PB/RN,False,0
+"Newey-West, lag 24",32,260,-0.684135620066508,1.0584434151370055,False,Piancó-Piranhas-Açu,False,0
+"Newey-West, lag 24",33,260,0.3275762512018511,1.0522418712569572,False,Córrego da Mata,False,0
+"Newey-West, lag 24",34,260,-0.02492321116959289,2.2504614018302824,False,Parnaíba,False,2
+"Newey-West, lag 24",35,260,0.6262333631967136,2.342047519067407,False,Gurupi,False,0
+"Newey-West, lag 24",36,260,-0.6371529420564438,1.7292034960744358,False,Oiapoque,False,0
+"Newey-West, lag 24",37,260,-2.101174249816519,1.7735055408110225,False,Jari,False,0
+"Newey-West, lag 24",38,260,-6.111197734557035,1.2225314762478847,True,Tocantins-Araguaia,True,2
+"Newey-West, lag 24",39,260,-6.340038025122619,1.1305164219175359,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"Newey-West, lag 24",40,260,-4.274927334111227,1.543665269635671,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"Newey-West, lag 24",41,260,-4.3018775544254755,2.3333421354608492,False,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"Newey-West, lag 24",42,260,-5.806893392710342,1.2614177834219502,True,Madeira e Interbacias Madeira-Purus,True,0
+"Newey-West, lag 24",43,260,-2.9850549528680053,1.8536953460829622,False,Negro,False,1
+"Newey-West, lag 24",44,260,-6.448791751173343,1.642640960283213,True,Purus e Interbacias Purus-Juruá,True,0
+"Newey-West, lag 24",45,260,-5.580393666715756,1.0830668992333097,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"Newey-West, lag 24",46,260,-3.733317510447436,0.8546593249534905,True,Javari e Interbacias Javari-Juruá,True,0
+"Newey-West, lag 24",47,260,-2.208249795453887,0.9465186979104041,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"Newey-West, lag 24",48,260,-0.10419318112434699,1.3028544242100446,False,Bacias Litorâneas Estaduais do RS,False,12
+"Newey-West, lag 24",49,260,2.6366148585788154,0.7384233274394548,False,Bacias Litorâneas Estaduais de SC,False,6
+"Newey-West, lag 24",50,260,1.5685297594137257,0.49916092431416414,False,Bacias Litorâneas Estaduais do PR,False,0
+"Newey-West, lag 24",51,260,0.08376087904788225,0.7300036676591002,False,Bacias Litorâneas Estaduais de SP,False,2
+"Newey-West, lag 24",52,260,-2.3438240150616814,1.3852461226439363,False,Bacias Litorâneas Estaduais do RJ,False,30
+"Newey-West, lag 24",53,260,-5.328899942230898,2.187808353475531,True,Bacias Litorâneas Estaduais do ES,False,4
+"Newey-West, lag 24",54,260,-2.1680683689490516,1.5531035616268352,False,Bacias Litorâneas Estaduais da BA,False,10
+"Newey-West, lag 24",55,260,-2.196664436640502,1.2058584114687136,False,Bacias Litorâneas Estaduais de SE,False,0
+"Newey-West, lag 24",56,260,-1.1125025927822083,1.2060493425492291,False,Bacias Litorâneas Estaduais de AL,False,1
+"Newey-West, lag 24",57,260,-1.3369684868619516,1.2669076970750772,False,Bacias Litorâneas Estaduais de PE,False,2
+"Newey-West, lag 24",58,260,-1.6931976843206253,0.9563021714292288,False,Bacias Litorâneas Estaduais da PB,False,3
+"Newey-West, lag 24",59,260,-1.3305548614436409,0.9511350623311309,False,Bacias Litorâneas Estaduais do RN,False,0
+"Newey-West, lag 24",60,260,-0.8064621142815418,1.281605530151935,False,Bacias Litorâneas Estaduais do CE,False,22
+"Newey-West, lag 24",61,260,3.340149794988689,2.165399141259166,False,Bacias Litorâneas Estaduais do MA,False,0
+"Newey-West, lag 24",62,260,-2.869369610002477,1.54110216287271,False,Bacias Litorâneas Estaduais do PA,False,0
+"Newey-West, lag 24",63,260,-3.09817423408926,1.5710980640880057,False,Bacias Litorâneas Estaduais do AP,False,0
+"Newey-West, lag 24",64,260,-2.677600119806179,2.024950032909961,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"block bootstrap, 12-month blocks",1,260,-0.011473013304289634,1.2471179751496433,False,Lagoa Mirim/Chuí,False,0
+"block bootstrap, 12-month blocks",2,260,-0.3019856770291073,1.2342602125509734,False,Uruguai,False,2
+"block bootstrap, 12-month blocks",3,260,2.9900542904576244,1.1801187523668586,False,Mampituba,False,0
+"block bootstrap, 12-month blocks",4,260,0.13877041363064205,1.0496783117648136,False,Iguaçu,False,7
+"block bootstrap, 12-month blocks",5,260,2.4168483104759786,0.6380071554162574,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"block bootstrap, 12-month blocks",6,260,1.3612889871640277,0.9649332426023799,False,Ribeira do Iguape,False,0
+"block bootstrap, 12-month blocks",7,260,-3.4028872985682868,2.4131505290343815,False,Paraná,False,68
+"block bootstrap, 12-month blocks",8,260,-1.8004451627407139,1.6837389675927408,False,Paranapanema,False,3
+"block bootstrap, 12-month blocks",9,260,-6.273199048917785,1.4497640659869304,True,PCJ,True,23
+"block bootstrap, 12-month blocks",10,260,-3.6461495238532904,1.2709697458430709,True,Paraíba do Sul,False,3
+"block bootstrap, 12-month blocks",11,260,-0.2041840197477723,1.2474684721737193,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"block bootstrap, 12-month blocks",12,260,-10.259701347228278,1.4610200692448052,True,Grande,True,3
+"block bootstrap, 12-month blocks",13,260,-4.189584481862487,1.6711690356891817,True,Itabapoana,False,0
+"block bootstrap, 12-month blocks",14,260,-3.322808865484772,2.1267087045132405,False,Paraguai,False,2
+"block bootstrap, 12-month blocks",15,260,-12.424235738662722,1.2399660804090882,True,Paranaíba,True,13
+"block bootstrap, 12-month blocks",16,260,-8.803183223505988,1.8894324615815425,True,Doce,True,0
+"block bootstrap, 12-month blocks",17,260,-7.7732405977859855,1.8661657247784034,True,São Mateus,True,0
+"block bootstrap, 12-month blocks",18,260,-5.707739160656668,1.558128299130358,True,Itaúnas/Riacho Doce,True,0
+"block bootstrap, 12-month blocks",19,260,-8.070113648362309,1.9822520239055164,True,Mucuri,True,0
+"block bootstrap, 12-month blocks",20,260,-9.542846698891612,1.7713114362225224,True,Jequitinhonha,True,0
+"block bootstrap, 12-month blocks",21,260,-5.0624300969781775,1.692147050706885,True,Bacias Interestaduais do Litoral BA/MG,False,1
+"block bootstrap, 12-month blocks",22,260,-10.681908897788702,1.6245082952912475,True,Verde Grande,True,0
+"block bootstrap, 12-month blocks",23,260,-5.362453119639762,1.534934088020111,True,Pardo,True,0
+"block bootstrap, 12-month blocks",24,260,-2.6570024248473643,1.2023061716697234,True,Real,False,0
+"block bootstrap, 12-month blocks",25,260,-2.461618893616748,1.1043685739091098,True,Vaza-Barris,False,0
+"block bootstrap, 12-month blocks",26,260,-2.1411258510273945,0.8793871039441773,True,Sergipe,False,1
+"block bootstrap, 12-month blocks",27,260,-7.7420862328048,1.5594530904559003,True,São Francisco,True,6
+"block bootstrap, 12-month blocks",28,260,-0.1891706023286418,1.0772347429991376,False,Mundaú/Paraíba,False,1
+"block bootstrap, 12-month blocks",29,260,-0.49455135688994684,1.3541772857204177,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"block bootstrap, 12-month blocks",30,260,-2.8128283553880884,1.1056934837578514,True,Bacias Interestaduais do Litoral PE/PB,False,0
+"block bootstrap, 12-month blocks",31,260,-2.764664727056924,1.1430829154247462,True,Bacias Interestaduais do Litoral PB/RN,False,0
+"block bootstrap, 12-month blocks",32,260,-0.684135620066508,1.2832049144800088,False,Piancó-Piranhas-Açu,False,0
+"block bootstrap, 12-month blocks",33,260,0.3275762512018511,1.379686745055884,False,Córrego da Mata,False,0
+"block bootstrap, 12-month blocks",34,260,-0.02492321116959289,2.1220781283780044,False,Parnaíba,False,2
+"block bootstrap, 12-month blocks",35,260,0.6262333631967136,1.8727955237512413,False,Gurupi,False,0
+"block bootstrap, 12-month blocks",36,260,-0.6371529420564438,1.4098838436076504,False,Oiapoque,False,0
+"block bootstrap, 12-month blocks",37,260,-2.101174249816519,1.6067128891409086,False,Jari,False,0
+"block bootstrap, 12-month blocks",38,260,-6.111197734557035,1.1763315158277026,True,Tocantins-Araguaia,True,2
+"block bootstrap, 12-month blocks",39,260,-6.340038025122619,1.1960321661582405,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"block bootstrap, 12-month blocks",40,260,-4.274927334111227,1.231468520074918,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"block bootstrap, 12-month blocks",41,260,-4.3018775544254755,1.951495039386479,True,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"block bootstrap, 12-month blocks",42,260,-5.806893392710342,1.0776571660546588,True,Madeira e Interbacias Madeira-Purus,True,0
+"block bootstrap, 12-month blocks",43,260,-2.9850549528680053,1.435001866385052,True,Negro,False,1
+"block bootstrap, 12-month blocks",44,260,-6.448791751173343,1.4021124030269931,True,Purus e Interbacias Purus-Juruá,True,0
+"block bootstrap, 12-month blocks",45,260,-5.580393666715756,0.9482230521270663,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"block bootstrap, 12-month blocks",46,260,-3.733317510447436,0.7189850600577139,True,Javari e Interbacias Javari-Juruá,True,0
+"block bootstrap, 12-month blocks",47,260,-2.208249795453887,0.734627556374002,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"block bootstrap, 12-month blocks",48,260,-0.10419318112434699,1.1252411201087127,False,Bacias Litorâneas Estaduais do RS,False,12
+"block bootstrap, 12-month blocks",49,260,2.6366148585788154,0.748030872478612,False,Bacias Litorâneas Estaduais de SC,False,6
+"block bootstrap, 12-month blocks",50,260,1.5685297594137257,0.5295660639425989,False,Bacias Litorâneas Estaduais do PR,False,0
+"block bootstrap, 12-month blocks",51,260,0.08376087904788225,0.6403608815696801,False,Bacias Litorâneas Estaduais de SP,False,2
+"block bootstrap, 12-month blocks",52,260,-2.3438240150616814,1.2588373330576057,False,Bacias Litorâneas Estaduais do RJ,False,30
+"block bootstrap, 12-month blocks",53,260,-5.328899942230898,1.8022060097284152,True,Bacias Litorâneas Estaduais do ES,False,4
+"block bootstrap, 12-month blocks",54,260,-2.1680683689490516,1.0559034247878123,True,Bacias Litorâneas Estaduais da BA,False,10
+"block bootstrap, 12-month blocks",55,260,-2.196664436640502,0.8852863284322238,True,Bacias Litorâneas Estaduais de SE,False,0
+"block bootstrap, 12-month blocks",56,260,-1.1125025927822083,0.9543653744716464,False,Bacias Litorâneas Estaduais de AL,False,1
+"block bootstrap, 12-month blocks",57,260,-1.3369684868619516,1.11407370368912,False,Bacias Litorâneas Estaduais de PE,False,2
+"block bootstrap, 12-month blocks",58,260,-1.6931976843206253,1.02713185263981,False,Bacias Litorâneas Estaduais da PB,False,3
+"block bootstrap, 12-month blocks",59,260,-1.3305548614436409,1.1501838809982936,False,Bacias Litorâneas Estaduais do RN,False,0
+"block bootstrap, 12-month blocks",60,260,-0.8064621142815418,1.475958208595486,False,Bacias Litorâneas Estaduais do CE,False,22
+"block bootstrap, 12-month blocks",61,260,3.340149794988689,2.0642575555566434,False,Bacias Litorâneas Estaduais do MA,False,0
+"block bootstrap, 12-month blocks",62,260,-2.869369610002477,1.2849639911158262,True,Bacias Litorâneas Estaduais do PA,False,0
+"block bootstrap, 12-month blocks",63,260,-3.09817423408926,1.3677292989693266,True,Bacias Litorâneas Estaduais do AP,False,0
+"block bootstrap, 12-month blocks",64,260,-2.677600119806179,1.862087627489815,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"block bootstrap, 24-month blocks",1,260,-0.011473013304289634,1.2313883400534336,False,Lagoa Mirim/Chuí,False,0
+"block bootstrap, 24-month blocks",2,260,-0.3019856770291073,1.4470411832190218,False,Uruguai,False,2
+"block bootstrap, 24-month blocks",3,260,2.9900542904576244,1.3245792251164275,False,Mampituba,False,0
+"block bootstrap, 24-month blocks",4,260,0.13877041363064205,1.2518755360248257,False,Iguaçu,False,7
+"block bootstrap, 24-month blocks",5,260,2.4168483104759786,0.7178176177302049,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"block bootstrap, 24-month blocks",6,260,1.3612889871640277,1.076732874026659,False,Ribeira do Iguape,False,0
+"block bootstrap, 24-month blocks",7,260,-3.4028872985682868,3.0760313283287006,False,Paraná,False,68
+"block bootstrap, 24-month blocks",8,260,-1.8004451627407139,2.074468858007925,False,Paranapanema,False,3
+"block bootstrap, 24-month blocks",9,260,-6.273199048917785,1.5150380647424015,True,PCJ,True,23
+"block bootstrap, 24-month blocks",10,260,-3.6461495238532904,1.5880760865592325,True,Paraíba do Sul,False,3
+"block bootstrap, 24-month blocks",11,260,-0.2041840197477723,1.6075867116240257,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"block bootstrap, 24-month blocks",12,260,-10.259701347228278,1.7568155615878271,True,Grande,True,3
+"block bootstrap, 24-month blocks",13,260,-4.189584481862487,2.0495030754806325,True,Itabapoana,False,0
+"block bootstrap, 24-month blocks",14,260,-3.322808865484772,2.737071454695541,False,Paraguai,False,2
+"block bootstrap, 24-month blocks",15,260,-12.424235738662722,1.4631249644201603,True,Paranaíba,True,13
+"block bootstrap, 24-month blocks",16,260,-8.803183223505988,2.3283305007203206,True,Doce,True,0
+"block bootstrap, 24-month blocks",17,260,-7.7732405977859855,2.289590720890874,True,São Mateus,True,0
+"block bootstrap, 24-month blocks",18,260,-5.707739160656668,1.9944636001295344,True,Itaúnas/Riacho Doce,True,0
+"block bootstrap, 24-month blocks",19,260,-8.070113648362309,2.4304885080085117,True,Mucuri,True,0
+"block bootstrap, 24-month blocks",20,260,-9.542846698891612,2.1926072234154903,True,Jequitinhonha,True,0
+"block bootstrap, 24-month blocks",21,260,-5.0624300969781775,2.0647777120933095,True,Bacias Interestaduais do Litoral BA/MG,False,1
+"block bootstrap, 24-month blocks",22,260,-10.681908897788702,2.0385778088319273,True,Verde Grande,True,0
+"block bootstrap, 24-month blocks",23,260,-5.362453119639762,1.9320356722286067,True,Pardo,True,0
+"block bootstrap, 24-month blocks",24,260,-2.6570024248473643,1.5098326179145212,False,Real,False,0
+"block bootstrap, 24-month blocks",25,260,-2.461618893616748,1.4545657632328153,False,Vaza-Barris,False,0
+"block bootstrap, 24-month blocks",26,260,-2.1411258510273945,1.1458095642761135,False,Sergipe,False,1
+"block bootstrap, 24-month blocks",27,260,-7.7420862328048,2.0045510430809097,True,São Francisco,True,6
+"block bootstrap, 24-month blocks",28,260,-0.1891706023286418,1.3149146686770248,False,Mundaú/Paraíba,False,1
+"block bootstrap, 24-month blocks",29,260,-0.49455135688994684,1.5734138997484097,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"block bootstrap, 24-month blocks",30,260,-2.8128283553880884,1.2962479532681734,True,Bacias Interestaduais do Litoral PE/PB,False,0
+"block bootstrap, 24-month blocks",31,260,-2.764664727056924,1.3594347022716031,True,Bacias Interestaduais do Litoral PB/RN,False,0
+"block bootstrap, 24-month blocks",32,260,-0.684135620066508,1.5771525723256694,False,Piancó-Piranhas-Açu,False,0
+"block bootstrap, 24-month blocks",33,260,0.3275762512018511,1.5776854109717195,False,Córrego da Mata,False,0
+"block bootstrap, 24-month blocks",34,260,-0.02492321116959289,2.742734195058557,False,Parnaíba,False,2
+"block bootstrap, 24-month blocks",35,260,0.6262333631967136,2.13319343928442,False,Gurupi,False,0
+"block bootstrap, 24-month blocks",36,260,-0.6371529420564438,1.730795431553038,False,Oiapoque,False,0
+"block bootstrap, 24-month blocks",37,260,-2.101174249816519,1.9181201115949604,False,Jari,False,0
+"block bootstrap, 24-month blocks",38,260,-6.111197734557035,1.5003172530396531,True,Tocantins-Araguaia,True,2
+"block bootstrap, 24-month blocks",39,260,-6.340038025122619,1.3473238963611067,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"block bootstrap, 24-month blocks",40,260,-4.274927334111227,1.2454699977384471,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"block bootstrap, 24-month blocks",41,260,-4.3018775544254755,1.9751816497530705,True,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"block bootstrap, 24-month blocks",42,260,-5.806893392710342,1.1196102234456138,True,Madeira e Interbacias Madeira-Purus,True,0
+"block bootstrap, 24-month blocks",43,260,-2.9850549528680053,1.343237254410319,True,Negro,False,1
+"block bootstrap, 24-month blocks",44,260,-6.448791751173343,1.459579921664879,True,Purus e Interbacias Purus-Juruá,True,0
+"block bootstrap, 24-month blocks",45,260,-5.580393666715756,1.0249317112567997,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"block bootstrap, 24-month blocks",46,260,-3.733317510447436,0.7247646164763283,True,Javari e Interbacias Javari-Juruá,True,0
+"block bootstrap, 24-month blocks",47,260,-2.208249795453887,0.7017794483317462,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"block bootstrap, 24-month blocks",48,260,-0.10419318112434699,1.3115065626081188,False,Bacias Litorâneas Estaduais do RS,False,12
+"block bootstrap, 24-month blocks",49,260,2.6366148585788154,0.878285429508862,False,Bacias Litorâneas Estaduais de SC,False,6
+"block bootstrap, 24-month blocks",50,260,1.5685297594137257,0.6041028452877881,False,Bacias Litorâneas Estaduais do PR,False,0
+"block bootstrap, 24-month blocks",51,260,0.08376087904788225,0.6880962718030266,False,Bacias Litorâneas Estaduais de SP,False,2
+"block bootstrap, 24-month blocks",52,260,-2.3438240150616814,1.5255182890523113,False,Bacias Litorâneas Estaduais do RJ,False,30
+"block bootstrap, 24-month blocks",53,260,-5.328899942230898,2.2622834168687795,True,Bacias Litorâneas Estaduais do ES,False,4
+"block bootstrap, 24-month blocks",54,260,-2.1680683689490516,1.3671531620054302,False,Bacias Litorâneas Estaduais da BA,False,10
+"block bootstrap, 24-month blocks",55,260,-2.196664436640502,1.116648936192048,False,Bacias Litorâneas Estaduais de SE,False,0
+"block bootstrap, 24-month blocks",56,260,-1.1125025927822083,1.1634927516969817,False,Bacias Litorâneas Estaduais de AL,False,1
+"block bootstrap, 24-month blocks",57,260,-1.3369684868619516,1.361490828300123,False,Bacias Litorâneas Estaduais de PE,False,2
+"block bootstrap, 24-month blocks",58,260,-1.6931976843206253,1.235673491282515,False,Bacias Litorâneas Estaduais da PB,False,3
+"block bootstrap, 24-month blocks",59,260,-1.3305548614436409,1.4345069981639984,False,Bacias Litorâneas Estaduais do RN,False,0
+"block bootstrap, 24-month blocks",60,260,-0.8064621142815418,1.8088797790689175,False,Bacias Litorâneas Estaduais do CE,False,22
+"block bootstrap, 24-month blocks",61,260,3.340149794988689,2.4941200190564805,False,Bacias Litorâneas Estaduais do MA,False,0
+"block bootstrap, 24-month blocks",62,260,-2.869369610002477,1.5355124862728773,False,Bacias Litorâneas Estaduais do PA,False,0
+"block bootstrap, 24-month blocks",63,260,-3.09817423408926,1.6423477722585675,False,Bacias Litorâneas Estaduais do AP,False,0
+"block bootstrap, 24-month blocks",64,260,-2.677600119806179,1.844025997878697,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"block bootstrap, 36-month blocks",1,260,-0.011473013304289634,1.2662842292275576,False,Lagoa Mirim/Chuí,False,0
+"block bootstrap, 36-month blocks",2,260,-0.3019856770291073,1.6033535540621282,False,Uruguai,False,2
+"block bootstrap, 36-month blocks",3,260,2.9900542904576244,1.307092959016487,False,Mampituba,False,0
+"block bootstrap, 36-month blocks",4,260,0.13877041363064205,1.2733103873774072,False,Iguaçu,False,7
+"block bootstrap, 36-month blocks",5,260,2.4168483104759786,0.7017323072947825,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"block bootstrap, 36-month blocks",6,260,1.3612889871640277,1.0746323698157862,False,Ribeira do Iguape,False,0
+"block bootstrap, 36-month blocks",7,260,-3.4028872985682868,3.344792449892376,False,Paraná,False,68
+"block bootstrap, 36-month blocks",8,260,-1.8004451627407139,2.3181775576066563,False,Paranapanema,False,3
+"block bootstrap, 36-month blocks",9,260,-6.273199048917785,1.3268955142715055,True,PCJ,True,23
+"block bootstrap, 36-month blocks",10,260,-3.6461495238532904,1.613512301186769,True,Paraíba do Sul,False,3
+"block bootstrap, 36-month blocks",11,260,-0.2041840197477723,1.8001801419538535,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"block bootstrap, 36-month blocks",12,260,-10.259701347228278,1.6604373437617412,True,Grande,True,3
+"block bootstrap, 36-month blocks",13,260,-4.189584481862487,2.1293809386023415,False,Itabapoana,False,0
+"block bootstrap, 36-month blocks",14,260,-3.322808865484772,2.7760793989917683,False,Paraguai,False,2
+"block bootstrap, 36-month blocks",15,260,-12.424235738662722,1.4042851896899484,True,Paranaíba,True,13
+"block bootstrap, 36-month blocks",16,260,-8.803183223505988,2.5661461005318746,True,Doce,True,0
+"block bootstrap, 36-month blocks",17,260,-7.7732405977859855,2.417882401867285,True,São Mateus,True,0
+"block bootstrap, 36-month blocks",18,260,-5.707739160656668,2.117583395240268,True,Itaúnas/Riacho Doce,True,0
+"block bootstrap, 36-month blocks",19,260,-8.070113648362309,2.5906124493192277,True,Mucuri,True,0
+"block bootstrap, 36-month blocks",20,260,-9.542846698891612,2.324295551548833,True,Jequitinhonha,True,0
+"block bootstrap, 36-month blocks",21,260,-5.0624300969781775,2.227082278292096,True,Bacias Interestaduais do Litoral BA/MG,False,1
+"block bootstrap, 36-month blocks",22,260,-10.681908897788702,2.175211140631941,True,Verde Grande,True,0
+"block bootstrap, 36-month blocks",23,260,-5.362453119639762,2.1079818489348643,True,Pardo,True,0
+"block bootstrap, 36-month blocks",24,260,-2.6570024248473643,1.7073773074678382,False,Real,False,0
+"block bootstrap, 36-month blocks",25,260,-2.461618893616748,1.5502559080414184,False,Vaza-Barris,False,0
+"block bootstrap, 36-month blocks",26,260,-2.1411258510273945,1.2627020920028869,False,Sergipe,False,1
+"block bootstrap, 36-month blocks",27,260,-7.7420862328048,2.2343807503182456,True,São Francisco,True,6
+"block bootstrap, 36-month blocks",28,260,-0.1891706023286418,1.4250352775410653,False,Mundaú/Paraíba,False,1
+"block bootstrap, 36-month blocks",29,260,-0.49455135688994684,1.6760868714647887,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"block bootstrap, 36-month blocks",30,260,-2.8128283553880884,1.263084443880548,True,Bacias Interestaduais do Litoral PE/PB,False,0
+"block bootstrap, 36-month blocks",31,260,-2.764664727056924,1.427627417284987,False,Bacias Interestaduais do Litoral PB/RN,False,0
+"block bootstrap, 36-month blocks",32,260,-0.684135620066508,1.7684343555830193,False,Piancó-Piranhas-Açu,False,0
+"block bootstrap, 36-month blocks",33,260,0.3275762512018511,1.7371587856520485,False,Córrego da Mata,False,0
+"block bootstrap, 36-month blocks",34,260,-0.02492321116959289,3.0656312233333893,False,Parnaíba,False,2
+"block bootstrap, 36-month blocks",35,260,0.6262333631967136,2.2063777422658237,False,Gurupi,False,0
+"block bootstrap, 36-month blocks",36,260,-0.6371529420564438,1.7843915601958407,False,Oiapoque,False,0
+"block bootstrap, 36-month blocks",37,260,-2.101174249816519,2.017882708585867,False,Jari,False,0
+"block bootstrap, 36-month blocks",38,260,-6.111197734557035,1.5910779850757961,True,Tocantins-Araguaia,True,2
+"block bootstrap, 36-month blocks",39,260,-6.340038025122619,1.406270696974937,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"block bootstrap, 36-month blocks",40,260,-4.274927334111227,1.1557528884134745,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"block bootstrap, 36-month blocks",41,260,-4.3018775544254755,1.8354469142505323,True,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"block bootstrap, 36-month blocks",42,260,-5.806893392710342,1.0939934382982972,True,Madeira e Interbacias Madeira-Purus,True,0
+"block bootstrap, 36-month blocks",43,260,-2.9850549528680053,1.2404352381857897,True,Negro,False,1
+"block bootstrap, 36-month blocks",44,260,-6.448791751173343,1.4339071591937314,True,Purus e Interbacias Purus-Juruá,True,0
+"block bootstrap, 36-month blocks",45,260,-5.580393666715756,0.9883277789554393,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"block bootstrap, 36-month blocks",46,260,-3.733317510447436,0.6786227334265094,True,Javari e Interbacias Javari-Juruá,True,0
+"block bootstrap, 36-month blocks",47,260,-2.208249795453887,0.6517275475516332,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"block bootstrap, 36-month blocks",48,260,-0.10419318112434699,1.370433531656421,False,Bacias Litorâneas Estaduais do RS,False,12
+"block bootstrap, 36-month blocks",49,260,2.6366148585788154,0.947702843849294,False,Bacias Litorâneas Estaduais de SC,False,6
+"block bootstrap, 36-month blocks",50,260,1.5685297594137257,0.5987750142948967,False,Bacias Litorâneas Estaduais do PR,False,0
+"block bootstrap, 36-month blocks",51,260,0.08376087904788225,0.6259820882021111,False,Bacias Litorâneas Estaduais de SP,False,2
+"block bootstrap, 36-month blocks",52,260,-2.3438240150616814,1.5574866154825262,False,Bacias Litorâneas Estaduais do RJ,False,30
+"block bootstrap, 36-month blocks",53,260,-5.328899942230898,2.400863793049457,True,Bacias Litorâneas Estaduais do ES,False,4
+"block bootstrap, 36-month blocks",54,260,-2.1680683689490516,1.5059336852907794,False,Bacias Litorâneas Estaduais da BA,False,10
+"block bootstrap, 36-month blocks",55,260,-2.196664436640502,1.227881327784925,False,Bacias Litorâneas Estaduais de SE,False,0
+"block bootstrap, 36-month blocks",56,260,-1.1125025927822083,1.3014479001318267,False,Bacias Litorâneas Estaduais de AL,False,1
+"block bootstrap, 36-month blocks",57,260,-1.3369684868619516,1.4858258610387018,False,Bacias Litorâneas Estaduais de PE,False,2
+"block bootstrap, 36-month blocks",58,260,-1.6931976843206253,1.3512065607955073,False,Bacias Litorâneas Estaduais da PB,False,3
+"block bootstrap, 36-month blocks",59,260,-1.3305548614436409,1.5698204959712723,False,Bacias Litorâneas Estaduais do RN,False,0
+"block bootstrap, 36-month blocks",60,260,-0.8064621142815418,2.0269729584631015,False,Bacias Litorâneas Estaduais do CE,False,22
+"block bootstrap, 36-month blocks",61,260,3.340149794988689,2.7101130040110064,False,Bacias Litorâneas Estaduais do MA,False,0
+"block bootstrap, 36-month blocks",62,260,-2.869369610002477,1.6156086891073933,False,Bacias Litorâneas Estaduais do PA,False,0
+"block bootstrap, 36-month blocks",63,260,-3.09817423408926,1.7845110224026217,False,Bacias Litorâneas Estaduais do AP,False,0
+"block bootstrap, 36-month blocks",64,260,-2.677600119806179,1.8314431355742757,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"later start 2005-01, AR(1)",1,237,1.8209557752698018,2.1795288355632216,False,Lagoa Mirim/Chuí,False,0
+"later start 2005-01, AR(1)",2,237,0.5304283200159781,2.582089665667164,False,Uruguai,False,2
+"later start 2005-01, AR(1)",3,237,3.190320234684702,2.0341783640757227,False,Mampituba,False,0
+"later start 2005-01, AR(1)",4,237,0.22675023121117813,1.725880900931503,False,Iguaçu,False,7
+"later start 2005-01, AR(1)",5,237,2.667115070689578,0.9715450920228704,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"later start 2005-01, AR(1)",6,237,0.5426654438828498,1.4347937049756692,False,Ribeira do Iguape,False,0
+"later start 2005-01, AR(1)",7,237,-4.987470501224491,5.828830641206598,False,Paraná,False,68
+"later start 2005-01, AR(1)",8,237,-2.51856632487413,3.5602784087192654,False,Paranapanema,False,3
+"later start 2005-01, AR(1)",9,237,-7.099908606557176,2.648473149486647,True,PCJ,True,23
+"later start 2005-01, AR(1)",10,237,-3.9920861263255665,2.253383872081172,False,Paraíba do Sul,False,3
+"later start 2005-01, AR(1)",11,237,-0.5458151928619108,2.0644734433893577,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"later start 2005-01, AR(1)",12,237,-11.651007708399083,2.9366426906936103,True,Grande,True,3
+"later start 2005-01, AR(1)",13,237,-4.892934422640633,2.937680424968064,False,Itabapoana,False,0
+"later start 2005-01, AR(1)",14,237,-6.341649023399252,4.761288595092514,False,Paraguai,False,2
+"later start 2005-01, AR(1)",15,237,-13.839399696611082,2.3177602199653755,True,Paranaíba,True,13
+"later start 2005-01, AR(1)",16,237,-9.97544222299525,3.2984118309830555,True,Doce,True,0
+"later start 2005-01, AR(1)",17,237,-8.868899922084163,3.5211830714140766,True,São Mateus,True,0
+"later start 2005-01, AR(1)",18,237,-6.54058806888133,2.7638481588997172,True,Itaúnas/Riacho Doce,True,0
+"later start 2005-01, AR(1)",19,237,-9.348877529793636,3.7239263743399142,True,Mucuri,True,0
+"later start 2005-01, AR(1)",20,237,-10.808208255041668,3.1493430766635004,True,Jequitinhonha,True,0
+"later start 2005-01, AR(1)",21,237,-5.650280071800466,3.1841532074385905,False,Bacias Interestaduais do Litoral BA/MG,False,1
+"later start 2005-01, AR(1)",22,237,-12.42858578279279,2.8441285188011607,True,Verde Grande,True,0
+"later start 2005-01, AR(1)",23,237,-5.892041619123136,3.0961550034803316,False,Pardo,True,0
+"later start 2005-01, AR(1)",24,237,-2.840465647972864,2.679012341057089,False,Real,False,0
+"later start 2005-01, AR(1)",25,237,-2.4345602012504077,2.4904258374707773,False,Vaza-Barris,False,0
+"later start 2005-01, AR(1)",26,237,-2.2897900490002976,2.03953562543088,False,Sergipe,False,1
+"later start 2005-01, AR(1)",27,237,-9.200441433878247,2.9430025735557264,True,São Francisco,True,6
+"later start 2005-01, AR(1)",28,237,-0.34398101703253203,2.1788059425559076,False,Mundaú/Paraíba,False,1
+"later start 2005-01, AR(1)",29,237,-0.3730650832447414,2.455289842490575,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"later start 2005-01, AR(1)",30,237,-2.010359785706294,1.9303665821637808,False,Bacias Interestaduais do Litoral PE/PB,False,0
+"later start 2005-01, AR(1)",31,237,-2.071819927482211,2.4459247813713567,False,Bacias Interestaduais do Litoral PB/RN,False,0
+"later start 2005-01, AR(1)",32,237,-1.0372901824626426,2.6502157407490565,False,Piancó-Piranhas-Açu,False,0
+"later start 2005-01, AR(1)",33,237,0.46452462054942867,2.7801806631468966,False,Córrego da Mata,False,0
+"later start 2005-01, AR(1)",34,237,-0.7061019335992024,4.835127915991653,False,Parnaíba,False,2
+"later start 2005-01, AR(1)",35,237,3.6637943652532883,2.7426100859135527,False,Gurupi,False,0
+"later start 2005-01, AR(1)",36,237,0.2629868723218006,2.35580857271576,False,Oiapoque,False,0
+"later start 2005-01, AR(1)",37,237,-1.5914579879639879,2.9696143931478063,False,Jari,False,0
+"later start 2005-01, AR(1)",38,237,-6.318694081070159,2.2806120843341517,True,Tocantins-Araguaia,True,2
+"later start 2005-01, AR(1)",39,237,-5.776503910658357,2.3928203260309773,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"later start 2005-01, AR(1)",40,237,-4.641373290417894,2.866493348977405,False,Tapajós e Interbacias Tapajós-Madeira,False,0
+"later start 2005-01, AR(1)",41,237,-4.487158607777647,4.180297982956644,False,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"later start 2005-01, AR(1)",42,237,-5.915640111895325,2.4976204415637135,True,Madeira e Interbacias Madeira-Purus,True,0
+"later start 2005-01, AR(1)",43,237,-3.2603756450985024,3.3771914178374294,False,Negro,False,1
+"later start 2005-01, AR(1)",44,237,-5.170717202768773,2.8965327724583747,False,Purus e Interbacias Purus-Juruá,True,0
+"later start 2005-01, AR(1)",45,237,-5.547609983324066,2.1744522751768094,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"later start 2005-01, AR(1)",46,237,-3.7427000068602743,1.5314103417221379,True,Javari e Interbacias Javari-Juruá,True,0
+"later start 2005-01, AR(1)",47,237,-1.9634794994380846,1.3851087922363616,False,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"later start 2005-01, AR(1)",48,237,0.4706929522411359,2.292993624607698,False,Bacias Litorâneas Estaduais do RS,False,12
+"later start 2005-01, AR(1)",49,237,2.5357638341908624,1.1818839449828975,False,Bacias Litorâneas Estaduais de SC,False,6
+"later start 2005-01, AR(1)",50,237,1.7548319952166689,0.7506624633376331,False,Bacias Litorâneas Estaduais do PR,False,0
+"later start 2005-01, AR(1)",51,237,-0.39151998343857136,0.9412563284259641,False,Bacias Litorâneas Estaduais de SP,False,2
+"later start 2005-01, AR(1)",52,237,-2.50402690539784,2.248462745734672,False,Bacias Litorâneas Estaduais do RJ,False,30
+"later start 2005-01, AR(1)",53,237,-5.908367800884873,3.122896834362689,False,Bacias Litorâneas Estaduais do ES,False,4
+"later start 2005-01, AR(1)",54,237,-2.420200072920818,2.281184310245225,False,Bacias Litorâneas Estaduais da BA,False,10
+"later start 2005-01, AR(1)",55,237,-2.2845248429317992,1.7283662022415534,False,Bacias Litorâneas Estaduais de SE,False,0
+"later start 2005-01, AR(1)",56,237,-1.077227478964114,1.8475044921595751,False,Bacias Litorâneas Estaduais de AL,False,1
+"later start 2005-01, AR(1)",57,237,-1.09355952780085,2.1608125142191077,False,Bacias Litorâneas Estaduais de PE,False,2
+"later start 2005-01, AR(1)",58,237,-1.5106231537957842,2.19299656799416,False,Bacias Litorâneas Estaduais da PB,False,3
+"later start 2005-01, AR(1)",59,237,-1.0456657821536617,2.4855765284450038,False,Bacias Litorâneas Estaduais do RN,False,0
+"later start 2005-01, AR(1)",60,237,-0.6242143971980241,3.565444359586902,False,Bacias Litorâneas Estaduais do CE,False,22
+"later start 2005-01, AR(1)",61,237,5.038429835057153,4.416963529197668,False,Bacias Litorâneas Estaduais do MA,False,0
+"later start 2005-01, AR(1)",62,237,-1.364495393011333,1.9955370407444968,False,Bacias Litorâneas Estaduais do PA,False,0
+"later start 2005-01, AR(1)",63,237,-2.3772758242831817,2.2332929967131356,False,Bacias Litorâneas Estaduais do AP,False,0
+"later start 2005-01, AR(1)",64,237,-2.43112718265464,3.6393196158978816,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
+"all months to 2026-09, AR(1)",1,284,0.25987784392443125,2.0345941409509103,False,Lagoa Mirim/Chuí,False,0
+"all months to 2026-09, AR(1)",2,284,-0.245223479382783,1.9692547317226656,False,Uruguai,False,2
+"all months to 2026-09, AR(1)",3,284,2.6921246567307033,1.507213331095017,False,Mampituba,False,0
+"all months to 2026-09, AR(1)",4,284,-0.08278506669778544,1.2421990609109725,False,Iguaçu,False,7
+"all months to 2026-09, AR(1)",5,284,2.4357395418830667,0.6973333286651876,False,Bacias Interestaduais do Litoral SC/PR,False,0
+"all months to 2026-09, AR(1)",6,284,1.1298831991113611,1.0908571139588839,False,Ribeira do Iguape,False,0
+"all months to 2026-09, AR(1)",7,284,-5.7202399198181775,4.818171969625282,False,Paraná,False,68
+"all months to 2026-09, AR(1)",8,284,-2.662221783781139,2.5941481188461464,False,Paranapanema,False,3
+"all months to 2026-09, AR(1)",9,284,-6.132588030079733,1.8823358645323949,True,PCJ,True,23
+"all months to 2026-09, AR(1)",10,284,-3.025582403097853,1.6758863892179725,False,Paraíba do Sul,False,3
+"all months to 2026-09, AR(1)",11,284,0.37765730027837363,1.5637260586687856,False,Bacias Interestaduais do Litoral SP/RJ,False,0
+"all months to 2026-09, AR(1)",12,284,-9.722974010428318,2.192630360324064,True,Grande,True,3
+"all months to 2026-09, AR(1)",13,284,-3.3377484340374366,2.1999776760149388,False,Itabapoana,False,0
+"all months to 2026-09, AR(1)",14,284,-4.458059334174698,4.113015616554058,False,Paraguai,False,2
+"all months to 2026-09, AR(1)",15,284,-11.217371193708177,1.923886012074833,True,Paranaíba,True,13
+"all months to 2026-09, AR(1)",16,284,-7.694032201533686,2.564574489280269,True,Doce,True,0
+"all months to 2026-09, AR(1)",17,284,-6.239560441320393,2.798052114369893,True,São Mateus,True,0
+"all months to 2026-09, AR(1)",18,284,-4.230827949420887,2.232418299551941,False,Itaúnas/Riacho Doce,True,0
+"all months to 2026-09, AR(1)",19,284,-6.39732259066008,3.065062627827101,True,Mucuri,True,0
+"all months to 2026-09, AR(1)",20,284,-7.903730406660012,2.6914746340178284,True,Jequitinhonha,True,0
+"all months to 2026-09, AR(1)",21,284,-3.397244570077644,2.54998196374424,False,Bacias Interestaduais do Litoral BA/MG,False,1
+"all months to 2026-09, AR(1)",22,284,-9.662767988113513,2.481136004504639,True,Verde Grande,True,0
+"all months to 2026-09, AR(1)",23,284,-3.8609863743910395,2.5015066353647213,False,Pardo,True,0
+"all months to 2026-09, AR(1)",24,284,-1.8343710278466192,2.0458424787394445,False,Real,False,0
+"all months to 2026-09, AR(1)",25,284,-1.5232584695199332,2.034945638045309,False,Vaza-Barris,False,0
+"all months to 2026-09, AR(1)",26,284,-1.5116120402585944,1.4243554930278755,False,Sergipe,False,1
+"all months to 2026-09, AR(1)",27,284,-7.14087443428302,2.3523436909446165,True,São Francisco,True,6
+"all months to 2026-09, AR(1)",28,284,-0.08567505097765912,1.518980077238075,False,Mundaú/Paraíba,False,1
+"all months to 2026-09, AR(1)",29,284,-0.3949646628870464,1.768537350545323,False,Bacias Interestaduais do Litoral AL/PE,False,0
+"all months to 2026-09, AR(1)",30,284,-1.9913184444301546,1.462390635387405,False,Bacias Interestaduais do Litoral PE/PB,False,0
+"all months to 2026-09, AR(1)",31,284,-1.9078244803584257,1.7202097864685981,False,Bacias Interestaduais do Litoral PB/RN,False,0
+"all months to 2026-09, AR(1)",32,284,-0.5282656496231565,1.8203179871025041,False,Piancó-Piranhas-Açu,False,0
+"all months to 2026-09, AR(1)",33,284,0.285157950119004,1.8609456982296284,False,Córrego da Mata,False,0
+"all months to 2026-09, AR(1)",34,284,0.3490414861559462,3.3553672171701345,False,Parnaíba,False,2
+"all months to 2026-09, AR(1)",35,284,0.5814624022328321,2.3112543486396087,False,Gurupi,False,0
+"all months to 2026-09, AR(1)",36,284,-0.7646191309796212,1.6575574242806146,False,Oiapoque,False,0
+"all months to 2026-09, AR(1)",37,284,-2.0562905875797344,2.06280185327324,False,Jari,False,0
+"all months to 2026-09, AR(1)",38,284,-5.857572857606328,1.6216694858734826,True,Tocantins-Araguaia,True,2
+"all months to 2026-09, AR(1)",39,284,-6.26324692766491,1.6863527624797723,True,Xingu e Interbacias Xingu-Tapajós,True,0
+"all months to 2026-09, AR(1)",40,284,-4.168103011911683,2.051990287672523,True,Tapajós e Interbacias Tapajós-Madeira,False,0
+"all months to 2026-09, AR(1)",41,284,-5.029255113663889,3.077456318493548,False,Bacias Interestaduais Margem Esquerda do Amazonas,False,1
+"all months to 2026-09, AR(1)",42,284,-5.586808671716116,1.9360885518348079,True,Madeira e Interbacias Madeira-Purus,True,0
+"all months to 2026-09, AR(1)",43,284,-3.7924725745057257,2.564230306883915,False,Negro,False,1
+"all months to 2026-09, AR(1)",44,284,-6.212293920704419,2.475659471633508,True,Purus e Interbacias Purus-Juruá,True,0
+"all months to 2026-09, AR(1)",45,284,-4.890166869806478,1.8203387315757769,True,Juruá e Interbacias Juruá-Jutaí,True,0
+"all months to 2026-09, AR(1)",46,284,-3.517988356295238,1.3873994418711524,True,Javari e Interbacias Javari-Juruá,True,0
+"all months to 2026-09, AR(1)",47,284,-2.661891610681537,1.234378681566153,True,Bacias Transf. da Margem Esquerda do Solimões,False,0
+"all months to 2026-09, AR(1)",48,284,-0.04493441262140796,1.6941135005847205,False,Bacias Litorâneas Estaduais do RS,False,12
+"all months to 2026-09, AR(1)",49,284,2.387222567208511,0.8640584103434381,False,Bacias Litorâneas Estaduais de SC,False,6
+"all months to 2026-09, AR(1)",50,284,1.8180067956867096,0.5380089073667893,False,Bacias Litorâneas Estaduais do PR,False,0
+"all months to 2026-09, AR(1)",51,284,0.17330391404122134,0.7539234053307098,False,Bacias Litorâneas Estaduais de SP,False,2
+"all months to 2026-09, AR(1)",52,284,-1.757967509091933,1.6910532865600405,False,Bacias Litorâneas Estaduais do RJ,False,30
+"all months to 2026-09, AR(1)",53,284,-4.065584008146389,2.423358720207157,False,Bacias Litorâneas Estaduais do ES,False,4
+"all months to 2026-09, AR(1)",54,284,-1.3457509260610712,1.7358970403624756,False,Bacias Litorâneas Estaduais da BA,False,10
+"all months to 2026-09, AR(1)",55,284,-1.7086392773369459,1.1962738895589489,False,Bacias Litorâneas Estaduais de SE,False,0
+"all months to 2026-09, AR(1)",56,284,-0.9066697406611819,1.290229557583583,False,Bacias Litorâneas Estaduais de AL,False,1
+"all months to 2026-09, AR(1)",57,284,-0.8955935731557932,1.5220101485371211,False,Bacias Litorâneas Estaduais de PE,False,2
+"all months to 2026-09, AR(1)",58,284,-1.1322345347341112,1.504930462351658,False,Bacias Litorâneas Estaduais da PB,False,3
+"all months to 2026-09, AR(1)",59,284,-0.8602756500870875,1.682860385221097,False,Bacias Litorâneas Estaduais do RN,False,0
+"all months to 2026-09, AR(1)",60,284,-0.49185337666405315,2.3359770430871745,False,Bacias Litorâneas Estaduais do CE,False,22
+"all months to 2026-09, AR(1)",61,284,3.5359364060112766,2.959077492223559,False,Bacias Litorâneas Estaduais do MA,False,0
+"all months to 2026-09, AR(1)",62,284,-2.5804689572986086,1.5504994980406859,False,Bacias Litorâneas Estaduais do PA,False,0
+"all months to 2026-09, AR(1)",63,284,-2.951365195256921,1.573402974509367,False,Bacias Litorâneas Estaduais do AP,False,0
+"all months to 2026-09, AR(1)",64,284,-3.0689084381195535,2.6315399450011827,False,Bacias Estaduais Afluentes do rio Amazonas no PA,False,0
