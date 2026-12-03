@@ -1,0 +1,165 @@
+inventory_id,has_catchment,nearest_deg,match
+BRDC-0001,True,0.00384,nearest catchment
+BRDC-0002,True,,inside a catchment
+BRDC-0003,True,,inside a catchment
+BRDC-0004,True,,inside a catchment
+BRDC-0005,True,,inside a catchment
+BRDC-0006,True,,inside a catchment
+BRDC-0007,True,,inside a catchment
+BRDC-0008,True,,inside a catchment
+BRDC-0009,True,,inside a catchment
+BRDC-0010,True,,inside a catchment
+BRDC-0011,True,0.01849,nearest catchment
+BRDC-0012,True,,inside a catchment
+BRDC-0013,True,,inside a catchment
+BRDC-0014,True,,inside a catchment
+BRDC-0015,True,,inside a catchment
+BRDC-0016,True,,inside a catchment
+BRDC-0017,True,,inside a catchment
+BRDC-0018,True,,inside a catchment
+BRDC-0019,True,,inside a catchment
+BRDC-0020,True,,inside a catchment
+BRDC-0021,True,,inside a catchment
+BRDC-0022,True,,inside a catchment
+BRDC-0023,True,,inside a catchment
+BRDC-0024,True,,inside a catchment
+BRDC-0025,True,,inside a catchment
+BRDC-0026,True,,inside a catchment
+BRDC-0027,True,,inside a catchment
+BRDC-0028,True,,inside a catchment
+BRDC-0029,True,,inside a catchment
+BRDC-0030,True,,inside a catchment
+BRDC-0031,True,,inside a catchment
+BRDC-0032,True,,inside a catchment
+BRDC-0033,True,,inside a catchment
+BRDC-0034,True,,inside a catchment
+BRDC-0036,True,,inside a catchment
+BRDC-0037,True,,inside a catchment
+BRDC-0038,True,0.01373,nearest catchment
+BRDC-0039,True,,inside a catchment
+BRDC-0040,True,,inside a catchment
+BRDC-0041,True,,inside a catchment
+BRDC-0042,True,,inside a catchment
+BRDC-0043,True,,inside a catchment
+BRDC-0044,True,,inside a catchment
+BRDC-0045,True,,inside a catchment
+BRDC-0046,True,,inside a catchment
+BRDC-0058,True,0.01325,nearest catchment
+BRDC-0059,True,,inside a catchment
+BRDC-0060,True,0.01999,nearest catchment
+BRDC-0061,True,,inside a catchment
+BRDC-0062,True,,inside a catchment
+BRDC-0063,True,,inside a catchment
+BRDC-0064,True,,inside a catchment
+BRDC-0065,True,,inside a catchment
+BRDC-0066,True,,inside a catchment
+BRDC-0067,True,,inside a catchment
+BRDC-0068,True,,inside a catchment
+BRDC-0069,True,,inside a catchment
+BRDC-0070,True,,inside a catchment
+BRDC-0081,True,,inside a catchment
+BRDC-0082,True,,inside a catchment
+BRDC-0083,True,,inside a catchment
+BRDC-0088,True,,inside a catchment
+BRDC-0090,True,,inside a catchment
+BRDC-0091,True,,inside a catchment
+BRDC-0105,True,,inside a catchment
+BRDC-0111,True,,inside a catchment
+BRDC-0112,True,,inside a catchment
+BRDC-0113,True,,inside a catchment
+BRDC-0114,True,0.0102,nearest catchment
+BRDC-0115,True,,inside a catchment
+BRDC-0116,True,0.01325,nearest catchment
+BRDC-0117,True,0.00689,nearest catchment
+BRDC-0118,True,0.01344,nearest catchment
+BRDC-0119,True,0.00805,nearest catchment
+BRDC-0120,True,0.0077,nearest catchment
+BRDC-0123,True,,inside a catchment
+BRDC-0124,True,,inside a catchment
+BRDC-0126,True,,inside a catchment
+BRDC-0127,True,,inside a catchment
+BRDC-0128,True,,inside a catchment
+BRDC-0129,True,,inside a catchment
+BRDC-0130,True,,inside a catchment
+BRDC-0131,False,,none within the 0.02 deg box
+BRDC-0132,True,,inside a catchment
+BRDC-0133,True,,inside a catchment
+BRDC-0134,True,,inside a catchment
+BRDC-0135,True,,inside a catchment
+BRDC-0136,True,,inside a catchment
+BRDC-0137,True,,inside a catchment
+BRDC-0138,True,,inside a catchment
+BRDC-0139,True,,inside a catchment
+BRDC-0140,False,,none within the 0.02 deg box
+BRDC-0141,True,,inside a catchment
+BRDC-0142,True,,inside a catchment
+BRDC-0143,True,,inside a catchment
+BRDC-0144,True,,inside a catchment
+BRDC-0145,True,,inside a catchment
+BRDC-0146,True,,inside a catchment
+BRDC-0147,True,,inside a catchment
+BRDC-0148,True,,inside a catchment
+BRDC-0149,True,,inside a catchment
+BRDC-0150,True,,inside a catchment
+BRDC-0151,True,,inside a catchment
+BRDC-0152,True,,inside a catchment
+BRDC-0153,True,,inside a catchment
+BRDC-0154,True,,inside a catchment
+BRDC-0155,True,0.01547,nearest catchment
+BRDC-0156,True,,inside a catchment
+BRDC-0157,True,,inside a catchment
+BRDC-0158,True,,inside a catchment
+BRDC-0159,True,,inside a catchment
+BRDC-0160,True,,inside a catchment
+BRDC-0161,True,,inside a catchment
+BRDC-0162,True,,inside a catchment
+BRDC-0163,True,,inside a catchment
+BRDC-0164,True,,inside a catchment
+BRDC-0166,True,,inside a catchment
+BRDC-0167,True,,inside a catchment
+BRDC-0168,True,,inside a catchment
+BRDC-0171,True,,inside a catchment
+BRDC-0172,True,,inside a catchment
+BRDC-0173,True,,inside a catchment
+BRDC-0174,True,,inside a catchment
+BRDC-0176,True,,inside a catchment
+BRDC-0178,True,,inside a catchment
+BRDC-0179,True,,inside a catchment
+BRDC-0180,True,,inside a catchment
+BRDC-0181,True,,inside a catchment
+BRDC-0182,True,,inside a catchment
+BRDC-0183,True,,inside a catchment
+BRDC-0184,True,,inside a catchment
+BRDC-0185,True,,inside a catchment
+BRDC-0186,True,,inside a catchment
+BRDC-0187,True,,inside a catchment
+BRDC-0188,True,,inside a catchment
+BRDC-0189,True,,inside a catchment
+BRDC-0190,True,,inside a catchment
+BRDC-0192,True,,inside a catchment
+BRDC-0193,True,0.02739,nearest catchment
+BRDC-0194,True,,inside a catchment
+BRDC-0195,True,,inside a catchment
+BRDC-0196,True,,inside a catchment
+BRDC-0198,True,,inside a catchment
+BRDC-0199,True,,inside a catchment
+BRDC-0200,True,,inside a catchment
+BRDC-0201,True,,inside a catchment
+BRDC-0203,True,,inside a catchment
+BRDC-0204,True,,inside a catchment
+BRDC-0206,True,,inside a catchment
+BRDC-0207,True,,inside a catchment
+BRDC-0209,True,,inside a catchment
+BRDC-0213,True,,inside a catchment
+BRDC-0214,True,,inside a catchment
+BRDC-0215,True,,inside a catchment
+BRDC-0216,True,,inside a catchment
+BRDC-0217,True,,inside a catchment
+BRDC-0218,True,0.01018,nearest catchment
+BRDC-0220,True,,inside a catchment
+BRDC-0221,True,,inside a catchment
+BRDC-0222,True,,inside a catchment
+BRDC-0224,True,,inside a catchment
+BRDC-0226,True,,inside a catchment
+BRDC-0227,True,,inside a catchment
+BRDC-0228,True,,inside a catchment

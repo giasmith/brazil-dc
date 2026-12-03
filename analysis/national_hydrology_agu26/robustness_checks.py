@@ -9,9 +9,13 @@
 
 Reads only committed outputs (no network):
     python analysis/national_hydrology_agu26/robustness_checks.py [--out DIR]
-Writes <DIR>/threshold_sensitivity.csv and <DIR>/groundwater_trend_robustness.csv (DIR defaults to ./runs/robustness).
+Writes <DIR>/threshold_sensitivity.csv, groundwater_trend_robustness.csv, spatial_assignment.csv and
+spatial_assignment_sites.csv (DIR defaults to ./runs/robustness).
+3. Spatial assignment: the NEAR_MAX tolerance changes only sites matched to the nearest catchment by distance;
+   sites inside a catchment keep their reach. Aggregate share per tolerance from the committed sensitivity table.
 """
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -115,6 +119,31 @@ R = pd.DataFrame(rows).merge(U[["cdugf", "nmugf", "gws_sig_decline"]], on="cdugf
 R["sites"] = R.cdugf.map(S.groupby("ugrh_cd").size()).fillna(0).astype(int)
 R.to_csv(OUT / "groundwater_trend_robustness.csv", index=False)
 
+# ------------------------------------------------------------------ 3. spatial assignment (reach matching)
+# Aggregate: the share >= 30 % of Q95 at each NEAR_MAX tolerance, from the committed sensitivity run (redoing it needs
+# ANA's remote catchment file). Individual: which facility-level sites lie inside a catchment (their reach cannot change
+# with the tolerance) and which are matched by distance (dc_sites_microbasin_raw.json, 'nearest_deg').
+mb = json.loads((IN / "dc_sites_microbasin_raw.json").read_text())
+fac = S[S.site_level]
+site_rows = []
+for sid in fac.inventory_id:
+    rec = (mb.get(sid) or {}).get("2020")
+    site_rows.append(dict(inventory_id=sid, has_catchment=rec is not None,
+                          nearest_deg=(rec or {}).get("nearest_deg", np.nan) if rec is not None else np.nan))
+P = pd.DataFrame(site_rows)
+P["match"] = np.where(~P.has_catchment, "none within the 0.02 deg box",
+                      np.where(P.nearest_deg.isna(), "inside a catchment", "nearest catchment"))
+P.to_csv(OUT / "spatial_assignment_sites.csv", index=False)
+inside = set(P.loc[P.match == "inside a catchment", "inventory_id"])
+nm = pd.read_csv(IN / "validation" / "2026-12-03_near_max_sensitivity.csv")
+A = pd.DataFrame(dict(near_max_deg=nm.near_max_deg, approx_km=(nm.near_max_deg * 111.32).round(2),
+                      covered=nm["sites.covered"], high_plus_2020=nm["surface.high_plus.2020"],
+                      share_pct_2020=(100 * nm["surface.high_plus.2020"] / nm["sites.covered"]).round(1),
+                      inside_catchment=len(inside),
+                      by_distance=[int(((P.match == "nearest catchment") & (P.nearest_deg <= d)).sum()) for d in nm.near_max_deg]))
+A["check_covered"] = A.inside_catchment + A.by_distance      # must equal 'covered' in the sensitivity run
+A.to_csv(OUT / "spatial_assignment.csv", index=False)
+
 # ------------------------------------------------------------------ summary
 print("Surface water, covered sites at or above each of ANA's class boundaries:")
 print(T.pivot_table(index="rule", columns="scenario", values="sites", sort=False).to_string())
@@ -125,5 +154,7 @@ summ = R.groupby("check", sort=False).apply(lambda d: pd.Series(dict(
 print(summ.to_string())
 always = R.groupby("cdugf").sig_decline.all()
 keep = R[R.cdugf.isin(always[always].index)].drop_duplicates("cdugf")
+print("\nSpatial assignment (aggregate share by tolerance; individual: sites inside a catchment):")
+print(A.to_string(index=False))
 print(f"\nSignificant in every check: {len(keep)} basins, {keep.sites.sum()} sites; with sites: "
       + ", ".join(sorted(keep.loc[keep.sites > 0, "nmugf"])))

@@ -213,24 +213,27 @@ poster's AR(1) test is the strictest of these.
 6. Inventory: verify the 31 "as recorded (unverified)" coordinates and the 13 possible double counts.
 7. ReData: which MW figure does the law's WUE apply to, and should the cap be compared with Q95 or with Q95 − demand?
 
-## AGU poster status (draft 7, 2026-12-03 evening)
+## AGU poster status (draft 7 final, 2026-12-03 evening)
 
 `agu26/poster/GC33D-0415_poster_draft7_44x36.pptx` (44 × 36 in), built by `build_poster_hydro5.py` (the builder keeps its
-name; it now writes draft 7); `GC33D-0415_poster_draft7_preview.pdf` beside it (LibreOffice render, substitutes the
-font). Drafts 5 and 6 are kept unchanged. **Preflight: 0 FAIL, 0 WARN**; 33/33 kit tests; validator 0 FAIL / 1 WARN /
-49 OK / 5 INFO (3 new checks for the draft-7 numbers).
-- Draft 7 = draft 6 + the robustness checks, as text swaps (no new panels; Gia approved 2026-12-03):
-  Methods 4 (reproducibility), Finding 1 (+ "124 of 131 sit above their basin's class, none below"), Finding 3
-  (+ "robust to other error models and windows"), Figure 3 caption (+ NEAR_MAX 0–2 km → 63–65 %), Limits (+ ANA's
-  1:1,000,000 scale). To make room: Abstract "The Challenge", Methods 1–3 and the first limit line were shortened
-  (same content; "via Earth Engine" dropped from Methods 3).
+name; it now writes draft 7); `GC33D-0415_poster_draft7_preview.pdf` beside it (LibreOffice render: Source Sans 3 in place
+of Franklin Gothic). Drafts 5 and 6 are unchanged. Full changelog: `agu26/poster/CHANGELOG_draft7.md`; validation:
+`analysis/national_hydrology_agu26/validation/2026-12-03_draft7_final_validation.md` (validator 0 FAIL / 1 WARN / 55 OK /
+5 INFO with 9 draft-7 checks; preflight 0 FAIL / 0 WARN; 33/33 kit tests).
+- Draft 7 = draft 6 + text swaps only (Gia approved): reproducibility (Methods 4), reservoir reaches cited to ANA NT 75/2020
+  (Methods 2), "124 of 131 (94.7 %) … none below" (Finding 1), groundwater robustness (Finding 3), match tolerance 63–65 %
+  and 148 of 149 keep their reach (Figure 3 caption), ANA's 1:1,000,000 scale cited and 29 of 149 unverified coordinates
+  (limits), mapped-reach wording instead of sourcing language, NT 75/2020 in the references.
+- Not changed (Gia to decide): the bar labels inside the Figure 3 image still say "Site's own reach" / "Own reach".
+- "Byte for byte" holds for ANA's basin files only; GRACE matched to 7e-15 cm and GLDAS to 24 months, so the poster says
+  "matched" and "GLDAS only partly checked".
 - Contact email: nqj5zk@virginia.edu. QR → https://github.com/giasmith/brazil-dc (opens `main`: merge this branch before
   9 Dec so visitors see the checks). `figs/qr_explorer.png` (map explorer, 17 Sep build, 110 sites) is kept.
 - Affiliations confirmed by Gia: Venkataraman Lakshmi = Johns Hopkins; Kathryn A. Geoffroy = Duke; J. (Jess) Reia =
   UVA School of Data Science.
 - Validated on Rivanna: jobs 23867060 and 23868229, 0 FAIL / 1 WARN (reservoir reaches, explained) / 5 INFO.
-Left before printing at UVA (after Friday 4 Dec): export the print PDF from PowerPoint; Duke may prefer an official
-blue logo file.
+Left before printing at UVA (after Friday 4 Dec): export the print PDF from PowerPoint and run `poster_preflight.py` on it;
+Duke may prefer an official blue logo file.
 
 ## Second study on this branch: the incentive–feasibility framework (`analysis/incentive_feasibility/`)
 
