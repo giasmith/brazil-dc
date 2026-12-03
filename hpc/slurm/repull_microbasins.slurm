@@ -18,6 +18,7 @@ cd "${SLURM_SUBMIT_DIR:-.}"
 source hpc/config.local.sh 2>/dev/null || source hpc/config.example.sh
 module purge && module load miniforge
 source activate "$AGU_PULL_ENV"
+export PATH="$AGU_PULL_ENV/bin:$PATH"   # the env first even if the job inherited an already-active env (sbatch exports the caller's environment)
 
 A="$BRAZIL_REPO/analysis/national_hydrology_agu26"
 OUT="$AGU_RUNS/repull_${SLURM_JOB_ID:-local}"

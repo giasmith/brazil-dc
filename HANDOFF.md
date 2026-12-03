@@ -171,6 +171,17 @@ The framework's settings are provisional (folder README, "Provisional choices");
   run the same command in an interactive job with more memory (`ijob -A <alloc> -p interactive -c 4 --mem=16G`),
   provided the compute node can reach conda-forge (untested). Not recommended: `LD_LIBRARY_PATH=$CONDA_PREFIX/lib`
   also works but puts conda's libraries in front of every system program in the job.
+- **`setup_env.sh` reports `No module named 'pyarrow'` although mamba installed it, and pip puts h3 under
+  `~/.local/lib/python3.14/`:** the script was run from a shell where `$AGU_ENV` was already active, so after
+  `module load miniforge` plain `python` was the base Python 3.14 (Rivanna, 2026-12-03). Fixed: the script now calls
+  `$AGU_ENV/bin/python` by path, and every Slurm script puts `$AGU_ENV/bin` first on PATH after activating (sbatch
+  passes the caller's environment to the job). The stray copy is harmless but worth removing, from a fresh shell:
+  `module load miniforge && python -m pip uninstall -y h3` (that is the base Python's user copy, not the env's).
+- **Framework `REPORT.md` shows `ReData nudge ... = +nan`, and `summary_by_setting.csv` has no
+  `water_exclude_critical = None` row (quick test 23868425):** a pandas 3 change. `.astype(str)` now leaves NaN as
+  missing, and `groupby`/`pivot_table` dropped those rows silently. Fixed in `summarize.py` (`as_label`). The sweep
+  outputs are unaffected; only the summary needs re-running:
+  `sbatch -A <alloc> --export=ALL,SWEEP_DIR=$AGU_RUNS/framework_<sweep job id> hpc/slurm/framework_summary.slurm`.
 - **`git push` from Rivanna: `could not read Username`:** Rivanna has no GitHub credentials, and Claude Code's `!` shell
   cannot answer a password prompt. Push from an ordinary SSH terminal (not inside Claude): `git -c push.negotiate=true
   push`, user name `giasmith`, password = a fine-grained personal access token limited to this repo (Contents: write).

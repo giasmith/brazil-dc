@@ -135,7 +135,7 @@ Paulo–Campinas–Rio corridor, −48.6 to −41.6° E, −24.4 to −21.0° N)
 | Own reach ≥ 30 % of Q95 | 94/149 (63 %) in 2020 → 103 (2040) → 102 (68 %, 2040mc) |
 | Critical (> 100 %) | 43 → 45 → 46 |
 | Change 2020 → 2040mc | 22 sites worsen, none improves |
-| Basins hide local stress | 123 sites sit in basins whose typical reach is Low; 68 of them draw on reaches ≥ 30 % (76 in 2040mc) |
+| Basins hide local stress | 123 sites sit in basins whose typical reach is Low; 68 of them draw on reaches ≥ 30 % (76 in 2040mc with the 2020 basin class held; 75 of 121 with the 2040mc basin class) |
 | Operating vs planned (≥ 30 %, 2040mc) | 91/133 operating; 11/16 planned or under construction (2020: 83/133, 11/16) |
 | Ceará coast | 12/12 covered sites Critical in 2020 (all ANA-intermittent, Q95 = 5e-5 m³/s) |
 | Groundwater, pixels | storage falls in 85.8 % of Brazil's GLDAS pixels; median −4.13 mm/yr |
@@ -150,6 +150,13 @@ Table 1 (six basins with the most placed sites): Paraná 68 sites, 28/44 ≥ 30 
 
 **Sensitivity to NEAR_MAX** (`validation/2026-12-03_near_max_sensitivity.csv`): from 0 to 0.01° the covered count
 moves 148–152 and the share ≥ 30 % stays 63–64 %; at 0.02° (the search radius) 161 covered, 104 (65 %) ≥ 30 %.
+
+**Robustness checks** (`robustness_checks.py` → `validation/robustness_2026-12-03/`, checks only): at ANA's other class
+boundaries, 142 (≥ 5 %), 56 (≥ 70 %) and 43 (> 100 %) of 149 sites in 2020; 124 of the 131 sites whose basin has a ranked
+typical class sit on a reach in a higher ANA class, none lower. GLDAS GWS: all 17 significant basins stay significant
+with Newey–West (lag 12/24) and moving-block-bootstrap SEs (which flag 24–34); 15 of 17 with a 2005 start or with all
+months to 2026-09 (the 2 that drop hold no sites); the five basins with data centers (47 sites) pass every check. The
+poster's AR(1) test is the strictest of these.
 
 ## Known limitations
 
