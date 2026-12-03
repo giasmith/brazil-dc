@@ -1,7 +1,8 @@
 #!/bin/bash
 # Re-run the AGU26 analysis from the committed inputs and check every poster number (minutes, 1 core).
 #   sbatch -A <your_allocation> hpc/slurm/validate_agu.slurm
-# Expected on 2026-12-03: 0 FAIL, 1 WARN (ANA bal_perc on 4 reservoir reaches), figures differ by < 1 % of pixels.
+# Expected on 2026-12-03: 0 FAIL, 1 WARN (ANA bal_perc on 4 reservoir reaches), 5 INFO: the re-drawn figures differ
+# from the poster PNGs in 0.3-0.6 % of pixels (the validator reports INFO below 2 %, WARN at 2 % or more).
 #SBATCH --job-name=agu-validate
 #SBATCH --partition=standard
 #SBATCH --nodes=1
@@ -10,11 +11,13 @@
 #SBATCH --mem=8G
 #SBATCH --time=00:30:00
 #SBATCH --output=slurm-%x-%j.out
-set -euo pipefail
+set -eo pipefail   # not -u: conda's activate scripts read unset variables and would abort under set -u
 cd "${SLURM_SUBMIT_DIR:-.}"
 source hpc/config.local.sh 2>/dev/null || source hpc/config.example.sh
 module purge && module load miniforge
 source activate "$AGU_ENV"
+export PROJ_NETWORK=OFF   # conda's PROJ activation turns this ON (no proj-data); ON changes the SAD69-based ESRI:102033
+                          # basin areas by up to 6e-5 vs the committed values. OFF reproduces them (found on Rivanna, job 23866269)
 export MPLBACKEND=Agg
 
 RUN="$AGU_RUNS/validate_${SLURM_JOB_ID:-local}"

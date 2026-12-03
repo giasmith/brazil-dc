@@ -160,6 +160,9 @@ moves 148–152 and the share ≥ 30 % stays 63–64 %; at 0.02° (the search ra
 - **Reservoir reaches:** on 4 reaches with a reservoir (`nmres`: PCH Edgard de Souza; UHE Paranoá ×2; UHE Luís
   Eduardo Magalhães), ANA's `bal_perc` ≠ 100·dem_acm/disp_q95 (7 sites, 21 site-scenarios). The poster uses ANA's
   `bal_perc`; with dem/Q95 the 4 Lake Paranoá (DF) sites would be Low, not Medium. No ≥ 30 % count changes.
+- **Scale:** ANA's metadata gives the balance layer as 1:1,000,000 and "not recommended" for local use (municipalities,
+  very small basins); its availability base covers only watercourses draining > 5 km² (NT 75/2020). Reach-level use at
+  facilities is below ANA's recommended scale: state it as a limitation (candidate line for the poster's limits box).
 - **ANA's 2040 demand** does not include new data-center demand; 2040mc changes both Q95 and demand.
 - **GRACE resolution** (~150,000 km²) is coarser than 47 of 64 basins, including PCJ and the RJ coast.
 - **GLDAS-2.2 CLSM** has no groundwater-pumping scheme: declines reflect climate and assimilated GRACE signal, not
@@ -185,8 +188,14 @@ moves 148–152 and the share ≥ 30 % stays 63–64 %; at 0.02° (the search ra
 
 ## Outstanding scientific questions
 
-1. Reservoir reaches: should a site on a reservoir use ANA's `bal_perc` (as now) or dem/Q95? Ask ANA or read the
-   method note; report both if they differ in a class that matters.
+1. Reservoir reaches — **answered 2026-12-03 from ANA's own documents** (no further search needed): ANA's supply term
+   is "Q95 plus the extra guarantee reservoirs provide" (metadata record
+   https://metadados.snirh.gov.br/geonetwork/srv/api/records/35f247ac-b5c4-419e-9bdb-dcb20defb1f4), and Nota Técnica
+   nº 75/2020/SPR sets supply *below dams* as the reservoir's minimum operating release plus the reach's incremental
+   Q95, and in regularisation reservoirs as the 95 %-guarantee regularisation potential (electricity-sector reservoirs
+   excepted) (https://metadados.snirh.gov.br/files/7ac42372-3605-44a4-bae4-4dee7af1a2f8/NT75_2020.pdf). So `bal_perc`
+   ≠ 100·dem/Q95 on those 4 reaches by design; using ANA's `bal_perc`, as the poster does, is correct. The validator's
+   WARN is expected and explained. Still worth one sentence in the paper's methods.
 2. Water source: which sites are on municipal supply that imports from another basin (Cantareira/PCJ, Paranoá/DF)?
 3. Exact meaning of ANA's UGRH class shares (share of river length or of reaches?); the caption says "share of the
    river network".

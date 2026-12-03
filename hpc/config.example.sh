@@ -3,7 +3,8 @@
 # Every Slurm script in hpc/slurm/ sources hpc/config.local.sh if it exists, else this file.
 # Nothing secret belongs here: Earth Engine credentials live in ~/.config/earthengine/, never in the repo.
 
-export BRAZIL_REPO="${BRAZIL_REPO:-$HOME/brazil-dc}"                  # the clone of this branch
+# The clone of this branch: by default the repo this file sits in (works wherever you cloned it).
+export BRAZIL_REPO="${BRAZIL_REPO:-$(git -C "$(dirname "${BASH_SOURCE[0]}")/.." rev-parse --show-toplevel 2>/dev/null || echo "$HOME/brazil-dc")}"
 export BRAZIL_SCRATCH="${BRAZIL_SCRATCH:-/scratch/$USER/brazil-agu}"  # runs, logs, large data (scratch is purged; copy keepers to /project or /standard)
 export AGU_RUNS="${AGU_RUNS:-$BRAZIL_SCRATCH/runs}"
 export AGU_ENV="${AGU_ENV:-/scratch/$USER/envs/brazil-agu}"           # conda env from environment/agu-analysis.yml
