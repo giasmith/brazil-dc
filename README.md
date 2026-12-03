@@ -71,6 +71,16 @@ Steps 1–5 are done and committed; re-pull them only to check the inputs (`hpc/
 0.005°). Environments: `environment/agu-analysis.yml` (analysis, validation, poster), `environment/agu-pull.yml`
 (GDAL + earthengine-api), versions actually used in `environment/VERSIONS_RECORDED.md`.
 
+### 4b. Incentive–feasibility framework (new paper, same branch)
+
+```bash
+bash hpc/run_framework.sh <your_allocation> quick   # smoke test
+bash hpc/run_framework.sh <your_allocation>         # 50-task sweep + summary -> $AGU_RUNS/framework_<jobid>/REPORT.md
+```
+
+Three scripts in `analysis/incentive_feasibility/` (`build_cells.py`, `run_sweep.py`, `summarize.py`); every setting is
+at the top of `run_sweep.py`. See that folder's README.
+
 ### 5. Slurm scripts (`hpc/slurm/`)
 
 | Script | What | Resources |

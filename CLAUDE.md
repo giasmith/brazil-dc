@@ -205,6 +205,33 @@ Open before printing at UVA (after Friday 4 Dec): (1) contact email; (2) check t
 program and whether Peter Beling stays under UVA; (3) the QR points to the 17 Sep map-explorer build: refresh or
 retarget; (4) Duke may prefer an official blue logo file; (5) export the print PDF from PowerPoint.
 
+## Second study on this branch: the incentive–feasibility framework (`analysis/incentive_feasibility/`)
+
+Added 2026-12-03 evening at Gia's request, for a **new journal paper** (not the poster). It asks where locations that
+look attractive under fiscal and engineering criteria become unsuitable once water, territorial and ecological
+constraints govern siting. Literature brief behind the design: Gia has `article.md` (STORM run, 75 sources).
+- Three scripts: `build_cells.py` (national H3 table; res 6 committed), `run_sweep.py` (Slurm array; **all settings at
+  the top**), `summarize.py`. One command: `bash hpc/run_framework.sh <allocation> [quick]`.
+- Surfaces: T = Σ wᵢfᵢ over five factors (energy, grid, connectivity, flat, developable); W = T with basin water
+  exclusion and graded water/drought penalties; R = W with territory/conservation-unit exclusions and an ecology
+  penalty. 216 constraint configs × 1,001 weight vectors (equal weights + 1,000 Dirichlet draws, same draws in every
+  config, seed 20261203).
+- Evaluation: blocked leave-one-block-out CV (H3 res-2 blocks) choosing the weight draw on training facilities;
+  held-out median percentile rank, top-decile capture, continuous Boyce index; Spearman and top-decile Jaccard T vs R.
+- **Everything in `run_sweep.py` SETTINGS and `build_cells.py` factor definitions is provisional** (listed in the
+  folder README). Treat them as Gia's decisions to confirm, the same way the AGU method is fixed.
+- Keep it simple: Gia asked for the least complicated version. Prefer editing SETTINGS over adding scripts or options.
+- Next methodological step if Gia wants it: reach-level water per cell (download ANA's 3.9 GB catchment file to
+  scratch, point-in-polygon of cell centres) as an HPC job; not done yet.
+
+## Using Claude (with the claude-science plugin) on Rivanna
+
+Start Claude Code in the repo on a login node (`cd ~/brazil-dc && claude`). Cells that the claude-science plugin runs
+execute on that login node, so keep them to quick checks (reading `REPORT.md`, plotting a CSV, `--quick` tests).
+Send anything longer than a few minutes through Slurm (`bash hpc/run_framework.sh`, `sbatch hpc/slurm/*.slurm`):
+login nodes are shared, and UVA asks that heavy work run through Slurm, not on them. A good first prompt: "Read CLAUDE.md and HANDOFF.md,
+run the AGU validation job, then the framework quick test, and report."
+
 ## Where things are
 
 - `analysis/national_hydrology_agu26/`: the AGU pipeline, its inputs, committed outputs, `expected/` (frozen values
@@ -214,4 +241,5 @@ retarget; (4) Duke may prefer an official blue logo file; (5) export the print P
 - `scripts/`: `pull_brazil_water.py`, `update_dc_inventory_2026_12.py`, `gpkg_read.py` (plus `main`'s Ceará scripts).
 - `map_explorer/data/`: the living inventory (235 rows), the Sep snapshot (110), the pre-update file (119) and
   `inventory_updates/` (changelog, PeeringDB classification).
-- `environment/`, `hpc/`: environments, versions recorded, Slurm scripts.
+- `analysis/incentive_feasibility/`: the framework (three scripts, inputs, `cells_r6.parquet`, README).
+- `environment/`, `hpc/`: environments, versions recorded, Slurm scripts, `run_framework.sh`.
