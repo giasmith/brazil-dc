@@ -1,6 +1,6 @@
 # Findings provenance: every poster figure, table and number → the script and key that make it
 
-Poster: `agu26/poster/GC33D-0415_poster_draft5_44x36.pptx`, built by `agu26/poster/build_poster_hydro5.py`.
+Poster: `agu26/poster/GC33D-0415_poster_draft7_44x36.pptx` (drafts 5 and 6 kept), built by `agu26/poster/build_poster_hydro5.py`.
 Analysis folder: `analysis/national_hydrology_agu26/` (`A/` below). "Key" = path in `A/headline_numbers.json`,
 written by `A/national_hydrology_figures.py` (section "headline numbers") and checked by `A/validate_agu_findings.py`
 against `A/expected/headline_numbers.json` and against the constants in `build_poster_hydro5.py`.
@@ -41,6 +41,11 @@ Row-by-row check: `validate_agu_findings.py` → `check_poster` ("Table 1 …").
 | Finding 2 | 94 of 149 (2020) → 102 (2040mc); 22 worsen, none improve | `HIGHPLUS, WORSEN_2040MC` | `surface.high_plus`, `.worsen_2020_to_2040mc`, `.improve_2020_to_2040mc` |
 | Finding 3 | 47 sites; Brasília −12.4 ± 4.3 mm/yr | `GWS_SIG_SITES`, literal | `groundwater.sites_in_gws_sig_decline_basins`; `table1[Paranaíba]` |
 | Finding 4 | median 0.08 %; 17 of 58; 5 Ceará reaches | `CAP_MEDIAN_PCT, CAP_NO_HEADROOM, CAP_OVER_Q95` | `redata.median_cap_pct_q95`, `.no_headroom`, `.cap_over_q95`, `.cap_over_q95_states` |
+| Methods 4 (draft 7) | "all numbers reproduced exactly (Mac, Linux, UVA Rivanna); re-pulled ANA and GRACE data matched" | literal | `validate_agu_findings.py` reports: `validation/2026-12-03_container_validation_report.md`, Rivanna jobs 23867060 and 23868229 (0 FAIL); re-pull: `validation/2026-12-03_mac_qgis_repull_check.md` (GLDAS only spot-checked, so not named) |
+| Finding 1 (draft 7) | "124 of 131 sit above their basin's class, none below" (2020) | `CLASS_HIGHER, CLASS_RANKED, CLASS_LOWER` | `A/robustness_checks.py` → `threshold_sensitivity.csv`, row "reach class vs basin typical class", 2020 (`sites` = higher, `covered` = ranked, `basin_low_hits` = lower); 18 sites in basins ANA labels intermittent are not ranked |
+| Finding 3 (draft 7) | "robust to other error models and windows" | `GW_ROBUST_BASINS` | `A/robustness_checks.py` → `groundwater_trend_robustness.csv`: all 5 significant basins with sites stay significant under Newey–West (lag 12, 24), block bootstrap (12/24/36-month blocks), a 2005 start and data to 2026-09 |
+| Figure 3 caption (draft 7) | "Matching tolerances of 0–2 km give 63–65 % at ≥ 30 % (2020)" | `NEAR_KM, NEAR_SHARE_RANGE` | `A/validation/2026-12-03_near_max_sensitivity.csv` (NEAR_MAX 0–0.02°; `surface.high_plus.2020 / sites.covered`) |
+| Limits (draft 7) | "ANA advises against local use of its 1:1,000,000 balance" | literal | ANA metadata record (CLAUDE.md, Known limitations: Scale) |
 | Script assertion | 63 % and 68 % | `assert` in `build_poster_hydro5.py` | `surface.high_plus_pct` |
 
 ## Supporting numbers (not printed, used in the narrative and the handoff)

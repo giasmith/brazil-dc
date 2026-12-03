@@ -178,6 +178,36 @@ def check_poster(H: dict):
         log("OK" if printed == computed else "FAIL", "poster", f"Table 1 {row[0]}: poster {printed}, analysis {computed}")
 
 
+def check_robustness(inp: Path, run: Path):
+    """Draft 7 numbers from the checks: robustness_checks.py on this run, and the committed NEAR_MAX sensitivity table
+    (that one needs the network to redo, so it is read, not re-run)."""
+    P = poster_constants()
+    if "CLASS_HIGHER" not in P:
+        return
+    out = run / "robustness"
+    r = subprocess.run([sys.executable, str(HERE / "robustness_checks.py"), "--inputs", str(inp), "--tables", str(run),
+                        "--out", str(out)], capture_output=True, text=True)
+    if r.returncode:
+        log("FAIL", "poster", f"robustness_checks.py exited {r.returncode}: {r.stderr[-300:]}")
+        return
+    T = pd.read_csv(out / "threshold_sensitivity.csv")
+    c = T[(T.rule == "reach class vs basin typical class") & (T.scenario.astype(str) == "2020")].iloc[0]
+    got = (int(c.sites), int(c.covered), int(c.basin_low_hits))          # higher, ranked, lower (see robustness_checks.py)
+    want = (P["CLASS_HIGHER"], P["CLASS_RANKED"], P["CLASS_LOWER"])
+    log("OK" if want == got else "FAIL", "poster", f"'124 of 131 ... none below' (higher, ranked, lower): poster {want}, analysis {got}")
+    G = pd.read_csv(out / "groundwater_trend_robustness.csv")
+    held = G[G.gws_sig_decline & (G.sites > 0)].groupby("cdugf").sig_decline.all()
+    ok = bool(held.all()) and int(held.sum()) == P["GW_ROBUST_BASINS"]
+    log("OK" if ok else "FAIL", "poster", f"'robust to other error models and windows': {int(held.sum())} of {len(held)} "
+        f"significant basins with sites hold in every check; poster says {P['GW_ROBUST_BASINS']}")
+    nm = pd.read_csv(HERE / "validation" / "2026-12-03_near_max_sensitivity.csv")
+    share = (100 * nm["surface.high_plus.2020"] / nm["sites.covered"]).round()
+    got = (round(nm.near_max_deg.max() * 111.32), (int(share.min()), int(share.max())))
+    want = (P["NEAR_KM"], tuple(P["NEAR_SHARE_RANGE"]))
+    log("OK" if want == got else "FAIL", "poster", f"'tolerances of 0-2 km give 63-65 %' (committed sensitivity table): "
+        f"poster {want}, table {got}")
+
+
 # ------------------------------------------------------------------------------------------------ 6. method checks
 CLS = ["Low", "Medium", "High", "Very high", "Critical"]
 
@@ -287,6 +317,7 @@ def main():
     check_table(run, "dc_sites_hydrology.csv", "inventory_id")
     check_table(run, "ugrh_hydrology_trends.csv", "cdugf")
     check_poster(H)
+    check_robustness(inp, run)
     check_method(inp, run, H)
     check_figures(run)
     return finish(run)

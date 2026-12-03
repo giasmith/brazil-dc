@@ -20,15 +20,18 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ap.add_argument("--inputs", default=str(HERE))
+ap.add_argument("--tables", help="folder with dc_sites_hydrology.csv and ugrh_hydrology_trends.csv (default: --inputs);"
+                " the validator passes its fresh run here")
 ap.add_argument("--out", default="runs/robustness")
 ARGS = ap.parse_args()
 IN, OUT = Path(ARGS.inputs), Path(ARGS.out)
+TAB = Path(ARGS.tables or ARGS.inputs)
 if OUT.resolve() == HERE:
     raise SystemExit("write the checks somewhere else than the analysis folder (rule 3: never overwrite committed outputs)")
 OUT.mkdir(parents=True, exist_ok=True)
 
 CLS = ["Low", "Medium", "High", "Very high", "Critical"]
-S = pd.read_csv(IN / "dc_sites_hydrology.csv")
+S = pd.read_csv(TAB / "dc_sites_hydrology.csv")
 cov = S[S.site_level & (S.reach_2020 != "Not covered")]
 
 # ------------------------------------------------------------------ 1. surface water
@@ -55,7 +58,7 @@ T.to_csv(OUT / "threshold_sensitivity.csv", index=False)
 # in the last two rows: sites = reach in a higher class, basin_low_sites = same class, basin_low_hits = lower class
 
 # ------------------------------------------------------------------ 2. groundwater
-U = pd.read_csv(IN / "ugrh_hydrology_trends.csv")
+U = pd.read_csv(TAB / "ugrh_hydrology_trends.csv")
 L = pd.read_csv(IN / "gldas_clsm_gws_ugrh_monthly.csv")
 L["date"] = pd.to_datetime(L.month + "-15")
 REF = pd.Timestamp("2003-01-01")
