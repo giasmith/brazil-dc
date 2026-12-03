@@ -29,6 +29,12 @@ METRICS = ["removed_water", "removed_rights", "jaccard_T_R", "spearman_T_R", "se
            "fac_prank_T", "fac_prank_R"]
 
 
+def as_label(s):
+    """Setting values as text, with None (read back from CSV as NaN) kept as "None". In pandas 3, .astype(str) leaves
+    NaN missing, and groupby/pivot_table then drop those rows silently (found on Rivanna, quick test 23868425)."""
+    return s.astype(object).where(s.notna(), "None").astype(str)
+
+
 def q(x, p):
     return x.quantile(p)
 
@@ -88,7 +94,7 @@ def main(folder):
     by_cfg.to_csv(folder / "summary_by_config.csv")
     rows = []
     for k in keys:
-        for v, s in d.groupby(d[k].astype(str)):
+        for v, s in d.groupby(as_label(d[k])):
             rows.append({"setting": k, "value": v, **{m: s[m].median() for m in METRICS}, "n_rows": len(s)})
     by_set = pd.DataFrame(rows); by_set.to_csv(folder / "summary_by_setting.csv", index=False)
     cvc = cv.dropna(axis=1, how="all"); cvc.to_csv(folder / "cv_by_config.csv", index=False)
@@ -99,7 +105,7 @@ def main(folder):
     if bid not in by_cfg.index:                          # e.g. a --quick run: report the first config instead
         bid = int(by_cfg.index[0])
     b = by_cfg.loc[bid]; bcv = cvc[cvc.config == bid].iloc[0] if (cvc.config == bid).any() else None
-    d2 = d.assign(**{k: d[k].astype(str) for k in keys if k != "redata_nudge"})
+    d2 = d.assign(**{k: as_label(d[k]) for k in keys if k != "redata_nudge"})
     nud = d2.pivot_table(index=[*[k for k in keys if k != "redata_nudge"], "draw"], columns="redata_nudge", values="sensitive_share_T")
     nudge_delta = (nud[0.3] - nud[0.0]).median() if {0.0, 0.3} <= set(nud.columns) else np.nan
     lines = [f"# Incentive-feasibility sweep: {folder.name}", "",

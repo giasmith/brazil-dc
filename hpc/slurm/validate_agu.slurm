@@ -16,6 +16,7 @@ cd "${SLURM_SUBMIT_DIR:-.}"
 source hpc/config.local.sh 2>/dev/null || source hpc/config.example.sh
 module purge && module load miniforge
 source activate "$AGU_ENV"
+export PATH="$AGU_ENV/bin:$PATH"   # the env first even if the job inherited an already-active env (sbatch exports the caller's environment)
 export PROJ_NETWORK=OFF   # conda's PROJ activation turns this ON (no proj-data); ON changes the SAD69-based ESRI:102033
                           # basin areas by up to 6e-5 vs the committed values. OFF reproduces them (found on Rivanna, job 23866269)
 export MPLBACKEND=Agg
