@@ -25,7 +25,7 @@ from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, DEMI, GREY, M, 
                             W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, todo)
 from build_poster_draft import caption, figure, numbered, table_auto  # noqa: E402
 
-OUT = HERE / "GC33D-0415_poster_draft6_44x36.pptx"
+OUT = HERE / "GC33D-0415_poster_draft7_44x36.pptx"
 EMAIL = "nqj5zk@virginia.edu"
 # QR target (Gia, 2026-12-03): the GitHub repo, whose main branch holds the full AGU analysis. The map explorer
 # (figs/qr_explorer.png, giasmith.github.io/brazil-dc/map_explorer/) still shows the 17 Sep inventory (110 sites),
@@ -52,6 +52,13 @@ WORSEN_2040MC = 22
 LOW_BASIN, LOW_BASIN_HIGHPLUS_2020 = 123, 68
 GWS_DECLINE_SHARE, GWS_MEDIAN, GWS_SIG_SITES = 0.858, 4.13, 47
 CAP_SITES, CAP_MEDIAN_PCT, CAP_NO_HEADROOM, CAP_OVER_Q95, CAP_LPS_100MW = 58, 0.08, 17, 5, 1.39
+# checks (draft 7): robustness_checks.py -> validation/robustness_2026-12-03/; validation/2026-12-03_near_max_sensitivity.csv
+CLASS_HIGHER, CLASS_RANKED, CLASS_LOWER = 124, 131, 0      # 2020: own reach vs basin's typical class (basins with a ranked class)
+GW_ROBUST_BASINS = 5   # basins with sites that stay significant in every groundwater check: backs "robust" in finding 3
+NEAR_KM, NEAR_SHARE_RANGE = 2, (63, 65)                    # NEAR_MAX 0-0.02 deg (~2 km): share >= 30 % of Q95, 2020
+CLASS_PCT = 94.7                                           # 100 * CLASS_HIGHER / CLASS_RANKED
+INSIDE_SITES, UNVERIFIED_COVERED = 148, 29                 # covered sites inside a catchment; covered sites 'as recorded (unverified)'
+RES_REACHES = 4                                            # reservoir reaches where ANA's supply is not Q95 alone (NT 75/2020)
 assert round(100 * HIGHPLUS["2020"] / COVERED) == 63 and round(100 * HIGHPLUS["2040mc"] / COVERED) == 68
 BASINS = [("Basin (city)", "Sites", "Reach ≥ 30 % Q95, 2040 clim.", "Groundwater mm/yr"),
           ("Paraná (São Paulo)", "68", "28 of 44", "−3.4 ± 10.3"),
@@ -97,35 +104,38 @@ def build(out=OUT):
     body(L, ["Brazil's ReData law (2026) ties data-center tax relief to clean power and a water cap. "
              f"We list {INV_ROWS} sites, 58 % in the Southeast."])
     h3(L, "The Challenge")
-    body(L, ["A data center competes for water on one local river or aquifer, where stress can be invisible "
-             "in basin statistics."])
+    body(L, ["Basin statistics can hide stress at a site's reach."])
     h3(L, "The Objective")
-    body(L, ["Compare each site's own river with its basin, now and in 2040, plus 22 years of groundwater change."])
+    body(L, ["Compare each site's mapped reach with its basin, now and in 2040, plus 22 years of groundwater change."])
     h1(L, "Data & Methods")
-    numbered(L, 1, f"Sites: {PLACED} of {INV_ROWS} inventory rows placed; {SITE_LEVEL} at facility level, "
-                   f"{COVERED} inside ANA's mapped catchments ({REACHES} distinct reaches).")
-    numbered(L, 2, "Surface water: ANA's balance, demand as a share of Q95 low flow, by catchment and basin "
-                   "(2020, 2040, 2040 climate). Low < 5, Medium 5–30, High 30–70, Very high 70–100, Critical > 100 %, "
-                   "recomputed from ANA's balance.")
-    numbered(L, 3, "Groundwater: GRACE/GRACE-FO mascons and GLDAS-2.2 with GRACE assimilation, 2003–2024, via "
-                   "Earth Engine. Basin trends ± 2 SE, allowing for seasonality and autocorrelation.")
+    numbered(L, 1, f"Sites: {PLACED} of {INV_ROWS} rows placed; {SITE_LEVEL} at facility level, "
+                   f"{COVERED} inside ANA's catchments ({REACHES} reaches).")
+    numbered(L, 2, "Surface water: ANA's balance (demand ÷ Q95 low flow) per catchment and basin, 2020, 2040 and "
+                   "2040 climate; classes recomputed: Low < 5, Medium 5–30, High 30–70, Very high 70–100, "
+                   f"Critical > 100 %. On {RES_REACHES} reservoir reaches supply includes regulation (ANA 2020).")
+    numbered(L, 3, "Groundwater: GRACE/GRACE-FO mascons and GLDAS-2.2 with GRACE assimilation, 2003–2024. "
+                   "Basin trends ± 2 SE, allowing for seasonality and autocorrelation.")
+    numbered(L, 4, "Checks: numbers reproduced exactly (macOS, Rivanna); re-pulled ANA and GRACE data matched; "
+                   "GLDAS only partly checked.")
     h1(L, "ReData's Water Cap")
     body(L, [f"The law caps water use at 0.05 L per kWh, measured yearly: {CAP_LPS_100MW} L/s per 100 MW at full "
              "load. It limits volume, not where the water comes from."])
     figure(L, FIGS / "fig_nat_redata_cap.png")
-    caption(L, "Figure 5.", f"Cap water as a share of each reach's low flow, for the {CAP_SITES} mapped sites "
+    caption(L, "Figure 5.", f"Cap water as a share of reach low flow, for the {CAP_SITES} mapped sites "
                             "with a published capacity (an upper bound).")
     h1(L, "What This Cannot See")
-    body(L, ["Sites may draw on utilities that import water from other basins.",
-              "Published MW mix IT and facility power; 122 of 235 rows publish none.",
-              "GRACE cannot resolve most of these basins; GLDAS has no withdrawal scheme."])
+    body(L, [f"Reaches are mapped, not confirmed sources (water may be imported); {UNVERIFIED_COVERED} of {COVERED} "
+              "rest on unverified coordinates.",
+              "MW figures mix IT and site power; 122 of 235 lack one.",
+              "GRACE cannot resolve most of these basins; GLDAS has no withdrawal scheme.",
+              "ANA advises against local use of its 1:1,000,000 balance (ANA 2026)."])
 
     # ---- centre: the two maps, then reach-vs-basin and the basin table -----------------
     CA = Stack(s, XC, MAPW, "Centre map 1")
     CB = Stack(s, XC + CENTRE - MAPW, MAPW, "Centre map 2")
     figure(CA, FIGS / "fig_nat_surface_map_ab.png", gap=0.0)
-    caption(CA, "Figure 1.", "Surface-water stress, 2040 climate scenario. Grey: share of each basin's river "
-                             "network at ≥ 30 % of Q95. Dots: each site's own reach. (b) São Paulo–Rio corridor. Brazil Polyconic projection.")
+    caption(CA, "Figure 1.", "Surface-water stress, 2040 climate. Grey: share of each basin's river "
+                             "network at ≥ 30 % of Q95. Dots: each site's mapped reach. (b) São Paulo–Rio corridor. Brazil Polyconic projection.")
     figure(CB, FIGS / "fig_nat_groundwater_map_ab.png", gap=0.0)
     caption(CB, "Figure 2.", f"Groundwater storage fell across {GWS_DECLINE_SHARE:.0%} of Brazil, 2003–2024 "
                              f"(median −{GWS_MEDIAN:.1f} mm/yr), most steeply in central Brazil. (b) The same corridor.")
@@ -134,8 +144,9 @@ def build(out=OUT):
     C1 = Stack(s, XC, SIDE, "Centre lower left", top=y, bottom=lb - 0.3)
     C2 = Stack(s, XC + CENTRE - SIDE, SIDE, "Centre lower right", top=y, bottom=lb - 0.3)
     figure(C1, FIGS / "fig_nat_reach_vs_basin.png", gap=0.0)
-    caption(C1, "Figure 3.", f"The {COVERED} sites with a mapped reach: their basin's typical reach vs. their own "
-                             "(colours as in Figure 1).")
+    caption(C1, "Figure 3.", f"Basin's typical reach vs. the reach at the {COVERED} mapped sites (colours: Fig. 1). "
+                             f"Match tolerances of 0–{NEAR_KM} km give {NEAR_SHARE_RANGE[0]}–{NEAR_SHARE_RANGE[1]} % at ≥ 30 % "
+                             f"(2020); {INSIDE_SITES} of {COVERED} keep their reach.")
     h2(C2, "Table 1. Basins with the most sites")
     table_auto(C2, BASINS, [3.55, 1.05, 2.55, 2.6], gap=0.05,
                align=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
@@ -144,21 +155,23 @@ def build(out=OUT):
     foot_h = 2.6
     R.bottom = BODY_BOTTOM - foot_h - 0.25
     h1(R, "Findings", rule=False)
-    numbered(R, 1, f"Basin averages hide local stress: {LOW_BASIN} sites sit in basins whose typical reach is "
-                   f"Low, yet {LOW_BASIN_HIGHPLUS_2020} draw on reaches already at ≥ 30 % of Q95.")
-    numbered(R, 2, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are at ≥ 30 % of Q95 in 2020, "
+    numbered(R, 1, f"Basin averages hide stress: {LOW_BASIN_HIGHPLUS_2020} of {LOW_BASIN} sites in basins whose typical "
+                   "reach is Low map to reaches at ≥ 30 % of Q95. On ANA's classes (no 30 % cutoff), "
+                   f"{CLASS_HIGHER} of {CLASS_RANKED} ({CLASS_PCT} %) sit above their basin's class, none below.")
+    numbered(R, 2, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are on reaches at ≥ 30 % of Q95 in 2020, "
                    f"{HIGHPLUS['2040mc']} under the 2040 climate scenario; {WORSEN_2040MC} worsen, none improve.")
     numbered(R, 3, f"Groundwater fell beyond 2 SE beneath {GWS_SIG_SITES} sites, most steeply around Brasília "
-                   "(−12.4 ± 4.3 mm/yr).")
+                   f"(−12.4 ± 4.3 mm/yr), in all {GW_ROBUST_BASINS} basins under every estimator and window tested.")
     numbered(R, 4, f"The cap is small next to most rivers (median {CAP_MEDIAN_PCT} % of Q95), but "
                    f"{CAP_NO_HEADROOM} of {CAP_SITES} sites sit on reaches already past low flow, and on "
                    f"{CAP_OVER_Q95} Ceará reaches the cap water alone exceeds it.")
     h1(R, "Groundwater Through Time")
     figure(R, FIGS / "fig_nat_gw_timeseries.png")
-    caption(R, "Figure 4.", "Storage anomalies from 2004–2009, 12-month means, in the six basins with the most "
-                            "sites (count in brackets). Trend: groundwater, mm/yr ± 2 SE.")
+    caption(R, "Figure 4.", "Anomalies vs 2004–2009, 12-month means, six basins with most sites (count). "
+                            "Trend: groundwater mm/yr ± 2 SE.")
     h1(R, "References")
     body(R, ["ANA (2026). Balanço hídrico quantitativo. SNIRH.",
+             "ANA (2020). Nota Técnica nº 75/2020/SPR. SNIRH.",
              "Watkins et al. (2015). JGR Solid Earth 120, 2648–2671.",
              "Li et al. (2019). Water Resour. Res. 55, 7564–7586.",
              "Brasil (2026). Lei nº 15.504 (Redata). DOU.",
@@ -182,7 +195,7 @@ def build(out=OUT):
         x += w + gap
 
     s.notes_slide.notes_text_frame.text = (
-        "DRAFT 6 (2026-12-03): draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
+        "DRAFT 7 final (2026-12-03 evening; changelog agu26/poster/CHANGELOG_draft7.md): draft 6 + robustness checks, mapped-reach wording, ANA NT 75/2020 and scale citations (methods 2 and 4, findings 1-3, Figures 1, 3-5 captions, limits; numbers from robustness_checks.py and the near_max sensitivity table). Draft 6: draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
         "analysis/national_hydrology_agu26/dc_sites_hydrology.csv, ugrh_hydrology_trends.csv. "
         "The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
     prs.save(out)

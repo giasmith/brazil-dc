@@ -178,6 +178,56 @@ def check_poster(H: dict):
         log("OK" if printed == computed else "FAIL", "poster", f"Table 1 {row[0]}: poster {printed}, analysis {computed}")
 
 
+def check_robustness(inp: Path, run: Path):
+    """Draft-7 numbers, checked against robustness_checks.py run on this validation's fresh tables (its spatial section
+    reads the committed NEAR_MAX sensitivity table, which needs the network to redo)."""
+    P = poster_constants()
+    if "CLASS_HIGHER" not in P:
+        return
+    out = run / "robustness"
+    r = subprocess.run([sys.executable, str(HERE / "robustness_checks.py"), "--inputs", str(inp), "--tables", str(run),
+                        "--out", str(out)], capture_output=True, text=True)
+    if r.returncode:
+        log("FAIL", "poster", f"robustness_checks.py exited {r.returncode}: {r.stderr[-300:]}")
+        return
+
+    def same(label, want, got):
+        log("OK" if want == got else "FAIL", "poster", f"{label}: poster {want}, analysis {got}")
+
+    # Finding 1: own reach's ANA class vs the basin's typical class, 2020 (no 30 % cutoff; ANA's class bounds still apply)
+    T = pd.read_csv(out / "threshold_sensitivity.csv")
+    c = T[(T.rule == "reach class vs basin typical class") & (T.scenario.astype(str) == "2020")].iloc[0]
+    hi, ranked, lo = int(c.sites), int(c.covered), int(c.basin_low_hits)   # higher, ranked, lower (see robustness_checks.py)
+    same("Finding 1 '124 of 131 ... none below' (higher, ranked, lower)", (P["CLASS_HIGHER"], P["CLASS_RANKED"], P["CLASS_LOWER"]),
+         (hi, ranked, lo))
+    same("Finding 1 '(94.7 %)'", P["CLASS_PCT"], round(100 * hi / ranked, 1))
+    # Finding 3: every significant basin holding sites stays significant in every check; their sites = GWS_SIG_SITES
+    G = pd.read_csv(out / "groundwater_trend_robustness.csv")
+    sig = G[G.gws_sig_decline & (G.sites > 0)]
+    held = sig.groupby("cdugf").sig_decline.all()
+    held_sites = int(sig.drop_duplicates("cdugf").set_index("cdugf").sites[held[held].index].sum())
+    same("Finding 3 'in all 5 basins under every estimator and window' (basins held / basins, sites)",
+         (P["GW_ROBUST_BASINS"], P["GW_ROBUST_BASINS"], P["GWS_SIG_SITES"]), (int(held.sum()), len(held), held_sites))
+    # Figure 3 caption: aggregate share by tolerance, and sites whose reach cannot depend on it
+    A = pd.read_csv(out / "spatial_assignment.csv")
+    same("Figure 3 'tolerances of 0-2 km' (km, rounded)", P["NEAR_KM"], round(float(A.approx_km.max())))
+    sh = A.share_pct_2020.round()
+    same("Figure 3 '63-65 % at >= 30 %' (aggregate share range)", tuple(P["NEAR_SHARE_RANGE"]), (int(sh.min()), int(sh.max())))
+    same("Figure 3 '148 sites keep their reach' (inside a catchment)", P["INSIDE_SITES"], int(A.inside_catchment.iloc[0]))
+    same("spatial_assignment: inside + by distance = covered at every tolerance", True, bool((A.check_covered == A.covered).all()))
+    # Limits: covered sites on unverified ('as recorded') coordinates
+    S = pd.read_csv(run / "dc_sites_hydrology.csv")
+    cov = S[S.site_level & (S.reach_2020 != "Not covered")]
+    same("Limits '29 of 149 rest on unverified coordinates'", (P["UNVERIFIED_COVERED"], P["COVERED"]),
+         (int(cov.placement.str.startswith("as recorded").sum()), len(cov)))
+    # Methods 2: reservoir reaches where ANA's supply is not Q95 alone (NT 75/2020)
+    mb = json.loads((inp / "dc_sites_microbasin_raw.json").read_text())
+    res = {rec["cotrecho"] for site in mb.values() for rec in site.values()
+           if rec and rec.get("nmres") and rec["disp_q95"] and rec["bal_perc"] is not None
+           and abs(100 * rec["dem_acm"] / rec["disp_q95"] - rec["bal_perc"]) > 1e-3 * max(abs(rec["bal_perc"]), 1e-9)}
+    same("Methods 2 'On 4 reservoir reaches supply includes regulation'", P["RES_REACHES"], len(res))
+
+
 # ------------------------------------------------------------------------------------------------ 6. method checks
 CLS = ["Low", "Medium", "High", "Very high", "Critical"]
 
@@ -287,6 +337,7 @@ def main():
     check_table(run, "dc_sites_hydrology.csv", "inventory_id")
     check_table(run, "ugrh_hydrology_trends.csv", "cdugf")
     check_poster(H)
+    check_robustness(inp, run)
     check_method(inp, run, H)
     check_figures(run)
     return finish(run)
