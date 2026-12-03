@@ -159,11 +159,22 @@ The framework's settings are provisional (folder README, "Provisional choices");
   Interactive runs: `export PROJ_NETWORK=OFF` after `source activate`.
 - **A job fails in seconds right after `source activate`:** the scripts used `set -u`, which conda's activation scripts
   trip. Fixed in commit "Slurm fixes" (all scripts now `set -eo pipefail`). `git pull` and resubmit.
-- **`ModuleNotFoundError: h3` or `pyarrow`:** the env predates the framework. `bash hpc/setup_env.sh` now adds them to an
-  existing env with pip (or by hand: `source activate $AGU_ENV && python -m pip install "h3==4.5.1" "pyarrow>=20"`).
-  Don't use `conda install` on a login node: the solve was killed by the 6 GiB per-user memory cap (Rivanna, 2026-12-03).
-  If a whole new env must be created, do it in an interactive job with more memory (`ijob -A <alloc> -p interactive
-  -c 4 --mem=16G`), provided the compute node can reach conda-forge.
+- **`ModuleNotFoundError: h3` or `pyarrow`:** the env predates the framework. `bash hpc/setup_env.sh` adds them to an
+  existing env: pyarrow from conda-forge with `mamba`, h3 with pip.
+- **`ImportError: ... GLIBCXX_3.4.29 not found` when numpy is imported (job 23867704):** pyarrow came from **pip**. Its
+  wheel loads the system `/lib64/libstdc++.so.6` (GLIBCXX ≤ 3.4.25), and conda's numpy then fails whenever pyarrow is
+  imported first (numpy first hides it). Commit 805050b's setup line caused this; fixed since. Repair:
+  `source activate $AGU_ENV && python -m pip uninstall -y pyarrow && bash hpc/setup_env.sh`, check with
+  `python -c "import pyarrow, numpy, h3"`, then re-run `validate_agu.slurm` (expect 0 FAIL / 1 WARN / 5 INFO; the container
+  gave exactly that with pandas 3.0.5 + pyarrow 26, so pandas 3's pyarrow-backed strings do not move any number).
+  Don't use `conda install` on a login node: its solve was killed by the 6 GiB per-user cap. If `mamba` is killed too,
+  run the same command in an interactive job with more memory (`ijob -A <alloc> -p interactive -c 4 --mem=16G`),
+  provided the compute node can reach conda-forge (untested). Not recommended: `LD_LIBRARY_PATH=$CONDA_PREFIX/lib`
+  also works but puts conda's libraries in front of every system program in the job.
+- **`git push` from Rivanna: `could not read Username`:** Rivanna has no GitHub credentials, and Claude Code's `!` shell
+  cannot answer a password prompt. Push from an ordinary SSH terminal (not inside Claude): `git -c push.negotiate=true
+  push`, user name `giasmith`, password = a fine-grained personal access token limited to this repo (Contents: write).
+  Never paste the token into a Claude chat.
 - **Framework summary job stuck in `PD (DependencyNeverSatisfied)`:** a sweep task failed. `scancel <summary id>`,
   read `$BRAZIL_SCRATCH/logs/ifg-sweep-<job>_<task>.out`, fix, and run `bash hpc/run_framework.sh <alloc> quick` again.
 - The framework jobs are now ordinary bash job scripts (`hpc/slurm/framework_sweep.slurm`, `framework_summary.slurm`),
