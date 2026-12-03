@@ -44,3 +44,16 @@ analysis/**/footprint/before_rgb.png
 analysis/**/footprint/after_rgb.png
 analysis/**/footprint/change_overlay.png
 analysis/**/__pycache__/
+
+# ------------------------------------------------ hpc-agu-validation branch (2026-12-03)
+# Validation and sensitivity runs write here (or to /scratch); never commit them wholesale --
+# copy a run's validation_report.md into analysis/national_hydrology_agu26/validation/ if it is worth keeping.
+/runs/
+slurm-*.out
+hpc/logs/
+hpc/config.local.sh
+# Earth Engine / Google credentials must never enter the repo
+credentials
+*.json.key
+service-account*.json
+.config/

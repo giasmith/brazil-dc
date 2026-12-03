@@ -1,0 +1,10 @@
+{
+  "note": "PNG files printed on poster draft 5 (analysis folder copies)",
+  "sha256": {
+    "fig_nat_surface_map_ab.png": "ebb573979e2e57ee788a5df3d4d8be761a8cc8ad824cd47f0dce56956c028163",
+    "fig_nat_groundwater_map_ab.png": "f84c65fb27ed38047cc4e87435e580e03bc61ad7b60769aeaf2cd7da52b58d44",
+    "fig_nat_reach_vs_basin.png": "a7a1e5331762945c8c8c65af410c700a49ba066d732b255fca6b484f0ceb624d",
+    "fig_nat_gw_timeseries.png": "220356116b05d117ed2ce784f3fc872474f778ebaf78863dbb1769a229e98ac0",
+    "fig_nat_redata_cap.png": "633728529200453098646f991be5fc24ff3ef21c87969f40acdd69de7db18cfe"
+  }
+}

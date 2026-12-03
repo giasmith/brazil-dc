@@ -1,0 +1,187 @@
+"""Draft 5 of the GC33D-0415 poster: maps front and centre, with the authors' three affiliations and logos (2026-12-03).
+
+National numbers: analysis/national_hydrology_agu26/ (dc_sites_hydrology.csv, ugrh_hydrology_trends.csv),
+made by pull_national_hydrology_qgis.py and national_hydrology_figures.py. Figures 4 and 5 (groundwater time
+series, ReData cap) are drawn in the same analysis; see the Methods notes in the speaker notes.
+
+    python build_poster_hydro3.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import build_template as bt  # noqa: E402
+import build_poster_draft as d1  # noqa: E402
+from pptx import Presentation  # noqa: E402
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
+from pptx.util import Inches  # noqa: E402
+
+from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, DEMI, GREY, M, NAVY, ORANGE, PT, SLOT, WHITE,  # noqa: E402
+                            W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, todo)
+from build_poster_draft import caption, figure, numbered, table_auto  # noqa: E402
+
+OUT = HERE / "GC33D-0415_poster_draft5_44x36.pptx"
+
+# Affiliations (Gia, 2026-12-03): Kathryn = Duke CEE, Venkat = JHU Whiting, Jess = UVA SDS.
+AUTHORS = [("Gia Smith", "1"), ("Kathryn A. Geoffroy", "2"), ("J. Reia", "1"),
+           ("Peter A. Beling, PhD", "1"), ("Venkataraman Lakshmi, PhD", "3")]
+AFFILS = [("1", "University of Virginia, School of Data Science"),
+          ("2", "Duke University, Civil & Environmental Engineering"),
+          ("3", "Johns Hopkins University, Whiting School of Engineering")]
+LOGOS = [("uva_sds_lockup.png", 1.05), ("duke_cee_logo_blue.png", 0.7), ("jhu_wse_logo.png", 1.5)]   # file, printed height (in)
+LOGO_BAND = 1.6
+FIGS = HERE / "figs"
+SIDE, CENTRE, GUT = 9.9, 20.7, 0.75
+XL, XC, XR = M, M + SIDE + GUT, M + SIDE + GUT + CENTRE + GUT
+MAPW = 10.1                       # each map figure; two side by side with a 0.5 in gap
+
+# ---- numbers (analysis/national_hydrology_agu26, 2026-12-03) -----------------------
+INV_ROWS, PLACED, SITE_LEVEL, COVERED, REACHES = 235, 231, 164, 149, 93
+HIGHPLUS = {"2020": 94, "2040": 103, "2040mc": 102}
+WORSEN_2040MC = 22
+LOW_BASIN, LOW_BASIN_HIGHPLUS_2020 = 123, 68
+GWS_DECLINE_SHARE, GWS_MEDIAN, GWS_SIG_SITES = 0.858, 4.13, 47
+CAP_SITES, CAP_MEDIAN_PCT, CAP_NO_HEADROOM, CAP_OVER_Q95, CAP_LPS_100MW = 58, 0.08, 17, 5, 1.39
+assert round(100 * HIGHPLUS["2020"] / COVERED) == 63 and round(100 * HIGHPLUS["2040mc"] / COVERED) == 68
+BASINS = [("Basin (city)", "Sites", "Reach ≥ 30 % Q95, 2040 clim.", "Groundwater mm/yr"),
+          ("Paraná (São Paulo)", "68", "28 of 44", "−3.4 ± 10.3"),
+          ("RJ coast (Rio)", "30", "18 of 18", "−2.3 ± 3.9 †"),
+          ("PCJ (Campinas)", "23", "5 of 16", "−6.3 ± 4.5 *†"),
+          ("CE coast (Fortaleza)", "22", "12 of 12", "−0.8 ± 5.6 †"),
+          ("Paranaíba (Brasília)", "13", "1 of 7", "−12.4 ± 4.3 *"),
+          ("RS coast (Porto Alegre)", "12", "9 of 10", "−0.1 ± 4.1 †")]
+
+
+def title_band(s):
+    add_box(s, 0, 0, W, BAND_H, fill=NAVY)
+    picture(s, HERE / "assets" / "agu26_logo_white.png", M, 1.0, w=4.6)
+    add_text(s, W - M - 5.2, 1.0, 5.2, 1.75,
+             [[(bt.PAPER, {"font": DEMI, "color": ORANGE, "pt": 44})],
+              [("Board 0415 · Wed 9 Dec 2026", {})], [("14:15–17:45 PST · Halls ABC", {})]],
+             24, color=WHITE, align=PP_ALIGN.RIGHT, space_after=0.05)
+    tw = 2 * (W / 2 - (M + 4.6 + 0.6))
+    add_text(s, (W - tw) / 2, 1.0, tw, 2.5, bt.TITLE, PT["title"], DEMI, WHITE, PP_ALIGN.CENTER,
+             MSO_ANCHOR.MIDDLE, name="Title", space_after=0)
+    auth = []
+    for i, (n, mark) in enumerate(AUTHORS):
+        auth += [(n, {}), (mark, {"super": True})] + ([("        ", {})] if i < len(AUTHORS) - 1 else [])
+    add_text(s, M, 3.55, W - 2 * M, 0.78, [auth], PT["author"], BOOK, WHITE, PP_ALIGN.CENTER, space_after=0)
+    aff = []
+    for i, (mark, a) in enumerate(AFFILS):
+        aff += [(mark + " ", {"font": DEMI, "color": ORANGE}), (a, {})] + ([("      ", {})] if i < len(AFFILS) - 1 else [])
+    add_text(s, M, 4.38, W - 2 * M, 0.6, [aff], PT["affil"], BOOK, WHITE, PP_ALIGN.CENTER, space_after=0)
+    add_box(s, 0, BAND_H, W, 0.1, fill=ORANGE)
+    add_box(s, 0, H - 0.55, W, 0.55, fill=NAVY)
+
+
+def build(out=OUT):
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    title_band(s)
+    L, R = Stack(s, XL, SIDE, "Left"), Stack(s, XR, SIDE, "Right")
+
+    # ---- left: abstract, methods, ReData cap, limits ---------------------------------
+    h1(L, "Abstract", rule=False)
+    h3(L, "The Context")
+    body(L, ["Brazil's ReData law (2026) ties data-center tax relief to clean power and a water cap. "
+             f"We list {INV_ROWS} sites, 58 % in the Southeast."])
+    h3(L, "The Challenge")
+    body(L, ["A data center competes for water on one local river or aquifer, where stress can be invisible "
+             "in basin statistics."])
+    h3(L, "The Objective")
+    body(L, ["Compare each site's own river with its basin, now and in 2040, plus 22 years of groundwater change."])
+    h1(L, "Data & Methods")
+    numbered(L, 1, f"Sites: {PLACED} of {INV_ROWS} inventory rows placed; {SITE_LEVEL} at facility level, "
+                   f"{COVERED} inside ANA's mapped catchments ({REACHES} distinct reaches).")
+    numbered(L, 2, "Surface water: ANA's balance, demand as a share of Q95 low flow, by catchment and basin "
+                   "(2020, 2040, 2040 climate). Low < 5, Medium 5–30, High 30–70, Very high 70–100, Critical > 100 %, "
+                   "recomputed from ANA's balance.")
+    numbered(L, 3, "Groundwater: GRACE/GRACE-FO mascons and GLDAS-2.2 with GRACE assimilation, 2003–2024, via "
+                   "Earth Engine. Basin trends ± 2 SE, allowing for seasonality and autocorrelation.")
+    h1(L, "ReData's Water Cap")
+    body(L, [f"The law caps water use at 0.05 L per kWh, measured yearly: {CAP_LPS_100MW} L/s per 100 MW at full "
+             "load. It limits volume, not where the water comes from."])
+    figure(L, FIGS / "fig_nat_redata_cap.png")
+    caption(L, "Figure 5.", f"Cap water as a share of each reach's low flow, for the {CAP_SITES} mapped sites "
+                            "with a published capacity (an upper bound).")
+    h1(L, "What This Cannot See")
+    body(L, ["Sites may draw on utilities that import water from other basins.",
+              "Published MW mix IT and facility power; 122 of 235 rows publish none.",
+              "GRACE cannot resolve most of these basins; GLDAS has no withdrawal scheme."])
+
+    # ---- centre: the two maps, then reach-vs-basin and the basin table -----------------
+    CA = Stack(s, XC, MAPW, "Centre map 1")
+    CB = Stack(s, XC + CENTRE - MAPW, MAPW, "Centre map 2")
+    figure(CA, FIGS / "fig_nat_surface_map_ab.png", gap=0.0)
+    caption(CA, "Figure 1.", "Surface-water stress, 2040 climate scenario. Grey: share of each basin's river "
+                             "network at ≥ 30 % of Q95. Dots: each site's own reach. (b) São Paulo–Rio corridor. Brazil Polyconic projection.")
+    figure(CB, FIGS / "fig_nat_groundwater_map_ab.png", gap=0.0)
+    caption(CB, "Figure 2.", f"Groundwater storage fell across {GWS_DECLINE_SHARE:.0%} of Brazil, 2003–2024 "
+                             f"(median −{GWS_MEDIAN:.1f} mm/yr), most steeply in central Brazil. (b) The same corridor.")
+    y = max(CA.y, CB.y) + 0.15
+    lb = BODY_BOTTOM - LOGO_BAND
+    C1 = Stack(s, XC, SIDE, "Centre lower left", top=y, bottom=lb - 0.3)
+    C2 = Stack(s, XC + CENTRE - SIDE, SIDE, "Centre lower right", top=y, bottom=lb - 0.3)
+    figure(C1, FIGS / "fig_nat_reach_vs_basin.png", gap=0.0)
+    caption(C1, "Figure 3.", f"The {COVERED} sites with a mapped reach: their basin's typical reach vs. their own "
+                             "(colours as in Figure 1).")
+    h2(C2, "Table 1. Basins with the most sites")
+    table_auto(C2, BASINS, [3.55, 1.05, 2.55, 2.6], gap=0.05,
+               align=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
+    body(C2, ["* decline beyond 2 SE.  † smaller than GRACE's ~150,000 km² footprint."], pt=PT["cap"], gap=0.1)
+    # ---- right: findings, groundwater through time, next steps, references, footer -----
+    foot_h = 2.6
+    R.bottom = BODY_BOTTOM - foot_h - 0.25
+    h1(R, "Findings", rule=False)
+    numbered(R, 1, f"Basin averages hide local stress: {LOW_BASIN} sites sit in basins whose typical reach is "
+                   f"Low, yet {LOW_BASIN_HIGHPLUS_2020} draw on reaches already at ≥ 30 % of Q95.")
+    numbered(R, 2, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are at ≥ 30 % of Q95 in 2020, "
+                   f"{HIGHPLUS['2040mc']} under the 2040 climate scenario; {WORSEN_2040MC} worsen, none improve.")
+    numbered(R, 3, f"Groundwater fell beyond 2 SE beneath {GWS_SIG_SITES} sites, most steeply around Brasília "
+                   "(−12.4 ± 4.3 mm/yr).")
+    numbered(R, 4, f"The cap is small next to most rivers (median {CAP_MEDIAN_PCT} % of Q95), but "
+                   f"{CAP_NO_HEADROOM} of {CAP_SITES} sites sit on reaches already past low flow, and on "
+                   f"{CAP_OVER_Q95} Ceará reaches the cap water alone exceeds it.")
+    h1(R, "Groundwater Through Time")
+    figure(R, FIGS / "fig_nat_gw_timeseries.png")
+    caption(R, "Figure 4.", "Storage anomalies from 2004–2009, 12-month means, in the six basins with the most "
+                            "sites (count in brackets). Trend: groundwater, mm/yr ± 2 SE.")
+    h1(R, "References")
+    body(R, ["ANA (2026). Balanço hídrico quantitativo. SNIRH.",
+             "Watkins et al. (2015). JGR Solid Earth 120, 2648–2671.",
+             "Li et al. (2019). Water Resour. Res. 55, 7564–7586.",
+             "Brasil (2026). Lei nº 15.504 (Redata). DOU.",
+             "Smith (2026). github.com/giasmith/brazil-dc"], pt=PT["ref"], gap=0.03)
+
+
+    qy = BODY_BOTTOM - 2.6
+    picture(s, FIGS / "qr_explorer.png", XR, qy, w=2.6)
+    add_text(s, XR + 2.85, qy, SIDE - 2.85, 2.6,
+             [[("Gia Smith", {"font": DEMI, "color": NAVY, "pt": 28})], todo("email"),
+              [("Map explorer: scan the code", {})], [("Talk GC31C-05, Wed 09:10", {})]],
+             24, anchor=MSO_ANCHOR.MIDDLE, space_after=0.1)
+
+    # logo band across the bottom of the centre column: UVA (left), Duke (middle), JHU (right)
+    from PIL import Image
+    widths = [h * Image.open(HERE / "assets" / f).width / Image.open(HERE / "assets" / f).height for f, h in LOGOS]
+    gap = (CENTRE - sum(widths)) / (len(LOGOS) - 1)
+    x = XC
+    for (f, h), w in zip(LOGOS, widths):
+        picture(s, HERE / "assets" / f, x, lb + (LOGO_BAND - h) / 2, h=h)
+        x += w + gap
+
+    s.notes_slide.notes_text_frame.text = (
+        "DRAFT 5 (2026-12-03): maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
+        "analysis/national_hydrology_agu26/dc_sites_hydrology.csv, ugrh_hydrology_trends.csv. "
+        "Remaining TODO: email. The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
+    prs.save(out)
+    return {k: round(st.room(), 2) for k, st in (("left", L), ("centre_maps", CA), ("centre_low_left", C1), ("centre_low_right", C2), ("right", R))}
+
+
+if __name__ == "__main__":
+    print(build(), "->", OUT.name)
