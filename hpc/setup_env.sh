@@ -18,7 +18,8 @@ fi
 
 source activate "$AGU_ENV"
 # An env built before 2026-12-03 evening lacks the framework's packages; add them (setup is otherwise skipped).
-python -c "import h3, pyarrow" 2>/dev/null || conda install -y -p "$AGU_ENV" -c conda-forge "h3-py=4.5.1" "pyarrow>=20"
+# pip, not conda: both are self-contained wheels, and a conda solve can exceed the login nodes' 6 GiB per-user memory cap.
+python -c "import h3, pyarrow" 2>/dev/null || python -m pip install "h3==4.5.1" "pyarrow>=20"
 python - <<'EOF'
 import importlib.metadata as md, sys
 print("python", sys.version.split()[0])

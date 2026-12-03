@@ -160,7 +160,10 @@ The framework's settings are provisional (folder README, "Provisional choices");
 - **A job fails in seconds right after `source activate`:** the scripts used `set -u`, which conda's activation scripts
   trip. Fixed in commit "Slurm fixes" (all scripts now `set -eo pipefail`). `git pull` and resubmit.
 - **`ModuleNotFoundError: h3` or `pyarrow`:** the env predates the framework. `bash hpc/setup_env.sh` now adds them to an
-  existing env (or: `conda install -p $AGU_ENV -c conda-forge h3-py=4.5.1 "pyarrow>=20"`).
+  existing env with pip (or by hand: `source activate $AGU_ENV && python -m pip install "h3==4.5.1" "pyarrow>=20"`).
+  Don't use `conda install` on a login node: the solve was killed by the 6 GiB per-user memory cap (Rivanna, 2026-12-03).
+  If a whole new env must be created, do it in an interactive job with more memory (`ijob -A <alloc> -p interactive
+  -c 4 --mem=16G`), provided the compute node can reach conda-forge.
 - **Framework summary job stuck in `PD (DependencyNeverSatisfied)`:** a sweep task failed. `scancel <summary id>`,
   read `$BRAZIL_SCRATCH/logs/ifg-sweep-<job>_<task>.out`, fix, and run `bash hpc/run_framework.sh <alloc> quick` again.
 - The framework jobs are now ordinary bash job scripts (`hpc/slurm/framework_sweep.slurm`, `framework_summary.slurm`),
