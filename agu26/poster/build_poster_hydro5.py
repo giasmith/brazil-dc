@@ -1,4 +1,5 @@
-"""Draft 5 of the GC33D-0415 poster: maps front and centre, with the authors' three affiliations and logos (2026-12-03).
+"""Draft 6 of the GC33D-0415 poster (2026-12-03): draft 5 plus the contact email and a QR code to the code and data.
+(Draft 5: maps front and centre, with the authors' three affiliations and logos.)
 
 National numbers: analysis/national_hydrology_agu26/ (dc_sites_hydrology.csv, ugrh_hydrology_trends.csv),
 made by pull_national_hydrology_qgis.py and national_hydrology_figures.py. Figures 4 and 5 (groundwater time
@@ -24,7 +25,12 @@ from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, DEMI, GREY, M, 
                             W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, todo)
 from build_poster_draft import caption, figure, numbered, table_auto  # noqa: E402
 
-OUT = HERE / "GC33D-0415_poster_draft5_44x36.pptx"
+OUT = HERE / "GC33D-0415_poster_draft6_44x36.pptx"
+EMAIL = "nqj5zk@virginia.edu"
+# QR target (Gia, 2026-12-03): the GitHub repo, whose main branch holds the full AGU analysis. The map explorer
+# (figs/qr_explorer.png, giasmith.github.io/brazil-dc/map_explorer/) still shows the 17 Sep inventory (110 sites),
+# not the poster's 235: swap these two lines back if the explorer is rebuilt.
+QR_IMAGE, QR_LABEL = "qr_repo.png", "Code, data & methods: scan the code"
 
 # Affiliations (Gia, 2026-12-03): Kathryn = Duke CEE, Venkat = JHU Whiting, Jess = UVA SDS.
 AUTHORS = [("Gia Smith", "1"), ("Kathryn A. Geoffroy", "2"), ("J. Reia", "1"),
@@ -160,10 +166,10 @@ def build(out=OUT):
 
 
     qy = BODY_BOTTOM - 2.6
-    picture(s, FIGS / "qr_explorer.png", XR, qy, w=2.6)
+    picture(s, FIGS / QR_IMAGE, XR, qy, w=2.6)
     add_text(s, XR + 2.85, qy, SIDE - 2.85, 2.6,
-             [[("Gia Smith", {"font": DEMI, "color": NAVY, "pt": 28})], todo("email"),
-              [("Map explorer: scan the code", {})], [("Talk GC31C-05, Wed 09:10", {})]],
+             [[("Gia Smith", {"font": DEMI, "color": NAVY, "pt": 28})], [(EMAIL, {})],
+              [(QR_LABEL, {})], [("Talk GC31C-05, Wed 09:10", {})]],
              24, anchor=MSO_ANCHOR.MIDDLE, space_after=0.1)
 
     # logo band across the bottom of the centre column: UVA (left), Duke (middle), JHU (right)
@@ -176,9 +182,9 @@ def build(out=OUT):
         x += w + gap
 
     s.notes_slide.notes_text_frame.text = (
-        "DRAFT 5 (2026-12-03): maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
+        "DRAFT 6 (2026-12-03): draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
         "analysis/national_hydrology_agu26/dc_sites_hydrology.csv, ugrh_hydrology_trends.csv. "
-        "Remaining TODO: email. The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
+        "The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
     prs.save(out)
     return {k: round(st.room(), 2) for k, st in (("left", L), ("centre_maps", CA), ("centre_low_left", C1), ("centre_low_right", C2), ("right", R))}
 
