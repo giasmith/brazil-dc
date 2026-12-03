@@ -1,0 +1,20 @@
+# Conda environment for re-pulling the AGU26 inputs outside QGIS
+# (analysis/national_hydrology_agu26/pull_national_hydrology_qgis.py uses only osgeo + earthengine-api).
+# On 2026-12-03 the pull ran in QGIS 3.44.16's Python 3.12.11 with GDAL 3.13.3 and earthengine-api 1.7.55.
+#
+# UVA Rivanna:
+#   module load miniforge
+#   conda env create -f environment/agu-pull.yml -p /scratch/$USER/envs/brazil-agu-pull
+#   source activate /scratch/$USER/envs/brazil-agu-pull
+#
+# Steps 'sites' and 'export' also need clean_data/water/brazil_water.gpkg and clean_data/brazil_territorial_layers.gpkg
+# (not in git; see DATA_MANIFEST.md). Steps 'grace', 'gldas' and 'rasters' need Earth Engine credentials
+# (see HANDOFF.md, "Earth Engine on Rivanna"); never copy credentials into the repo.
+name: brazil-agu-pull
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - gdal>=3.12          # Python bindings (osgeo), with curl for /vsicurl/ remote reads; the Mac had 3.13.3
+  - earthengine-api==1.7.55
+  - google-auth==2.63.2

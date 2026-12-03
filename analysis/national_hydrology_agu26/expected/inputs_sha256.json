@@ -1,0 +1,15 @@
+{
+  "inputs_as_of": "2026-12-03",
+  "sha256": {
+    "dc_sites_basins.csv": "896d73e2f977fefabb6a330466246ec15c7f09a2a6f6acfcde54912f8d860e3e",
+    "dc_sites_microbasin_raw.json": "edeff682cff7cb060dc24d0b087795404197589b1c0366e48140ca79d930ca31",
+    "ugrh_balance_gw.geojson": "2b5d74aef5a6515b04758b1644416d649bf9a2d081f3636a51d192d06783ae19",
+    "states.geojson": "6564ce6b462b973e6a6d845881cb0a7d9f4a44428899c31d454ee3c453cedfa3",
+    "hydro_regions.geojson": "2f499c91ae956b08a3aba6426c1f6aad59cb270717c9fdc407bd479788b32eb1",
+    "grace_tws_ugrh_monthly.csv": "da2f925b031e5108de1d88bf963757f6353bb1217a38854d85531167a1a38de5",
+    "gldas_clsm_gws_ugrh_monthly.csv": "79cfdbdbcc42b576984d1f5b0c83dbdc38c418a4c8362f0a1e833a85961bca52",
+    "gldas_gws_trend_2003_2024.tif": "4e1c277399b06b354c69c9b2b2b1c70714e7bde52276a89c7eb271ba93bfa5cd",
+    "grace_tws_trend_2003_2024.tif": "6ffd6818a63b990fcc9c1a90536fb53fc4b21fd7477788f0751131c3f31274a8",
+    "../../map_explorer/data/brazilian_data_centers.csv": "564c005458118a6a392e75cb8d3af08c046391778b3a3b9d73a2f6914f2c66ee"
+  }
+}

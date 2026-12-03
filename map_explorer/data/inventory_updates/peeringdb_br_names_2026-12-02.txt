@@ -1,0 +1,370 @@
+165|Equinix SP4 - São Paulo
+816|PIX Telium
+1025|Moebius Datacenter
+1057|Cirion Sao Paulo - SAO1
+1099|PIX Samm Florida
+1146|MICROLINK-NRI-1
+1147|MICROLINK-NRI-2
+1210|Ananke
+1283|Equinix SP2 - São Paulo
+1286|IDC Teletalk
+1325|TIVIT Sao Paulo
+1345|PIX ALGAR-VRAO
+1374|Cirion Rio de Janeiro - RIO1
+1563|IDC Webfoco
+1564|Cirion Curitiba - CUR1
+1565|Cirion Porto Alegre
+1585|Equinix SP1 - São Paulo
+1586|Equinix RJ1 - Rio de Janeiro
+1641|LNCC
+1685|B-BRIX - SPO1
+1743|Adylnet Telecom - Porto Alegre
+1775|Ativas
+1789|Nextel MSO SPO
+1790|Nextel MSO RJO
+1795|Data Center Rio
+1838|Terra Network Brasil S.A
+1839|Terra Network Brasil S.A - SAO-01
+1840|Terra Network Brasil S.A - SAO-02
+1899|Equinix RJ2 - Rio de Janeiro
+1903|Eletronet - Sao Paulo
+2124|Teleporto Rio de Janeiro
+2179|Ultranet SP1
+2223|PIX Samm Goiânia
+2271|Eletronorte Brasilia
+2272|G8 Teleporto Serra do Curral Belo Horizonte
+2303|IDC Wanhouse
+2506|SouthTech Telecom - Porto Alegre
+2529|Smart Telecom Telecomunicações LTDA
+2544|Linkfull Rio de Janeiro
+2690|PGNet Provedor
+2708|TURBOZONE FEC01
+2732|Data Center ASAP SP1
+2736|Global Village Telecom
+2738|Txfiber
+2812|Ascenty CPS01 - Campinas
+2851|Fundacao Parque Tecnologico Itaipu - Brasil
+2953|ISH DATACENTER VITÓRIA
+3090|Claudio Evangelista da Silva
+3194|UPX São Paulo
+3480|IRED DATACENTER LONDRINA
+3675|CENTURY TELECOM LTDA
+3796|BR.Digital Porto Alegre (PAE1)
+3809|NIC-NU (Nações Unidas)
+3810|NIC-JD (João Dias)
+3819|ETICE COLOC
+3824|TASCOM TELECOMUNICAÇÕES LTDA
+3913|ODATA DC SP01
+4028|ADP3 TELECOMUNICAÇõES LTDA
+4057|GetCard DataCenter
+4127|Ponto a Ponto Telecom
+4162|Sba Edge Sao Paulo
+4167|Convex iDC RPO
+4237|CMA DATACENTER
+4262|AZAN BR
+4309|Equinix SP3 - São Paulo
+4500|Talklink Telecom
+4720|SULNET
+4732|Fursine
+4816|Giga+ (Alloha Fibra)
+4821|DigitalNet
+4874|Softdados IDC
+4879|Softdados IDC at Telxius CLS
+4987|Titania Cuiabá (Brasil TecPar)
+5067|JL TELECOM
+5099|Directweb Tecnologia em Informatica
+5112|Unitelco SP
+5129|BR.Digital Florianópolis (FNS1)
+5130|BR.Digital Brasília (BSA2)
+5131|BR.Digital Curitiba (CTA1)
+5132|BR.Digital São Paulo (SPO1)
+5133|BR.Digital Fortaleza (FLA1)
+5134|BR.Digital Salvador (SDR1)
+5135|BR.Digital Rio de Janeiro (RJO1)
+5140|Ascenty FTZ01 - Fortaleza
+5172|Hiway Internet
+5176|Eletronet - Fortaleza
+5210|HostDime JPA Brazil DataCenter
+5213|Tely Joao Pessoa
+5226|Scala Data Centers SGRUTB01
+5227|Datacenter UFINET BRASIL (Novo Teleporto)
+5254|Durand Pix - Globenet RJ
+5258|PIX ANID - João Pessoa
+5259|PIX ANID - Campina Grande
+5260|Internet by Sercomtel S.A.
+5263|Linhares Serviços Online LTDA EPP
+5273|LVT Novo Hamburgo (Brasil TecPar)
+5277|Desktop Campinas
+5304|Tecto TFOR1/2 (ex Globenet CLS & Big Lobster)
+5327|RNP/POP-SC
+5340|Universidade Estadual de Maringá
+5345|SMART NETWORKS
+5349|Wiki Telecom
+5350|IFTNET Telecom
+5375|Elea RJO1 - Rio de Janeiro
+5386|DC MATRIX INTERNET S.A
+5391|ITS Telecomunicacoes Datacenter LIZ
+5392|ITS Telecomunicacoes Datacenter RED
+5408|ETH TELECOM Curitiba
+5422|PIX G8 Aracaju
+5453|Alares - Natal
+5460|ELITE DIGITAL
+5533|Mundivox do Brasil
+5560|Novácia
+5585|Fox Telecomunicação & Internet Ltda.
+5599|NET VALE LTDA
+5667|MGcloud
+5694|Sebratel - São Leopoldo
+5718|Insidesign IDC RPO
+5728|TCA Internet - TQR1
+5733|Vescnet
+5744|FURB-IX Datacenter
+5837|GD Telecomunicações
+5873|Qnax Data Center do Brasil
+5883|Acesso10 Datacenter Maceio
+5888|BRDrive
+5927|Avato DC01-SMA (Brasil TecPar)
+5961|Maxiweb Internet Provider
+5985|Virtual Ariki Tecnologia
+6094|PoP - telnet - CGE
+6119|VSX - Maringá - PIX IX-MGF
+6220|Minutes4all Telecomunicações Ltda
+6265|Nova Rede (Brasil TecPar)
+6329|Open IT Group
+6362|Neogrid Datacenter Joinville (Brasil TecPar)
+6434|Latitude.sh MH1
+6563|ProveNET - IDC-FLA - Fortaleza
+6585|Fraga Comunicação
+6604|BR.Digital Recife (RCE1)
+6702|AngoNAP Fortaleza
+6713|BR.Digital Goiânia (GNA1)
+6851|Pronto Net Belém
+6871|Ferenz Networks DC
+6892|BB Host Datacenter - COA1
+6980|JSX TELECOM - IDC - Salvador
+7071|BJNEt PROVEDOR DE INTERNET LTDA
+7090|NDX NET Servicos de Informatica
+7126|PIX Defferrari - Porto Alegre
+7230|NWI Datacenter Brasília SIG
+7311|SpeedTravel Telecom
+7338|UEPG Datacenter UVN
+7370|READYTI-THE-01
+7553|STAR - TQR
+7554|STAR - GTI
+7579|Ascenty SPO01 - São Paulo
+7580|Ascenty SPO02 - São Paulo
+7581|Ascenty SPO03 - São Paulo
+7582|Ascenty JDI01 - Jundiaí
+7583|Ascenty JDI02 - Jundiaí
+7584|Ascenty SUM01 - Sumaré
+7585|Ascenty SUM02 - Sumaré
+7586|Ascenty HTL01 - Hortolândia
+7587|Ascenty HTL02 - Hortolândia
+7588|Ascenty HTL03 - Hortolândia
+7589|Ascenty VIN01 - Vinhedo
+7590|Ascenty VIN02 - Vinhedo
+7591|Ascenty PLN01 - Paulínia
+7592|Ascenty RJO01 - Rio de Janeiro
+7593|Ascenty RJO02 - Rio de Janeiro
+8020|PIX MTI
+8092|PIX Certto Telecom
+8205|RGK4IT
+8259|RNP/POP-PR
+8274|SecrelNet Informática Fortaleza
+8277|Hostweb Data Center e Serviços
+8309|Agência Municipal de Tecnologia da Informação
+8350|Omid Solutions Barueri
+8351|Omid Solutions São Paulo
+8401|FREE WAY
+8518|CONSTEL TECNOLOGIA
+8553|Telxius Fortaleza DC
+8555|Telxius Salvador DC
+8619|Azureweb
+8676|Scala Data Centers HQ
+8677|Scala Data Centers SGRUSP02
+8720|Link Sete Servicos de Internet e Redes
+8740|Net Company Telecom
+8751|MARKTEC
+8752|SOFTDADOS
+8957|4wnet Telecomunicações - Roraima
+9058|VITORIA NET
+9069|Virtu@lnet Telecom
+9083|V micali Telecomunicações
+9235|STAYBOX SERVICOS DE HOSPEDAGEM NA INTERNET
+9408|Tecto TGIG1 (ex Globenet CLS RJ)
+9459|PIX Defferrari - Novo Hamburgo
+9484|NetCaster
+9501|Migtel Telecomunicacoes
+9702|Tyna Host - Datacenter no Brasil
+9792|SECRELNET INFORMATICA
+10094|IDC Infortel
+10656|HOTlink Internet LTDA
+10834|PoP-MG
+10944|ITRIO EDGE SP3
+10982|BR.Digital Brasília (BSA1)
+11082|Softdados Aracaju POP
+11093|1 Telecom
+11123|BIT-TEC POP.BR.FOZ
+11125|BIT-TEC POP.BR.PPR
+11150|PIX DBUG
+11193|PIX Bitcom
+11201|Maila Datacenter 01 (Porto Alegre)
+11229|PIX Nossa Telecom PAE
+11295|Megasnet IDC - FSA
+11316|Direct Lan SOR1
+11317|Direct Lan SOR2 (PIRAMIDE)
+11609|Elea SPO1 - São Paulo
+11610|Elea BSB2 - Brasília
+11611|Elea BSB1 - Brasília
+11612|Elea POA1 - Porto Alegre
+11613|Elea CTA1 - Curitiba
+11646|PIX ATI
+11647|PIX TMK NET
+11653|PIX Emgetis
+11654|PIX Prodepa
+11657|PIX Prodabel
+11658|PIX Vogel Telecom BH
+11661|PIX Telebrás
+11662|PIX Serpro
+11663|PIX G8 Brasília
+11664|Eletronet - Brasília
+11665|PIX IMA
+11666|PIX Unicamp
+11667|PIX Unioeste
+11668|PIX Dipelnet
+11669|BR.Digital Caxias do Sul (CSL1)
+11681|PIX Nova Fibra
+11682|PIX Celepar
+11686|Ascenty HTL04 - Hortolândia
+11687|Ascenty HTL05 - Hortolândia
+11688|PIX CIASC
+11689|PIX IFSC-SJ
+11690|Cirion Fortaleza
+11691|PIX Telgo Telecom
+11692|PIX UEL
+11693|PIX Univates
+11698|PIX Prodam
+11699|PIX Eyes Nwhere
+11702|PIX NexFibra
+11705|PIX Renovare
+11707|PIX Embratel RJ
+11712|PIX UFSM
+11717|PIX USP
+11718|PIX ALGAR-PIAF
+11719|PIX ALGAR-CENESP
+11721|PIX Locaweb
+11723|TIM Celular SA
+11725|PIX Telefonica-JD
+11728|PIX Vero
+11729|PIX Embratel SP
+11730|PIX Samm Itaim
+11731|PIX Prodest
+11732|PIX Dinâmica
+12037|Scala Data Centers SGRUTB03
+12038|Scala Data Centers SVCPCP01
+12072|PIX Bemol
+12111|Armazém Datacenter - Joinville
+12113|Armazém Datacenter - Brusque
+12197|Ascenty HTL06 - Hortolândia
+12214|PIX Rivernet
+12267|Scala Data Centers SGRUTB04
+12365|tryideas/minidc mcr1
+12438|4wnet Telecomunicações - Amazonas
+12446|BR.Digital Rio de Janeiro (RJO3)
+12449|BR.Digital São Paulo (SPO2)
+12481|IDC19
+12523|DATACENTER - AMAZONIA TELECOM
+12556|NUV BRASIL DC01
+12557|NUV BRASIL DC02
+12935|OpenX - Verbo Divino
+12984|Elea POA2 - Porto Alegre
+13051|PIX-Tri Telecom
+13052|PIX Telium Porto Alegre
+13128|PIX K3G Manaus
+13345|TELLCORP - INTERNET DATA CENTER
+13381|ODATA DC RJ01
+13397|Scala Data Centers SGRUTB05
+13398|Scala Data Centers SGIGSM01
+13424|PIX DTEL RECIFE
+13720|Ascenty SPO04 - São Paulo
+13801|Eletronet - Belo Horizonte
+13802|PIX Century Telecom - Belo Horizonte
+13803|PIX Giganetsul - Porto Alegre
+13804|Telxius Santos DC
+13806|IDX Data Centers
+13827|Pecorari Cloud
+13843|Telxius Rio DC
+13862|BR.Digital Cuiabá (CBA1)
+13865|BR.Digital Cuiabá (CBA2)
+13914|PIX Sempre (Brasil TecPar)
+14022|Aranet AUX1
+14023|Aranet AUX2
+14059|Hostzone Data Center CGE1
+14140|UPIX EDGE SAO JOSE DOS CAMPOS
+14156|PJM NET - IDC-CG
+14336|Scala Data Centers SPOAPA01
+14338|PIX Hilan
+14467|Viva Tecnologia Telecom
+14597|MASTER DA WEB
+14820|Scala Data Centers SGRUTB08
+14821|Scala Data Centers SGRUTB12
+14845|Equinix SP5x - São Paulo
+14953|DC CORE IP TELECOM
+15001|Dataweb Tramandaí - DCTRM01
+15047|Equinix SP6 - São Paulo
+15048|Equinix RJ3 - Rio de Janeiro
+15093|Odata DC SP02
+15163|Vix Datacenter
+15218|BR.Digital Foz do Iguaçu (FOZ1)
+15422|PIX-Setic
+15423|PIX-Olá Telecom
+15424|PIX-NBS Telecom
+15433|Elea SPO2 - São Bernardo do Campo
+15488|SITELBRA DC SOFN BSA
+15494|PIX-Core3
+15495|PIX-TuxNet
+15496|BR.Digital Feira de Santana (FSA1)
+15542|BR.Digital Caruaru (CRU1)
+15543|1 Telecom Caruaru
+15692|Cometa Internet
+15772|Elea SPO3 - Tamboré
+15825|Click IP Data Centers - Manaus
+15905|SP4
+15908|Angola Cables
+16028|FIBRAREDE GESTAO E SERVICOS DE INFRAESTRUTURA
+16079|PIX-Ultranet
+16117|PIX-MP - Ministério Público do Estado de Roraima
+16340|ClouDC - PAC1
+16450|NEXUS RJ01
+16516|PIX Amplitude
+16574|Tecto TGIG2 (ex Arcos)
+16578|Tecto TFOR3 (ex Mega Lobster)
+16589|PIX-3AX
+16590|PIX-Samm-RAO
+16592|PIX-Coderp
+16750|PIX Everest Digital
+16753|PIX-Samm Serra Dourada
+16948|Ascenty SPO05 - São Paulo
+16962|Data Center Santa Maria da Vitoria BA - AS269244
+17197|PATIO BRASIL - EDGE
+17249|Takoda SP01
+17251|Takoda RJ01
+17477|PIX-NICNET
+17478|PIX-Client
+17528|FALCAO NET DC Garanhuns (GUS)
+17529|FALCAO NET POP Garanhuns (BRD)
+17530|FALCAO NET POP Garanhuns (TREND)
+17531|FALCAO NET POP Jupi (JUI)
+17532|FALCAO NET POP Calçado (CDK)
+17533|FALCAO NET POP Iati (IKI)
+17534|FALCAO NET POP Arcoverde (ACV)
+17535|FALCAO NET POP Itaíba (IYB)
+17536|FALCAO NET POP Águas Belas (AGB)
+17537|FALCAO NET POP Caetés (CEK)
+17538|FALCAO NET POP Paranatama (PMK)
+17539|FALCAO NET POP Saloá (SLX)
+17540|FALCAO NET POP Buíque (BQU)
+17552|FALCAO NET POP Tupanatinga (TUP)
+17583|PIX-POP-AP
+17584|PIX-Prodap
+17660|BR.Digital Campo Grande (CPE1)

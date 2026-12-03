@@ -1,0 +1,197 @@
+{
+  "near_max_deg": 0.005,
+  "inventory": {
+    "rows": 235,
+    "southeast_share": 0.5787,
+    "rows_without_mw": 122
+  },
+  "sites": {
+    "placed": 231,
+    "facility_level": 164,
+    "city_only": 67,
+    "covered": 149,
+    "distinct_reaches_2020": 93,
+    "not_covered": 15,
+    "not_covered_by_state": {
+      "CE": 7,
+      "RJ": 3,
+      "ES": 2,
+      "SP": 1,
+      "SC": 1,
+      "AL": 1
+    }
+  },
+  "surface": {
+    "high_plus": {
+      "2020": 94,
+      "2040": 103,
+      "2040mc": 102
+    },
+    "high_plus_pct": {
+      "2020": 63.1,
+      "2040": 69.1,
+      "2040mc": 68.5
+    },
+    "critical": {
+      "2020": 43,
+      "2040": 45,
+      "2040mc": 46
+    },
+    "class_counts": {
+      "2020": {
+        "Medium": 48,
+        "Critical": 43,
+        "High": 38,
+        "Very high": 13,
+        "Low": 7
+      },
+      "2040": {
+        "Critical": 45,
+        "Medium": 39,
+        "High": 33,
+        "Very high": 25,
+        "Low": 7
+      },
+      "2040mc": {
+        "Critical": 46,
+        "Medium": 40,
+        "High": 35,
+        "Very high": 21,
+        "Low": 7
+      }
+    },
+    "worsen_2020_to_2040mc": 22,
+    "improve_2020_to_2040mc": 0,
+    "worsen_2020_to_2040": 25,
+    "basin_low_sites": 123,
+    "basin_low_high_plus_2020": 68,
+    "basin_low_high_plus_2040mc": 76,
+    "high_plus_by_status": {
+      "2020": {
+        "Operating": [
+          83,
+          133
+        ],
+        "Planned or under construction": [
+          11,
+          16
+        ]
+      },
+      "2040mc": {
+        "Operating": [
+          91,
+          133
+        ],
+        "Planned or under construction": [
+          11,
+          16
+        ]
+      }
+    },
+    "ana_intermittent_2040_q95_above_5e-5": 18,
+    "ceara_coast": {
+      "covered": 12,
+      "critical_2020": 12,
+      "ana_intermittent_2020": 12
+    }
+  },
+  "groundwater": {
+    "pixel_decline_share": 0.8579,
+    "pixel_median_mm_yr": -4.13,
+    "basins": 64,
+    "basins_gws_sig_decline": 17,
+    "basins_tws_sig_decline": 20,
+    "basins_below_grace_res": 47,
+    "sites_in_gws_sig_decline_basins": 47,
+    "sig_sites_by_basin": {
+      "PCJ": 23,
+      "Paranaíba": 13,
+      "São Francisco": 6,
+      "Grande": 3,
+      "Tocantins-Araguaia": 2
+    },
+    "r_tws_gws_basin_trends": 0.674,
+    "months_in_trend_window": {
+      "grace": [
+        229
+      ],
+      "gldas": [
+        260
+      ]
+    }
+  },
+  "redata": {
+    "wue_cap_l_per_kwh": 0.05,
+    "cap_l_s_per_100mw": 1.389,
+    "sites": 58,
+    "median_cap_pct_q95": 0.078,
+    "no_headroom": 17,
+    "no_headroom_mw": 2616.2,
+    "cap_over_q95": 5,
+    "cap_over_q95_states": {
+      "CE": 5
+    }
+  },
+  "table1": [
+    {
+      "basin": "Paraná",
+      "sites": 68,
+      "high_plus_2040mc": 28,
+      "covered": 44,
+      "gws_trend_mm_yr": -3.4,
+      "gws_2se": 10.3,
+      "gws_sig_decline": false,
+      "below_grace_res": false
+    },
+    {
+      "basin": "Bacias Litorâneas Estaduais do RJ",
+      "sites": 30,
+      "high_plus_2040mc": 18,
+      "covered": 18,
+      "gws_trend_mm_yr": -2.3,
+      "gws_2se": 3.9,
+      "gws_sig_decline": false,
+      "below_grace_res": true
+    },
+    {
+      "basin": "PCJ",
+      "sites": 23,
+      "high_plus_2040mc": 5,
+      "covered": 16,
+      "gws_trend_mm_yr": -6.3,
+      "gws_2se": 4.5,
+      "gws_sig_decline": true,
+      "below_grace_res": true
+    },
+    {
+      "basin": "Bacias Litorâneas Estaduais do CE",
+      "sites": 22,
+      "high_plus_2040mc": 12,
+      "covered": 12,
+      "gws_trend_mm_yr": -0.8,
+      "gws_2se": 5.6,
+      "gws_sig_decline": false,
+      "below_grace_res": true
+    },
+    {
+      "basin": "Paranaíba",
+      "sites": 13,
+      "high_plus_2040mc": 1,
+      "covered": 7,
+      "gws_trend_mm_yr": -12.4,
+      "gws_2se": 4.3,
+      "gws_sig_decline": true,
+      "below_grace_res": false
+    },
+    {
+      "basin": "Bacias Litorâneas Estaduais do RS",
+      "sites": 12,
+      "high_plus_2040mc": 9,
+      "covered": 10,
+      "gws_trend_mm_yr": -0.1,
+      "gws_2se": 4.1,
+      "gws_sig_decline": false,
+      "below_grace_res": true
+    }
+  ]
+}

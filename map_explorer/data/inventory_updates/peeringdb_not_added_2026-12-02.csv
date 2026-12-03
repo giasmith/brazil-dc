@@ -1,0 +1,214 @@
+PeeringDB ID,Name,Organisation,City,Reason
+816,PIX Telium,Telium Telecomunicações Ltda,São Paulo,ix_node
+1099,PIX Samm Florida,G8,São Paulo,ix_node
+1146,MICROLINK-NRI-1,Microlink,Niteroi,isp_or_network
+1147,MICROLINK-NRI-2,Microlink,Niteroi,isp_or_network
+1210,Ananke,Ananke,São Paulo,isp_or_network
+1345,PIX ALGAR-VRAO,Vogel Soluções em Telecom e Informática S/A,São Paulo,ix_node
+1685,B-BRIX - SPO1,Backbone-BR Servicos em Telecom,Barueri,tenant (B-BRIX at Equinix SP4)
+1743,Adylnet Telecom - Porto Alegre,Adylnet Telecom,Porto Alegre,isp_or_network
+1789,Nextel MSO SPO,Nextel Telecomunicacoes Ltda.,São Paulo,network_pop
+1790,Nextel MSO RJO,Nextel Telecomunicacoes Ltda.,Rio de Janeiro,network_pop
+1838,Terra Network Brasil S.A,Network Engineering,Porto Alegre,isp_or_network
+1839,Terra Network Brasil S.A - SAO-01,Network Engineering,São Paulo,isp_or_network
+1840,Terra Network Brasil S.A - SAO-02,,,isp_or_network
+1903,Eletronet - Sao Paulo,ELETRONET S.A.,São Paulo,isp_or_network
+2124,Teleporto Rio de Janeiro,Megatelecom Telecomunicacoes Ltda,Rio de Janeiro,network_pop
+2223,PIX Samm Goiânia,G8,Goiânia,ix_node
+2271,Eletronorte Brasilia,Eletronorte,Brasília,isp_or_network
+2272,G8 Teleporto Serra do Curral Belo Horizonte,G8,Belo Horizonte,network_pop
+2506,SouthTech Telecom - Porto Alegre,Vogel Soluções em Telecom e Informática S/A,Porto Alegre,isp_or_network
+2529,Smart Telecom Telecomunicações LTDA,76 TELECOMUNICAÇÃO LTDA,São Paulo,isp_or_network
+2544,Linkfull Rio de Janeiro,Linkfull Corporate,Rio de Janeiro,isp_or_network
+2690,PGNet Provedor,Pgnet Provedor,Joao Pessoa,isp_or_network
+2708,TURBOZONE FEC01,Turbozone Internet,Feira De Santana,isp_or_network
+2736,Global Village Telecom,Global Village Telecom,Curitiba,isp_or_network
+2738,Txfiber,TxFiber Telecom Eireli,Taquarituba,isp_or_network
+3090,Claudio Evangelista da Silva,PG Net Comercio de Comp. LTDA,Praia Grande,isp_or_network
+3194,UPX São Paulo,UPX TECHNOLOGIES,Barueri,tenant (UPX at Equinix SP2)
+3675,CENTURY TELECOM LTDA,CENTURY TELECOM,Belo Horizonte,isp_or_network
+3809,NIC-NU (Nações Unidas),NIC.br,São Paulo,ix_node
+3810,NIC-JD (João Dias),NIC.br,São Paulo,ix_node
+3824,TASCOM TELECOMUNICAÇÕES LTDA,Mowry,Salvador,isp_or_network
+4028,ADP3 TELECOMUNICAÇõES LTDA,ADP3 TELECOMUNICACOES LTDA.,São Paulo,isp_or_network
+4127,Ponto a Ponto Telecom,Ponto a Ponto Telecom do Brasil,Duque de Caxias,isp_or_network
+4262,AZAN BR,AZAN SERVICOS DE INTERNET,Rio de Janeiro,isp_or_network
+4500,Talklink Telecom,Talklink Informática EIRELI ME,Rio Claro,isp_or_network
+4720,SULNET,Sulnet,Santa Rosa,isp_or_network
+4732,Fursine,FURSINE LTDA,Belo Horizonte,isp_or_network
+4816,Giga+ (Alloha Fibra),Alloha Fibra - N/NE,Fortaleza,isp_or_network
+4821,DigitalNet,DigitalNet MS,Campo Grande,isp_or_network
+4879,Softdados IDC at Telxius CLS,Softdados Telecomunicações,Salvador,tenant (Softdados at Telxius CLS)
+4987,Titania Cuiabá (Brasil TecPar),Brasil TecPar,Cuiabá,isp_or_network
+5067,JL TELECOM,JORGE LS MARTINS TELECOM INFORMATICA,Rio de Janeiro,isp_or_network
+5099,Directweb Tecnologia em Informatica,DirectWeb Tecnologia em Informatica,São Paulo,isp_or_network
+5112,Unitelco SP,Universal Telecom Ltda.,São Paulo,isp_or_network
+5172,Hiway Internet,Hiway Internet,Valinhos,isp_or_network
+5176,Eletronet - Fortaleza,ELETRONET S.A.,Fortaleza,isp_or_network
+5213,Tely Joao Pessoa,TELY Ltda.,Joao Pessoa,isp_or_network
+5227,Datacenter UFINET BRASIL (Novo Teleporto),Ufinet Brasil RJ S.A.,Rio de Janeiro,network_pop
+5254,Durand Pix - Globenet RJ,Durand do Brasil Ltda,Rio de Janeiro,ix_node
+5258,PIX ANID - João Pessoa,ASSOCIAÇÃO NACIONAL PARA INCLUSÃO DIGITAL - ANID,Joao Pessoa,ix_node
+5259,PIX ANID - Campina Grande,,,ix_node
+5260,Internet by Sercomtel S.A.,Internet by Sercomtel S.A.,Londrina,isp_or_network
+5263,Linhares Serviços Online LTDA EPP,Linhares Serviços Online LTDA EPP,Linhares,isp_or_network
+5273,LVT Novo Hamburgo (Brasil TecPar),Brasil TecPar,Novo Hamburgo,isp_or_network
+5277,Desktop Campinas,FasterNet,Campinas,isp_or_network
+5327,RNP/POP-SC,PoP-SC/RNP,Florianópolis,network_pop
+5345,SMART NETWORKS,SmartSat,Recife,isp_or_network
+5349,Wiki Telecom,WIKI TELECOMUNICACOES,São Luis,isp_or_network
+5350,IFTNET Telecom,IFTNET Telecom,São José do Rio Preto,isp_or_network
+5408,ETH TELECOM Curitiba,ETH TELECOM,Curitiba,isp_or_network
+5422,PIX G8 Aracaju,G8,Aracaju,ix_node
+5453,Alares - Natal,Alares Internet,Natal,isp_or_network
+5460,ELITE DIGITAL,rodrigo przybycien,Curitiba,isp_or_network
+5533,Mundivox do Brasil,Mundivox do Brasil Ltda,Rio de Janeiro,isp_or_network
+5560,Novácia,NOVACIA TECNOLOGIA E TELECOMUNICACOES LTDA,Brasília,isp_or_network
+5585,Fox Telecomunicação & Internet Ltda.,Fox Telecomunicação e Internet LTDA.,Jundiai,isp_or_network
+5599,NET VALE LTDA,Net Vale LTDA,Coronel Fabriciano,isp_or_network
+5694,Sebratel - São Leopoldo,Sebratel Tecnologia LTDA,São Leopoldo,isp_or_network
+5728,TCA Internet - TQR1,TCA Internet,Taquara,isp_or_network
+5733,Vescnet,VESCNET PROVEDORES DO BRASIL,Recife,isp_or_network
+5837,GD Telecomunicações,GD Telecomunicações LTDA - ME,Dourados,isp_or_network
+5888,BRDrive,BRDrive,Videira,isp_or_network
+5961,Maxiweb Internet Provider,G2G Internet Jundiai,Jundiai,isp_or_network
+5985,Virtual Ariki Tecnologia,Arikinet Internet Ltda - EPP,Santos,isp_or_network
+6094,PoP - telnet - CGE,TELNET - SERVIÇOS EM TELECOMUNICAÇÕES LTDA,Campina Grande,network_pop
+6119,VSX - Maringá - PIX IX-MGF,VSX Networks,Maringá,ix_node
+6220,Minutes4all Telecomunicações Ltda,MINUTES4ALL TELECOMUNICAÇÕES LTDA,São Paulo,isp_or_network
+6265,Nova Rede (Brasil TecPar),Brasil TecPar,Ribeirão das Neves,isp_or_network
+6329,Open IT Group,OPEN IT SOLUTIONS EIRELI,Cabreúva,isp_or_network
+6585,Fraga Comunicação,FRAGA COMUNICACAO E MANUTENCAO DE EQUIPAMENTOS,Rio de Janeiro,isp_or_network
+6851,Pronto Net Belém,Pronto Net Ltda.,Belém,isp_or_network
+6892,BB Host Datacenter - COA1,BB Host LTDA,Cotia,tenant (BB Host at Cirion SAO1)
+7071,BJNEt PROVEDOR DE INTERNET LTDA,BJNEt PROVEDOR DE INTERNET LTDA,Brusque,isp_or_network
+7090,NDX NET Servicos de Informatica,NDX Telecomunicacoes Ltda.,Rio de Janeiro,isp_or_network
+7126,PIX Defferrari - Porto Alegre,Defferrari Informática Ltda.,Porto Alegre,ix_node
+7311,SpeedTravel Telecom,Speed Travel Comunicação Multimídia Ltda,Cacoal,isp_or_network
+7553,STAR - TQR,,,isp_or_network
+7554,STAR - GTI,STAR SERVICOS DE INTERNET LTDA,Gravataí,isp_or_network
+8020,PIX MTI,CENTRO DE PROC. DE DADOS DO ESTADO DE MATO GROSSO,Cuiabá,ix_node
+8092,PIX Certto Telecom,Certto Telecom,Cascavel,ix_node
+8205,RGK4IT,EXATA TECNOLOGIA DA INFORMACAO LTDA. - EPP,Maringá,isp_or_network
+8259,RNP/POP-PR,Ponto de Presença da Rede Nacional de Ensino e Pesquisa no Estado do Paraná,Curitiba,network_pop
+8274,SecrelNet Informática Fortaleza,SECRELNET INFORMATICA LTDA,Fortaleza,isp_or_network
+8401,FREE WAY,Free Way Tecnologia,Campo Grande,isp_or_network
+8518,CONSTEL TECNOLOGIA,Constel Tecnologia LTDA,Cascavel,isp_or_network
+8676,Scala Data Centers HQ,Scala Data Centers,Barueri,excluded (Scala HQ office?)
+8720,Link Sete Servicos de Internet e Redes,Link Sete Servicos de Internet e Redes Ltda,Sete Lagoas,isp_or_network
+8740,Net Company Telecom,Net Company Telecom,Suzano,isp_or_network
+8751,MARKTEC,MARKTEC TELECOM,Salvador,isp_or_network
+8752,SOFTDADOS,MARKTEC TELECOM,Salvador,isp_or_network
+8957,4wnet Telecomunicações - Roraima,4WNET ES TELECOMUNICAÇÕES LTDA,Boa Vista,isp_or_network
+9058,VITORIA NET,VITÓRIA NET,Raposa,isp_or_network
+9069,Virtu@lnet Telecom,Virtu@lnet Telecom,Sapucaia do Sul,isp_or_network
+9083,V micali Telecomunicações,V Micali Telecomunicacoes,Taquaritinga,isp_or_network
+9459,PIX Defferrari - Novo Hamburgo,Defferrari Informática Ltda.,Novo Hamburgo,ix_node
+9484,NetCaster,NetCaster Solutions,São José do Rio Preto,isp_or_network
+9501,Migtel Telecomunicacoes,Migtel Telecomunicações,São Paulo,isp_or_network
+9792,SECRELNET INFORMATICA,INSTALE TELECOM LTDA,Fortaleza,isp_or_network
+10656,HOTlink Internet LTDA,HOTLINK INTERNET LTDA,Recife,isp_or_network
+10834,PoP-MG,FUNDEP - Fundação de Desenvolvimento da Pesquisa,Belo Horizonte,network_pop
+10944,ITRIO EDGE SP3,ITRIO SERVIÇOS DE INTERNET LTDA,Santana de Parnaiba,tenant (ITRIO at Equinix SP3)
+11082,Softdados Aracaju POP,Softdados Telecomunicações,Aracaju,network_pop
+11093,1 Telecom,1 Telecom Servicos de Internet LTDA,Recife,isp_or_network
+11123,BIT-TEC POP.BR.FOZ,BIT-TEC Tecnologia Ltda,Foz do Iguacu,network_pop
+11125,BIT-TEC POP.BR.PPR,BIT-TEC Tecnologia Ltda,Ponta Porã,network_pop
+11150,PIX DBUG,Hoinaski & Sklasky Ltda,Curitiba,ix_node
+11193,PIX Bitcom,Bitcom Provedor de Servicos de Internet Ltda,Caxias Do Sul,ix_node
+11229,PIX Nossa Telecom PAE,Nossa Telecom Telecomunicações Ltda,Porto Alegre,ix_node
+11316,Direct Lan SOR1,DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA,Sorocaba,isp_or_network
+11317,Direct Lan SOR2 (PIRAMIDE),DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA,Sorocaba,isp_or_network
+11646,PIX ATI,Agencia de Tecnologia da Informação do Tocantins,Palmas,ix_node
+11647,PIX TMK NET,ZAP TELECOMUNICAÇÕES LTDA-ME,Palmas,ix_node
+11653,PIX Emgetis,Emgetis,Aracaju,ix_node
+11654,PIX Prodepa,Prodepa,Belém,ix_node
+11657,PIX Prodabel,Prodabel,Belo Horizonte,ix_node
+11658,PIX Vogel Telecom BH,Vogel Soluções em Telecom e Informática S/A,Belo Horizonte,ix_node
+11661,PIX Telebrás,Telebrás - Telecomunicações Brasileiras S.A.,Brasília,ix_node
+11662,PIX Serpro,SERVICO FEDERAL DE PROCESSAMENTO DE DADOS - SERPRO,Brasília,ix_node
+11663,PIX G8 Brasília,G8,Brasília,ix_node
+11664,Eletronet - Brasília,ELETRONET S.A.,Brasília,isp_or_network
+11665,PIX IMA,Informatica de Municipios Associados SA - IMA,Campinas,ix_node
+11666,PIX Unicamp,Universidade Estadual de Campinas,Campinas,ix_node
+11667,PIX Unioeste,UNIVERSIDADE ESTADUAL DO OESTE DO PARANA,Cascavel,ix_node
+11668,PIX Dipelnet,DIGITAL DESIGN SERVIÇOS DE TELECOMUNICAÇÕES EIRELI,Cascavel,ix_node
+11681,PIX Nova Fibra,NOVA FIBRA TELECOM S.A.,Curitiba,ix_node
+11682,PIX Celepar,CIA. DE TECNOL. DA INFOR. E COMUNICAÇÃO DO PARANÁ,Curitiba,ix_node
+11688,PIX CIASC,CIASC,Florianópolis,ix_node
+11689,PIX IFSC-SJ,IFSC,São José,ix_node
+11691,PIX Telgo Telecom,Telgo Telecomunicações Goiás,Goiânia,ix_node
+11692,PIX UEL,UNIVERSIDADE ESTADUAL DE LONDRINA,Londrina,ix_node
+11693,PIX Univates,Fundação Vale do Taquari de Educação e Des. Social,Lajeado,ix_node
+11698,PIX Prodam,PRODAM Processamento de Dados Amazonas S.A,Manaus,ix_node
+11699,PIX Eyes Nwhere,Eyes Nwhere Sistemas Inteligentes de Imagem Ltda,Manaus,ix_node
+11702,PIX NexFibra,Sygo Internet,Porto Alegre,ix_node
+11705,PIX Renovare,RENOVARE TELECOM,Porto Alegre,ix_node
+11707,PIX Embratel RJ,Embratel,Rio de Janeiro,ix_node
+11712,PIX UFSM,UNIVERSIDADE FEDERAL DE SANTA MARIA,Santa Maria,ix_node
+11717,PIX USP,UNIVERSIDADE DE SAO PAULO,São Paulo,ix_node
+11718,PIX ALGAR-PIAF,Algar,São Paulo,ix_node
+11719,PIX ALGAR-CENESP,Algar,São Paulo,ix_node
+11721,PIX Locaweb,,,ix_node
+11723,TIM Celular SA,TIM Celular SA,São Paulo,network_pop
+11725,PIX Telefonica-JD,TELEFÔNICA BRASIL S.A,São Paulo,ix_node
+11728,PIX Vero,America-NET Ltda.,São Paulo,ix_node
+11729,PIX Embratel SP,Embratel,São Paulo,ix_node
+11730,PIX Samm Itaim,SAMM Sociedade de Atividades em Multimidia LTDA,São Paulo,ix_node
+11731,PIX Prodest,Prodest,Vitória,ix_node
+11732,PIX Dinâmica,Dinâmica Telecomunicações Ltda.,Vitória,ix_node
+12072,PIX Bemol,BENCHIMOL IRMAO & CIA LTDA,Manaus,ix_node
+12214,PIX Rivernet,Rivernet,Manaus,ix_node
+12438,4wnet Telecomunicações - Amazonas,4WNET ES TELECOMUNICAÇÕES LTDA,Manaus,isp_or_network
+12481,IDC19,IDC19 - Intelligent Data Center,Vinhedo,isp_or_network
+12935,OpenX - Verbo Divino,Open X Tecnologia Ltda,São Paulo,isp_or_network
+13051,PIX-Tri Telecom,Tri Telecom,Porto Alegre,ix_node
+13052,PIX Telium Porto Alegre,Telium Telecomunicações Ltda,Porto Alegre,ix_node
+13128,PIX K3G Manaus,4WNET ES TELECOMUNICAÇÕES LTDA,Manaus,ix_node
+13424,PIX DTEL RECIFE,DTEL,Recife,ix_node
+13801,Eletronet - Belo Horizonte,ELETRONET S.A.,Belo Horizonte,isp_or_network
+13802,PIX Century Telecom - Belo Horizonte,CENTURY TELECOM,Contagem,ix_node
+13803,PIX Giganetsul - Porto Alegre,GIGANETSUL - ME,Alvorada,ix_node
+13914,PIX Sempre (Brasil TecPar),Brasil TecPar,Belo Horizonte,ix_node
+14022,Aranet AUX1,Aranet,Araguaína,network_pop
+14023,Aranet AUX2,Aranet,Araguaína,network_pop
+14338,PIX Hilan,Hilan Telecom Ltda,Brasília,ix_node
+14467,Viva Tecnologia Telecom,VIVA TECNOLOGIA TELECOMUNICACOES LTDA,Camaçari,isp_or_network
+14597,MASTER DA WEB,MASTER DA WEB DATACENTER LTDA,Belo Horizonte,isp_or_network
+15001,Dataweb Tramandaí - DCTRM01,Websul Telecom,Tramandaí,isp_or_network
+15422,PIX-Setic,,,ix_node
+15423,PIX-Olá Telecom,,,ix_node
+15424,PIX-NBS Telecom,,,ix_node
+15494,PIX-Core3,,,ix_node
+15495,PIX-TuxNet,,,ix_node
+15543,1 Telecom Caruaru,,,isp_or_network
+15692,Cometa Internet,Maila Networks,Porto Alegre,isp_or_network
+15905,SP4,Entel S.A. - EntelNet,São Paulo,tenant/network (Entel PoP)
+15908,Angola Cables,Angola Cables,Fortaleza,network (Angola Cables landing/PoP)
+16028,FIBRAREDE GESTAO E SERVICOS DE INFRAESTRUTURA,FibraRede Gestao e Serviços de Infraestrutura Ltda,São Paulo,isp_or_network
+16079,PIX-Ultranet,,,ix_node
+16117,PIX-MP - Ministério Público do Estado de Roraima,,,ix_node
+16516,PIX Amplitude,,,ix_node
+16589,PIX-3AX,,,ix_node
+16590,PIX-Samm-RAO,,,ix_node
+16592,PIX-Coderp,,,ix_node
+16750,PIX Everest Digital,,,ix_node
+16753,PIX-Samm Serra Dourada,,,ix_node
+17197,PATIO BRASIL - EDGE,EDGE TELECOM LTDA,Brasilia,network_pop
+17477,PIX-NICNET,,,ix_node
+17478,PIX-Client,,,ix_node
+17529,FALCAO NET POP Garanhuns (BRD),,,network_pop
+17530,FALCAO NET POP Garanhuns (TREND),,,network_pop
+17531,FALCAO NET POP Jupi (JUI),,,network_pop
+17532,FALCAO NET POP Calçado (CDK),,,network_pop
+17533,FALCAO NET POP Iati (IKI),,,network_pop
+17534,FALCAO NET POP Arcoverde (ACV),,,network_pop
+17535,FALCAO NET POP Itaíba (IYB),,,network_pop
+17536,FALCAO NET POP Águas Belas (AGB),,,network_pop
+17537,FALCAO NET POP Caetés (CEK),,,network_pop
+17538,FALCAO NET POP Paranatama (PMK),,,network_pop
+17539,FALCAO NET POP Saloá (SLX),,,network_pop
+17540,FALCAO NET POP Buíque (BQU),,,network_pop
+17552,FALCAO NET POP Tupanatinga (TUP),,,network_pop
+17583,PIX-POP-AP,,,ix_node
+17584,PIX-Prodap,,,ix_node

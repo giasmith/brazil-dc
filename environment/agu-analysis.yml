@@ -1,0 +1,32 @@
+# Conda environment for the AGU26 analysis, validation and poster build (no network, no Earth Engine).
+# Versions are the ones that produced the poster numbers on 2026-12-03 (see environment/VERSIONS_RECORDED.md).
+#
+# UVA Rivanna:
+#   module load miniforge
+#   conda env create -f environment/agu-analysis.yml -p /scratch/$USER/envs/brazil-agu
+#   source activate /scratch/$USER/envs/brazil-agu      # 'conda activate' also works after 'conda init'
+#
+# If conda cannot solve the exact pins on the day, relax '==' to '>=' for the failing package only and record what
+# you got: validate_agu_findings.py checks the numbers, which is what has to hold, not the version strings.
+name: brazil-agu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy==2.5.3
+  - pandas==3.0.5
+  - scipy==1.18.1
+  - matplotlib==3.11.2
+  - geopandas==1.2.1
+  - shapely==2.2.0
+  - pyproj==3.8.0
+  - pyogrio==0.13.0
+  - tifffile==2026.9.20
+  - pillow
+  - openpyxl==3.1.5
+  # poster kit (agu26/poster): build and its 33 tests
+  - python-pptx==1.0.2
+  - pdfplumber==0.11.10
+  - pypdf==6.17.0
+  - reportlab==5.0.1
+  - pytest==9.1.1

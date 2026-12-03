@@ -1,0 +1,189 @@
+Inventory ID,Action,Record,Detail
+BRDC-0002,updated,Scala Data Centers - Tamboré Campus (SP1-SP10),location from PeeringDB fac 5226 (moved 3.0 km)
+BRDC-0002,updated,Scala Data Centers - Tamboré Campus (SP1-SP10),capacity basis noted
+BRDC-0001,updated,Scala Data Centers - AI City,AI City figures from MME/Scala noted
+BRDC-0004,updated,Ascenty (Digital Realty) - Vinhedo Mega Campus,matched to PeeringDB fac 7589 (no coordinates there)
+BRDC-0005,updated,Ascenty (Digital Realty) - Jundiaí Campus (JDI01),location from PeeringDB fac 7582 (moved 0.1 km)
+BRDC-0006,updated,ODATA - SP01 Campus,matched to PeeringDB fac 3913 (no coordinates there)
+BRDC-0007,updated,Equinix - SP1,location from PeeringDB fac 1585 (moved 11.8 km)
+BRDC-0008,updated,Equinix - SP2,location from PeeringDB fac 1283 (moved 1.5 km)
+BRDC-0009,updated,Equinix - SP3,location from PeeringDB fac 4309 (moved 6.4 km)
+BRDC-0010,updated,Equinix - SP4,location from PeeringDB fac 165 (moved 13.3 km)
+BRDC-0011,updated,Equinix - RJ1,location from PeeringDB fac 1586 (moved 7.2 km)
+BRDC-0012,updated,Equinix - RJ2,location from PeeringDB fac 1899 (moved 1.5 km)
+BRDC-0013,updated,Ascenty - CPS01 (Campinas),location from PeeringDB fac 2812 (moved 10.6 km); renamed to 'Ascenty - CPS01 (Campinas)'
+BRDC-0015,updated,Ascenty - Fortaleza FTZ1,location from PeeringDB fac 5140 (moved 0.0 km)
+BRDC-0016,updated,Ascenty - RJO01 (Rio de Janeiro),location from PeeringDB fac 7592 (moved 16.3 km); renamed to 'Ascenty - RJO01 (Rio de Janeiro)'
+BRDC-0017,updated,Ascenty - RJO02 (Rio de Janeiro),location from PeeringDB fac 7593 (moved 15.5 km); renamed to 'Ascenty - RJO02 (Rio de Janeiro)'
+BRDC-0018,updated,Ascenty - SPO01 (Osasco campus),location from PeeringDB fac 7579 (moved 2.9 km); renamed to 'Ascenty - SPO01 (Osasco campus)'
+BRDC-0019,updated,Ascenty - Osasco 2,"flagged: may be SPO05, announced Jul 2025 and operating since May 2026 (added separately below)"
+BRDC-0020,updated,Ascenty - PLN01 (Paulínia),matched to PeeringDB fac 7591 (no coordinates there); renamed to 'Ascenty - PLN01 (Paulínia)'
+BRDC-0021,updated,ODATA - SP02 Campus,location from PeeringDB fac 15093 (moved 4.7 km)
+BRDC-0023,updated,ODATA - RJ01 Campus,location from PeeringDB fac 13381 (moved 19.9 km)
+BRDC-0024,updated,Elea Digital - POA1,location from PeeringDB fac 11612 (moved 5.2 km)
+BRDC-0025,updated,Elea Digital - CUR1,location from PeeringDB fac 11613 (moved 1.0 km)
+BRDC-0026,updated,Elea Digital - BSB1,location from PeeringDB fac 11611 (moved 0.7 km)
+BRDC-0030,updated,Elea Digital - SPO1,location from PeeringDB fac 11609 (moved 14.9 km)
+BRDC-0027,updated,Elea Digital - BSB2,location from PeeringDB fac 11610 (moved 2.6 km)
+BRDC-0027,updated,Elea Digital - BSB2,status Planned -> Commissioned (Elea listed two operating Brasília sites in Oct 2025)
+BRDC-0028,updated,Elea Digital - RIO1,"Elea RJO1 is at the Parque Olímpico (Jacarepaguá), not downtown; capacity 10 MW per Elea"
+BRDC-0029,updated,Elea Data Centers - Rio AI City (RJO2 onward),"RIO2 is RJO2, first phase of Elea's Rio AI City; status and capacity from Elea"
+BRDC-0031,updated,V.tal - Fortaleza Edge,flagged
+BRDC-0032,updated,V.tal - Rio Edge,flagged
+BRDC-0033,updated,V.tal - SP Edge,flagged
+BRDC-0034,updated,V.tal - Porto Alegre Edge,flagged
+BRDC-0036,updated,HostDime - João Pessoa,location from PeeringDB fac 5210 (moved 0.7 km)
+BRDC-0039,updated,Telxius - Fortaleza DC (cable landing),matched to PeeringDB fac 8553 (no coordinates there); renamed to 'Telxius - Fortaleza DC (cable landing)'
+BRDC-0040,updated,Telxius - Rio DC (cable landing),matched to PeeringDB fac 13843 (no coordinates there); renamed to 'Telxius - Rio DC (cable landing)'
+BRDC-0041,updated,NextStream (ex-Telefónica/Nabiax) - Tamboré,"Telefónica's data centers now belong to NextStream (Actis); capacity 8 MW per NextStream, expanding to 16 MW"
+BRDC-0042,updated,NextStream (ex-Telefónica/Nabiax) - Curitiba,Telefónica's Curitiba data center now belongs to NextStream
+BRDC-0058,updated,Tecto - TFOR1 Lobster (ex GlobeNet CLS Fortaleza),location from PeeringDB fac 5304 (moved 5.1 km); renamed to 'Tecto - TFOR1 Lobster (ex GlobeNet CLS Fortaleza)'
+BRDC-0059,updated,Tecto - TGIG1 (ex GlobeNet CLS Rio de Janeiro),location from PeeringDB fac 9408 (moved 19.5 km); renamed to 'Tecto - TGIG1 (ex GlobeNet CLS Rio de Janeiro)'
+BRDC-0061,updated,Ascenty - HTL01 (Hortolândia),location from PeeringDB fac 7586 (moved 4.3 km); renamed to 'Ascenty - HTL01 (Hortolândia)'
+BRDC-0062,updated,Ascenty - HTL02 (Hortolândia),location from PeeringDB fac 7587 (moved 4.3 km); renamed to 'Ascenty - HTL02 (Hortolândia)'
+BRDC-0063,updated,Ascenty - HTL03 (Hortolândia),location from PeeringDB fac 7588 (moved 4.5 km); renamed to 'Ascenty - HTL03 (Hortolândia)'
+BRDC-0064,updated,Ascenty - HTL04 (Hortolândia),location from PeeringDB fac 11686 (moved 4.9 km); renamed to 'Ascenty - HTL04 (Hortolândia)'
+BRDC-0065,updated,Scala Data Centers - SP4,flagged
+BRDC-0066,updated,Scala Data Centers - SP5,flagged
+BRDC-0067,updated,Scala Data Centers - SVCPCP01 (Campinas),location from PeeringDB fac 12038 (moved 6.5 km); renamed to 'Scala Data Centers - SVCPCP01 (Campinas)'
+BRDC-0069,updated,"Scala Data Centers - SGIGSM01 (São João de Meriti, RJ)","location from PeeringDB fac 13398 (moved 19.3 km); renamed to 'Scala Data Centers - SGIGSM01 (São João de Meriti, RJ)'"
+BRDC-0070,updated,Scala Data Centers - SPOAPA01 (Porto Alegre),location from PeeringDB fac 14336 (moved 0.4 km); renamed to 'Scala Data Centers - SPOAPA01 (Porto Alegre)'
+BRDC-0075,updated,EdgeUno - SP Node,flagged
+BRDC-0076,updated,EdgeUno - RJ Node,flagged
+BRDC-0077,updated,EdgeUno - Fortaleza Node,flagged
+BRDC-0078,updated,EdgeUno - POA Node,flagged
+BRDC-0079,updated,EdgeUno - Curitiba Node,flagged
+BRDC-0080,updated,Cirion (ex-Lumen) - SP1,Lumen's Latin American business became Cirion (2022)
+BRDC-0081,updated,Cirion (ex-Lumen) - SAO1 (Cotia),location from PeeringDB fac 1057; renamed to 'Cirion (ex-Lumen) - SAO1 (Cotia)'
+BRDC-0082,updated,Cirion (ex-Lumen) - RIO1,location from PeeringDB fac 1374; renamed to 'Cirion (ex-Lumen) - RIO1'
+BRDC-0083,updated,Cirion (ex-Lumen) - CUR1 (Curitiba),location from PeeringDB fac 1564; renamed to 'Cirion (ex-Lumen) - CUR1 (Curitiba)'
+BRDC-0090,updated,Takoda (ex-TIVIT) - SP01,location from PeeringDB fac 17249; renamed to 'Takoda (ex-TIVIT) - SP01'
+BRDC-0091,updated,Takoda (ex-TIVIT) - RJ01,location from PeeringDB fac 17251; renamed to 'Takoda (ex-TIVIT) - RJ01'
+BRDC-0090,updated,Takoda (ex-TIVIT) - SP01,Takoda note
+BRDC-0091,updated,Takoda (ex-TIVIT) - RJ01,Takoda note
+BRDC-0111,updated,Omnia (Pátria) - Data Center Pecém (TikTok/ByteDance tenant),"operator, capacity basis and stage updated"
+BRDC-0113,updated,IPXON Networks - Fortaleza (tenant in Ascenty FTZ1 building),flagged
+BRDC-0115,updated,Hostweb - Fortaleza,location from PeeringDB fac 8277 (moved 0.0 km)
+BRDC-0116,updated,Tecto Data Centers - Big Lobster,location from PeeringDB fac 5304 (moved 0.0 km)
+BRDC-0117,updated,Tecto Data Centers - Mega Lobster,location from PeeringDB fac 16578 (moved 0.0 km)
+BRDC-0118,updated,ProveNET - IDC Fortaleza,location from PeeringDB fac 6563 (moved 0.0 km)
+BRDC-0119,updated,Lumen (Cirion) - Fortaleza,location from PeeringDB fac 11690 (moved 0.0 km)
+BRDC-0038,updated,Angola Cables - AngoNAP Fortaleza,location from PeeringDB fac 6702 (moved 0.0 km)
+BRDC-0035,removed,V.tal - Barranquilla Edge (Brazil Linked),"facility is in Barranquilla, Colombia; kept in the Sep-2026 snapshot"
+BRDC-0120,added,Moebius Datacenter,added from PeeringDB
+BRDC-0121,added,IDC Teletalk,added from PeeringDB
+BRDC-0122,added,IDC Webfoco,added from PeeringDB
+BRDC-0123,added,Cirion - Porto Alegre,added from PeeringDB
+BRDC-0124,added,LNCC,added from PeeringDB
+BRDC-0125,added,Ativas,added from PeeringDB
+BRDC-0126,added,Data Center Rio,added from PeeringDB
+BRDC-0127,added,Ultranet SP1,added from PeeringDB
+BRDC-0128,added,IDC Wanhouse,added from PeeringDB
+BRDC-0129,added,Data Center ASAP SP1,added from PeeringDB
+BRDC-0130,added,Fundacao Parque Tecnologico Itaipu - Brasil,added from PeeringDB
+BRDC-0131,added,ISH DATACENTER VITÓRIA,added from PeeringDB
+BRDC-0132,added,PERSIS TELECOM - IRED DATACENTER LONDRINA,added from PeeringDB
+BRDC-0133,added,BR.Digital - Porto Alegre (PAE1),added from PeeringDB
+BRDC-0134,added,ETICE COLOC,added from PeeringDB
+BRDC-0135,added,GetCard DataCenter,added from PeeringDB
+BRDC-0136,added,Sba Edge Sao Paulo,added from PeeringDB
+BRDC-0137,added,Convex iDC RPO,added from PeeringDB
+BRDC-0138,added,CMA DATACENTER,added from PeeringDB
+BRDC-0139,added,Softdados IDC,added from PeeringDB
+BRDC-0140,added,BR.Digital - Florianópolis (FNS1),added from PeeringDB
+BRDC-0141,added,BR.Digital - Brasília (BSA2),added from PeeringDB
+BRDC-0142,added,BR.Digital - Curitiba (CTA1),added from PeeringDB
+BRDC-0143,added,BR.Digital - São Paulo (SPO1),added from PeeringDB
+BRDC-0144,added,BR.Digital - Fortaleza (FLA1),added from PeeringDB
+BRDC-0145,added,BR.Digital - Salvador (SDR1),added from PeeringDB
+BRDC-0146,added,BR.Digital - Rio de Janeiro (RJO1),added from PeeringDB
+BRDC-0147,added,Universidade Estadual de Maringá,added from PeeringDB
+BRDC-0148,added,DC MATRIX INTERNET S.A,added from PeeringDB
+BRDC-0149,added,ITS Telecomunicacoes Datacenter LIZ,added from PeeringDB
+BRDC-0150,added,ITS Telecomunicacoes Datacenter RED,added from PeeringDB
+BRDC-0151,added,MGcloud,added from PeeringDB
+BRDC-0152,added,Insidesign IDC RPO,added from PeeringDB
+BRDC-0153,added,FURB-IX Datacenter,added from PeeringDB
+BRDC-0154,added,Qnax Data Center do Brasil,added from PeeringDB
+BRDC-0155,added,Acesso10 Datacenter Maceio,added from PeeringDB
+BRDC-0156,added,Avato DC01-SMA (Brasil TecPar),added from PeeringDB
+BRDC-0157,added,Neogrid Datacenter Joinville (Brasil TecPar),added from PeeringDB
+BRDC-0158,added,Latitude.sh MH1,added from PeeringDB
+BRDC-0159,added,BR.Digital - Recife (RCE1),added from PeeringDB
+BRDC-0160,added,BR.Digital - Goiânia (GNA1),added from PeeringDB
+BRDC-0161,added,Ferenz Networks DC,added from PeeringDB
+BRDC-0162,added,JSX TELECOM - IDC - Salvador,added from PeeringDB
+BRDC-0163,added,NWI Datacenter Brasília SIG,added from PeeringDB
+BRDC-0164,added,UEPG Datacenter UVN,added from PeeringDB
+BRDC-0165,added,READYTI-THE-01,added from PeeringDB
+BRDC-0166,added,Ascenty - SPO02 - São Paulo,added from PeeringDB
+BRDC-0167,added,Ascenty - SPO03 - São Paulo,added from PeeringDB
+BRDC-0168,added,Ascenty - JDI02 - Jundiaí,added from PeeringDB
+BRDC-0169,added,Ascenty - SUM01 - Sumaré,added from PeeringDB
+BRDC-0170,added,Ascenty - SUM02 - Sumaré,added from PeeringDB
+BRDC-0171,added,Agência Municipal de Tecnologia da Informação,added from PeeringDB
+BRDC-0172,added,Omid Solutions Barueri,added from PeeringDB
+BRDC-0173,added,Omid Solutions São Paulo,added from PeeringDB
+BRDC-0174,added,Telxius - Salvador DC,added from PeeringDB
+BRDC-0175,added,Azureweb,added from PeeringDB
+BRDC-0176,added,Scala Data Centers - SGRUSP02,added from PeeringDB
+BRDC-0177,added,STAYBOX SERVICOS DE HOSPEDAGEM NA INTERNET,added from PeeringDB
+BRDC-0178,added,Tyna Host - Datacenter no Brasil,added from PeeringDB
+BRDC-0179,added,IDC Infortel,added from PeeringDB
+BRDC-0180,added,BR.Digital - Brasília (BSA1),added from PeeringDB
+BRDC-0181,added,Maila Datacenter 01 (Porto Alegre),added from PeeringDB
+BRDC-0182,added,Rede MegasNet - Megasnet IDC - FSA,added from PeeringDB
+BRDC-0183,added,BR.Digital - Caxias do Sul (CSL1),added from PeeringDB
+BRDC-0184,added,Ascenty - HTL05 - Hortolândia,added from PeeringDB
+BRDC-0185,added,Armazém Datacenter - Joinville,added from PeeringDB
+BRDC-0186,added,Armazém Datacenter - Brusque,added from PeeringDB
+BRDC-0187,added,Ascenty - HTL06 - Hortolândia,added from PeeringDB
+BRDC-0188,added,tryideas/minidc mcr1,added from PeeringDB
+BRDC-0189,added,BR.Digital - Rio de Janeiro (RJO3),added from PeeringDB
+BRDC-0190,added,BR.Digital - São Paulo (SPO2),added from PeeringDB
+BRDC-0191,added,DATACENTER - AMAZONIA TELECOM,added from PeeringDB
+BRDC-0192,added,NUV BRASIL DC01,added from PeeringDB
+BRDC-0193,added,NUV BRASIL DC02,added from PeeringDB
+BRDC-0194,added,Elea - POA2 - Porto Alegre,added from PeeringDB
+BRDC-0195,added,TELLCORP - INTERNET DATA CENTER,added from PeeringDB
+BRDC-0196,added,Ascenty - SPO04 - São Paulo,added from PeeringDB
+BRDC-0197,added,Telxius - Santos DC,added from PeeringDB
+BRDC-0198,added,IDX Data Centers,added from PeeringDB
+BRDC-0199,added,Pecorari Cloud,added from PeeringDB
+BRDC-0200,added,BR.Digital - Cuiabá (CBA1),added from PeeringDB
+BRDC-0201,added,BR.Digital - Cuiabá (CBA2),added from PeeringDB
+BRDC-0202,added,Hostzone Data Center CGE1,added from PeeringDB
+BRDC-0203,added,UPIX EDGE SAO JOSE DOS CAMPOS,added from PeeringDB
+BRDC-0204,added,PJM NET - IDC-CG,added from PeeringDB
+BRDC-0205,added,Equinix - SP5x - São Paulo,added from PeeringDB
+BRDC-0206,added,DC CORE IP TELECOM,added from PeeringDB
+BRDC-0207,added,Equinix - SP6 - São Paulo,added from PeeringDB
+BRDC-0208,added,Equinix - RJ3 - Rio de Janeiro,added from PeeringDB
+BRDC-0209,added,Vix Datacenter,added from PeeringDB
+BRDC-0210,added,BR.Digital - Foz do Iguaçu (FOZ1),added from PeeringDB
+BRDC-0211,added,SITELBRA DC SOFN BSA,added from PeeringDB
+BRDC-0212,added,BR.Digital - Feira de Santana (FSA1),added from PeeringDB
+BRDC-0213,added,BR.Digital - Caruaru (CRU1),added from PeeringDB
+BRDC-0214,added,Elea - SPO3 - Tamboré,added from PeeringDB
+BRDC-0215,added,Click IP Data Centers - Manaus,added from PeeringDB
+BRDC-0216,added,Mais Internet - ClouDC - PAC1,added from PeeringDB
+BRDC-0217,added,NEXUS RJ01,added from PeeringDB
+BRDC-0218,added,Tecto - TGIG2 (ex Arcos),added from PeeringDB
+BRDC-0219,added,Data Center Santa Maria da Vitoria BA - AS269244,added from PeeringDB
+BRDC-0220,added,FALCAO NET DC Garanhuns (GUS),added from PeeringDB
+BRDC-0221,added,BR.Digital - Campo Grande (CPE1),added from PeeringDB
+BRDC-0222,added,Voltalia - Pecém Data Center (ZPE Ceará),added from primary/press sources
+BRDC-0223,added,Qair - Grand Réseau Data Center,added from primary/press sources
+BRDC-0224,added,Exportdata Company I-IV - four approved data centers (ZPE Ceará),added from primary/press sources
+BRDC-0225,added,Elea Data Centers - BEL1 (Belém),added from primary/press sources
+BRDC-0226,added,Elea Data Centers - SPO2 (São Bernardo do Campo; Petrobras HPC),added from primary/press sources
+BRDC-0227,added,Ascenty - SPO05 (Osasco campus),added from primary/press sources
+BRDC-0228,added,Ascenty - SPO06 (Osasco campus),added from primary/press sources
+BRDC-0229,added,Ascenty - SPO07 and SPO08,added from primary/press sources
+BRDC-0230,added,Ascenty - Sumaré 3,added from primary/press sources
+BRDC-0231,added,Ascenty - Vinhedo 3,added from primary/press sources
+BRDC-0232,added,Terranova (Actis) - Campinas campus,added from primary/press sources
+BRDC-0233,added,Twenty Four Seven Data Centers - São Paulo (ex Golgi Rodoanel),added from primary/press sources
+BRDC-0234,added,Renova Energia - Satoshi I_A (Igaporã),added from primary/press sources
+BRDC-0235,added,Parks - Cachoeirinha Data Center,added from primary/press sources
+BRDC-0236,added,Atlas Renewable Energy - Paracatu (proposed),added from primary/press sources

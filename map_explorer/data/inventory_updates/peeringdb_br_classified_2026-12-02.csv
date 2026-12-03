@@ -1,0 +1,371 @@
+fac_id,name,org,address,city,state,lat,lon,website,networks,class
+165,Equinix SP4 - São Paulo,"Equinix, Inc.","Av. Ceci, 1900 - Res. Tambore",Barueri,SP,-23.497589,-46.814577,https://www.equinix.com/locations/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp4/,583.0,data_center
+816,PIX Telium,Telium Telecomunicações Ltda,Av. Nações unidas 13797 Building III 2° floor,São Paulo,SP,-23.620044,-46.702253,http://www.telium.com.br,32.0,ix_node
+1025,Moebius Datacenter,Moebius Tecnologia,Rua Jardim Botanico 674 sala 507,Rio de Janeiro,RJ,-22.964262,-43.218326,http://www.moebius.com.br,2.0,data_center
+1057,Cirion Sao Paulo - SAO1,Cirion,"Av. Eid Mansur, 666",Cotia,,-23.597933,-46.848808,https://ciriontechnologies.com,141.0,data_center
+1099,PIX Samm Florida,G8,"R. Flórida, 1738 – Conj. Comercial 31, 3º andar – Brooklin",São Paulo,SP,-23.607007,-46.694739,http://www.g8.net.br,17.0,ix_node
+1146,MICROLINK-NRI-1,Microlink,Av Roberto Silveira 550,Niteroi,RJ,-22.908531,-43.101272,http://www.microlink.com.br/,0.0,isp_or_network
+1147,MICROLINK-NRI-2,Microlink,Rua da Conceição 188,Niteroi,RJ,-22.89454,-43.118911,http://www.microlink.com.br/,0.0,isp_or_network
+1210,Ananke,Ananke,"rua santo antonio, 184",São Paulo,SP,-23.549923,-46.640734,http://www.ananke.com.br,0.0,isp_or_network
+1283,Equinix SP2 - São Paulo,"Equinix, Inc.","Alameda Araguaia, 3641",Barueri,SP,-23.5027,-46.827255,https://www.equinix.com/locations/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp2/,235.0,data_center
+1286,IDC Teletalk,Teletalk,,Salvador,BA,,,,,data_center
+1325,TIVIT Sao Paulo,TIVIT,"Rua Bento Branco de Andrade Filho, 621",São Paulo,SP,-23.65071,-46.720519,https://www.tivit.com.br,26.0,data_center
+1345,PIX ALGAR-VRAO,Vogel Soluções em Telecom e Informática S/A,"Avenida Das Nações Unidas, 12901",São Paulo,SP,-23.610224,-46.696424,http://www.stech.net.br,1.0,ix_node
+1374,Cirion Rio de Janeiro - RIO1,Cirion,"Avenida Pedro II, 329",Rio de Janeiro,RJ,-22.904959,-43.217935,http://www.ciriontechnologies.com,109.0,data_center
+1563,IDC Webfoco,Webfoco Telecomunicacoes,,Salvador,BA,,,,,data_center
+1564,Cirion Curitiba - CUR1,Cirion,"Rua do Semeador, 350",Curitiba,PR,-25.470318,-49.350347,https://ciriontechnologies.com,21.0,data_center
+1565,Cirion Porto Alegre,Cirion,"Avenida Carlos Gomes, 141 Sala 806",Porto Alegre,RS,-30.023646,-51.184129,https://ciriontechnologies.com,14.0,data_center
+1585,Equinix SP1 - São Paulo,"Equinix, Inc.","Rua Dr. Miguel Couto, 58",São Paulo,SP,-23.545988,-46.635836,https://www.equinix.com/locations/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp1/,82.0,data_center
+1586,Equinix RJ1 - Rio de Janeiro,"Equinix, Inc.","Voluntários da Pátria Street, 360",Rio de Janeiro,RJ,-22.954737,-43.1946,https://www.equinix.com/locations/americas-colocation/brazil-colocation/rio-de-janeiro-data-centers/rj1/,54.0,data_center
+1641,LNCC,Laboratorio Nacional de Computacao Cientifica,Av. GetÃºlio Vargas 333 - Quitandinha,Rio de Janeiro,RJ,-22.529901,-43.217133,http://www.lncc.br,3.0,data_center
+1685,B-BRIX - SPO1,Backbone-BR Servicos em Telecom,Tambore - Barueri,Barueri,SP,-23.497107,-46.814556,http://www.backbone-br.com.br,1.0,tenant (B-BRIX at Equinix SP4)
+1743,Adylnet Telecom - Porto Alegre,Adylnet Telecom,"Rua Germano Petersen Júnior, 101",Porto Alegre,RS,-30.017148,-51.190773,https://www.adyl.com.br/,15.0,isp_or_network
+1775,Ativas,Ativas,,Belo Horizonte,MG,,,,,data_center
+1789,Nextel MSO SPO,Nextel Telecomunicacoes Ltda.,R. Cajuru 533,São Paulo,SP,-23.542416,-46.598948,http://www.nextel.com.br,0.0,network_pop
+1790,Nextel MSO RJO,Nextel Telecomunicacoes Ltda.,Rua Pereira de Figueredo 860,Rio de Janeiro,RJ,-22.877352,-43.352306,http://www.nextel.com.br,0.0,network_pop
+1795,Data Center Rio,Data Center Rio,"Rua JosÃ© Eugenio, 19",Rio de Janeiro,RJ,-22.90836,-43.221214,http://www.datacenterrio.com.br,0.0,data_center
+1838,Terra Network Brasil S.A,Network Engineering,"Rua General JoÃ£o Manoel, 90",Porto Alegre,RS,-30.029599,-51.23382,http://www.terra.com.br,1.0,isp_or_network
+1839,Terra Network Brasil S.A - SAO-01,Network Engineering,"Av. das Nações Unidas, 12901",São Paulo,SP,-23.609889,-46.697227,http://www.terra.com.br,1.0,isp_or_network
+1840,Terra Network Brasil S.A - SAO-02,,,,,,,,,isp_or_network
+1899,Equinix RJ2 - Rio de Janeiro,"Equinix, Inc.","Estrada Adhemar Bebiano, 1380",Rio de Janeiro,RJ,-22.871261,-43.272742,https://www.equinix.com/locations/americas-colocation/brazil-colocation/rio-de-janeiro-data-centers/rj2/,178.0,data_center
+1903,Eletronet - Sao Paulo,ELETRONET S.A.,100 Av Alfredo Egídio De Souza Aranha,São Paulo,SP,-23.632684,-46.712046,https://eletronet.com/,65.0,isp_or_network
+2124,Teleporto Rio de Janeiro,Megatelecom Telecomunicacoes Ltda,Av Pesidente Vargas 3131 16 Andar Of 1602,Rio de Janeiro,RJ,-22.910096,-43.204392,http://www.internexa.com,75.0,network_pop
+2179,Ultranet SP1,Ultranet Telecom,Av Lins de Vasconcelos 1042,São Paulo,SP,-23.572415,-46.623074,http://ultranet.com.br,1.0,data_center
+2223,PIX Samm Goiânia,G8,"Av. T-63, 3182 - 14Âº - Setor Bueno",Goiânia,GO,-16.714319,-49.264947,http://www.g8.net.br,11.0,ix_node
+2271,Eletronorte Brasilia,Eletronorte,"SCN Quadra 06 Conj. A, Blocos B e C, Entrada Norte 2, Asa Norte",Brasília,,-15.786671,-47.892954,http://www.eln.gov.br/,8.0,isp_or_network
+2272,G8 Teleporto Serra do Curral Belo Horizonte,G8,"Avenida Nossa Senhora do Carmo, 99",Belo Horizonte,MG,-19.941038,-43.933155,http://www.g8.net.br,5.0,network_pop
+2303,IDC Wanhouse,Wanhouse Soluções em Tecnologia LTDA - EPP,Av. Tancredo Neves 1483,Aracaju,SE,-10.951463,-37.06587,http://www.wanhouse.com.br,1.0,data_center
+2506,SouthTech Telecom - Porto Alegre,Vogel Soluções em Telecom e Informática S/A,"Rua General Bento Martins, 24",Porto Alegre,RS,-30.030376,-51.235574,http://www.stech.net.br,4.0,isp_or_network
+2529,Smart Telecom Telecomunicações LTDA,76 TELECOMUNICAÇÃO LTDA,"Rua Vergueiro, 1353 - Torre Norte - Sala 102 - Vila Mariana",São Paulo,,-23.574127,-46.640383,http://www.76telecom.com.br,3.0,isp_or_network
+2544,Linkfull Rio de Janeiro,Linkfull Corporate,av presidente vargas 3131 16 andar,Rio de Janeiro,RJ,-22.910131,-43.204381,http://www.linkfull.com.br,6.0,isp_or_network
+2690,PGNet Provedor,Pgnet Provedor,"Rua Duque de Caixias,470",Joao Pessoa,PB,-7.119678,-34.883987,http://www.pgnetprovedor.com.br,0.0,isp_or_network
+2708,TURBOZONE FEC01,Turbozone Internet,"Rua Humaitá, 29 - Sobradinho",Feira De Santana,BA,-12.239827,-38.973899,http://www.turbozoneinternet.com.br,1.0,isp_or_network
+2732,Data Center ASAP SP1,ASAP GLOBAL TELECOM LTDA,"Avenida das Nações Unidas, 22540",São Paulo,SP,-23.678168,-46.699025,http://www.asaptelecom.com.br,11.0,data_center
+2736,Global Village Telecom,Global Village Telecom,Rua Lourenço Pinto 299,Curitiba,PR,-25.435845,-49.267985,http://www.gvt.com.br,1.0,isp_or_network
+2738,Txfiber,TxFiber Telecom Eireli,"Praça São Roque, 45",Taquarituba,SP,-23.534214,-49.244649,http://www.txfiber.com.br,0.0,isp_or_network
+2812,Ascenty CPS01 - Campinas,Ascenty DataCenters e Telecom,Av Pierre Simon de Laplace n1211,Campinas,SP,-22.850918,-47.154706,https://www.ascenty.com/data-centers/campinas/campinas-1/,33.0,data_center
+2851,Fundacao Parque Tecnologico Itaipu - Brasil,Fundacao Parque Tecnologico Itaipu - Brasil,"Av. Tancredo Neves, 6731",Foz do Iguacu,PR,-25.446945,-54.585134,http://www.pti.org.br,4.0,data_center
+2953,ISH DATACENTER VITÓRIA,ISH Tecnologia SA,"Rua Judith Maria Tovar Varejão, 355",Vitória,ES,-20.317331,-40.290094,http://www.ish.com.br/datacenter,2.0,data_center
+3090,Claudio Evangelista da Silva,PG Net Comercio de Comp. LTDA,"Costa e Silva, 609",Praia Grande,SP,-24.007907,-46.413833,http://www.pgnet.com.br,0.0,isp_or_network
+3194,UPX São Paulo,UPX TECHNOLOGIES,"Alameda Araguaia, 3641",Barueri,SP,-23.5027,-46.827255,https://www.upx.com,3.0,tenant (UPX at Equinix SP2)
+3480,IRED DATACENTER LONDRINA,PERSIS TELECOM,"Av. Jules Verne, 1111",Londrina,PR,-23.284817,-51.207839,http://www.persistelecom.com.br,1.0,data_center
+3675,CENTURY TELECOM LTDA,CENTURY TELECOM,"Rua Tenente garro, 118",Belo Horizonte,MG,-19.926169,-43.918422,http://www.century.net.br,5.0,isp_or_network
+3796,BR.Digital Porto Alegre (PAE1),BR.Digital,"Rua General Câmara, 156",Porto Alegre,RS,-30.028618,-51.230161,https://br.digital/,33.0,data_center
+3809,NIC-NU (Nações Unidas),NIC.br,"Av. das Nações Unidas, 11541, 7° andar",São Paulo,SP,-23.523719,-46.762259,http://ix.br/,3.0,ix_node
+3810,NIC-JD (João Dias),NIC.br,"Av. João Dias, 3163",São Paulo,SP,-23.645149,-46.730636,http://ix.br/,13.0,ix_node
+3819,ETICE COLOC,EMPRESA DE TECNOLOGIA DA INFORMACAO DO CEARA-ETICE,Avenida Pontes Vieira 220 - São João do Tauape,Fortaleza,CE,-3.753445,-38.518646,http://etice.ce.gov.br/,13.0,data_center
+3824,TASCOM TELECOMUNICAÇÕES LTDA,Mowry,"Av. Tancredo Neves, 620",Salvador,BA,-12.979278,-38.460821,http://www.tascom.com.br,2.0,isp_or_network
+3913,ODATA DC SP01,ODATA S.A.,,Santana de Parnaiba,SP,,,,,data_center
+4028,ADP3 TELECOMUNICAÇõES LTDA,ADP3 TELECOMUNICACOES LTDA.,"Alameda Santos, 455 - Conj.1512",São Paulo,SP,-23.569832,-46.648893,http://www.adp3telecom.com,0.0,isp_or_network
+4057,GetCard DataCenter,GETCARD PROVEDORA DE TRANSACOES ELETRONICAS LTDA,"Av. Advogado Horácio Racanello, 5570",Maringá,PR,-23.417927,-51.935533,http://www.getcard.com.br,1.0,data_center
+4127,Ponto a Ponto Telecom,Ponto a Ponto Telecom do Brasil,"Av. Perimetral Marechal Deodoro, 392",Duque de Caxias,RJ,-22.791224,-43.305848,http://www.ptptelecom.com.br,0.0,isp_or_network
+4162,Sba Edge Sao Paulo,Matrix Data Center S.A.,"Rua José Abrantes, 186",São Paulo,SP,-23.64713,-46.717466,http://www.matrix.net.br,23.0,data_center
+4167,Convex iDC RPO,Convex Internet Solutions,"R. Bernardino de Campos, 1001",Ribeirão Preto,SP,-21.185203,-47.808193,http://www.convex.com.br,0.0,data_center
+4237,CMA DATACENTER,JR & JS ENGENHARIA E COMÉRCIO LTDA,Rua Professor Filadelfo de Azevedo 712,São Paulo,SP,-23.587767,-46.670654,http://www.cmaconnect.com.br,1.0,data_center
+4262,AZAN BR,AZAN SERVICOS DE INTERNET,"Av. Presidente Vargas, 3131, sala 604",Rio de Janeiro,RJ,-22.910096,-43.204366,https://www.azan.com.br,0.0,isp_or_network
+4309,Equinix SP3 - São Paulo,"Equinix, Inc.","Avenida Marcos Penteado de Ulhoa Rodrigues, 249",Santana de Parnaiba,SP,-23.466119,-46.863194,https://www.equinix.com/locations/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp3/,133.0,data_center
+4500,Talklink Telecom,Talklink Informática EIRELI ME,"Rua 1, 2187",Rio Claro,SP,-22.399747,-47.561748,http://www.talklink.com.br,1.0,isp_or_network
+4720,SULNET,Sulnet,"Av Tuparendi, 1741",Santa Rosa,RS,-27.851024,-54.475754,http://www.sulnet.com.br,0.0,isp_or_network
+4732,Fursine,FURSINE LTDA,,Belo Horizonte,MG,,,,,isp_or_network
+4816,Giga+ (Alloha Fibra),Alloha Fibra - N/NE,"Avenida da Abolição, 4140 - Mucuripe",Fortaleza,CE,-3.724437,-38.481912,https://gigamaisempresas.com.br,13.0,isp_or_network
+4821,DigitalNet,DigitalNet MS,"Rua Salomão Abdalla, 989",Campo Grande,,-20.516021,-54.573625,https://www.digitalnetms.com.br/,3.0,isp_or_network
+4874,Softdados IDC,Softdados Telecomunicações,"Av. Antonio Carlos Magalhães, 3244, Edifício Empresarial Thomé de Souza, Sala 603, Caminho das Arvores",Salvador,BA,-12.987901,-38.466893,http://www.softdados.net,3.0,data_center
+4879,Softdados IDC at Telxius CLS,Softdados Telecomunicações,"Rua José Augusto Tourinho Dantas, 344",Salvador,BA,-12.931111,-38.326678,http://www.softdados.net,3.0,tenant (Softdados at Telxius CLS)
+4987,Titania Cuiabá (Brasil TecPar),Brasil TecPar,Av. Isaac Póvoas 901 sala 201,Cuiabá,MT,-15.594931,-56.102861,http://www.titania.com.br,0.0,isp_or_network
+5067,JL TELECOM,JORGE LS MARTINS TELECOM INFORMATICA,"Rua Santo Antônio, São Cristóvão N 39",Rio de Janeiro,RJ,-22.88846,-43.229637,http://www.jltelecom.net,0.0,isp_or_network
+5099,Directweb Tecnologia em Informatica,DirectWeb Tecnologia em Informatica,"Rua Samuel Morse, 74 - Conjunto 43/44",São Paulo,SP,-23.611259,-46.693928,http://www.grupodirectweb.com.br,0.0,isp_or_network
+5112,Unitelco SP,Universal Telecom Ltda.,"Avenida Paulista, 2444, 17 andar, Cj. 171",São Paulo,SP,-23.555945,-46.662103,https://www.unitelco.com.br/,0.0,isp_or_network
+5129,BR.Digital Florianópolis (FNS1),BR.Digital,"Av. Patrício Caldeira de Andrada, 1286 - Capoeiras",Florianópolis,SC,-27.600777,-48.593791,https://br.digital/,12.0,data_center
+5130,BR.Digital Brasília (BSA2),BR.Digital,SIBS - QD.2 - CJ. E LOTE02,Brasília,DF,-15.645722,-47.768717,https://br.digital/,9.0,data_center
+5131,BR.Digital Curitiba (CTA1),BR.Digital,"Rua Prof. Rubens Elke Braga, 107 - Parolin",Curitiba,PR,-25.459116,-49.259552,https://br.digital/,22.0,data_center
+5132,BR.Digital São Paulo (SPO1),BR.Digital,"Rua Flórida, 1738 / 2o andar",São Paulo,SP,-23.607136,-46.694609,https://br.digital/,25.0,data_center
+5133,BR.Digital Fortaleza (FLA1),BR.Digital,"Rua Dr. Ratisbona, 75",Fortaleza,CE,-3.752937,-38.528399,https://br.digital/,28.0,data_center
+5134,BR.Digital Salvador (SDR1),BR.Digital,"Av. Tancredo Neves, 1632",Salvador,BA,-12.983643,-38.453709,https://br.digital/,9.0,data_center
+5135,BR.Digital Rio de Janeiro (RJO1),BR.Digital,"Av. Pres. Vargas, 3131 / 12o andar",Rio de Janeiro,RJ,-22.909934,-43.204366,https://br.digital/,11.0,data_center
+5140,Ascenty FTZ01 - Fortaleza,Ascenty DataCenters e Telecom,"TV. Francisco Marrocos Portela, 1161 Sl. 01, Alto Alegre I",Maracanaú,,-3.830803,-38.611253,https://www.ascenty.com/data-centers/ceara/fortaleza-1/,53.0,data_center
+5172,Hiway Internet,Hiway Internet,"R Treze de Maio, 133",Valinhos,SP,-22.970011,-46.995886,http://www.hiway.com.br,0.0,isp_or_network
+5176,Eletronet - Fortaleza,ELETRONET S.A.,"Av. Presidente Costa e Silva, 4677",Fortaleza,CE,-3.826032,-38.539102,https://eletronet.com,7.0,isp_or_network
+5210,HostDime JPA Brazil DataCenter,HostDime,"Av. São Paulo, 1223",Joao Pessoa,,-7.117382,-34.856902,https://www.hostdime.com/brazil-data-centers/,9.0,data_center
+5213,Tely Joao Pessoa,TELY Ltda.,R. Dep. Odon Bezerra 184,Joao Pessoa,PB,-7.115734,-34.879869,http://www.tely.com.br,5.0,isp_or_network
+5226,Scala Data Centers SGRUTB01,Scala Data Centers,Av. Ceci 1850,Barueri,SP,-23.49497,-46.811305,https://scaladatacenters.com/,17.0,data_center
+5227,Datacenter UFINET BRASIL (Novo Teleporto),Ufinet Brasil RJ S.A.,"Rua José Eugenio, 29 - São Cristovão",Rio de Janeiro,RJ,-22.908312,-43.221504,http://www.nbtelecom.com.br,20.0,network_pop
+5254,Durand Pix - Globenet RJ,Durand do Brasil Ltda,Estrada dos Bandeirantes 12742,Rio de Janeiro,SP,-23.003748,-44.537674,http://www.durand.com.br,32.0,ix_node
+5258,PIX ANID - João Pessoa,ASSOCIAÇÃO NACIONAL PARA INCLUSÃO DIGITAL - ANID,"Av. Piauí, 207 Bairro dos Estados",Joao Pessoa,PB,-7.117801,-34.85349,http://www.anid.org.br,4.0,ix_node
+5259,PIX ANID - Campina Grande,,,,,,,,,ix_node
+5260,Internet by Sercomtel S.A.,Internet by Sercomtel S.A.,Rua Prof. João Candido 555,Londrina,PR,-23.313586,-51.161235,http://www.sercomtel.com.br,3.0,isp_or_network
+5263,Linhares Serviços Online LTDA EPP,Linhares Serviços Online LTDA EPP,"Avenida Governador Jones dos Santos Neves, n° 1083, bairro Centro",Linhares,ES,-19.399828,-40.067775,http://www.linharesonline.com.br/,0.0,isp_or_network
+5273,LVT Novo Hamburgo (Brasil TecPar),Brasil TecPar,"Rua Gomes Portinho, 17",Novo Hamburgo,RS,-29.686585,-51.129226,http://lvttelecom.com.br,3.0,isp_or_network
+5277,Desktop Campinas,FasterNet,"Rua Conceição, 233 - Sala 2713",Campinas,SP,-22.904245,-47.057493,http://www.fasternet.com.br/,2.0,isp_or_network
+5304,Tecto TFOR1/2 (ex Globenet CLS & Big Lobster),Tecto Data Centers,Rua Raimundo Esteves 333,Fortaleza,CE,-3.734787,-38.458008,https://tecto.com/,119.0,data_center
+5327,RNP/POP-SC,PoP-SC/RNP,Universidade Federal de Santa Catarina,Florianópolis,SC,-27.600595,-48.519641,http://ix.br/adesao/sc/,3.0,network_pop
+5340,Universidade Estadual de Maringá,Universidade Estadual de Maringá - UEM,"Av. Colombo, 5790",Maringá,PR,-23.404718,-51.939992,http://ix.br/adesao/mgf,5.0,data_center
+5345,SMART NETWORKS,SmartSat,"Rua da Soledade, 293 | Boa Vista Recife - PE",Recife,PE,-8.057746,-34.890139,http://www.smart.net.br/,2.0,isp_or_network
+5349,Wiki Telecom,WIKI TELECOMUNICACOES,"Av Daniel de La Touche, Edifício Mocelin Tower, 1 Andar",São Luis,MA,-2.507399,-44.241686,http://www.wikitelecom.com.br,5.0,isp_or_network
+5350,IFTNET Telecom,IFTNET Telecom,"Rua Jorge Tibiriça, 2728 - 10º Andar",São José do Rio Preto,SP,-20.809693,-49.382787,http://www.iftnet.com.br,3.0,isp_or_network
+5375,Elea RJO1 - Rio de Janeiro,Elea Data Centers,,Rio de Janeiro,RJ,,,,,data_center
+5386,DC MATRIX INTERNET S.A,MATRIX INTERNET S.A.,Rua José Abrantes 186,São Paulo,SP,-23.646549,-46.717418,http://matrix.net.br,32.0,data_center
+5391,ITS Telecomunicacoes Datacenter LIZ,ITS Telecomunicações Ltda,"Rua Soldado Luiz Gonzaga das Virgens, 111, Edf.Liz Corporate, 5 Andar",Salvador,BA,-12.98001,-38.451805,http://www.itsbrasil.net/,1.0,data_center
+5392,ITS Telecomunicacoes Datacenter RED,ITS Telecomunicações Ltda,"Av. Tancredo Neves, 2421",Salvador,BA,-12.979707,-38.451433,http://www.itsbrasil.net,1.0,data_center
+5408,ETH TELECOM Curitiba,ETH TELECOM,"Rua XV de Novembro, 1234, Centro",Curitiba,PR,-25.427602,-49.262342,http://www.ethtelecom.com.br/,4.0,isp_or_network
+5422,PIX G8 Aracaju,G8,"R. Pacatuba, 254 - Centro",Aracaju,SE,-10.916334,-37.049252,http://www.g8.net.br,1.0,ix_node
+5453,Alares - Natal,Alares Internet,"Rua Sen. Jose Ferreira de Souza, 1916 Candelaria",Natal,RN,-5.837234,-35.213804,https://www.cabotelecom.com.br,3.0,isp_or_network
+5460,ELITE DIGITAL,rodrigo przybycien,"R. Agostinho Zaninelli, 487 Boa vista",Curitiba,PR,-25.379879,-49.254358,http://www.elitedigital.com.br,1.0,isp_or_network
+5533,Mundivox do Brasil,Mundivox do Brasil Ltda,"Rua Sete de Setembro, 111",Rio de Janeiro,RJ,-22.905545,-43.178268,http://www.mundivox.com,1.0,isp_or_network
+5560,Novácia,NOVACIA TECNOLOGIA E TELECOMUNICACOES LTDA,SCIA QD 12 CONJ 1 LOTE 17,Brasília,,-15.708744,-47.914304,http://www.novaciaidc.com.br,0.0,isp_or_network
+5585,Fox Telecomunicação & Internet Ltda.,Fox Telecomunicação e Internet LTDA.,"R. Moreira Cesar, 67",Jundiai,SP,-23.198458,-46.874442,http://www.fox.com.br,0.0,isp_or_network
+5599,NET VALE LTDA,Net Vale LTDA,"Av. Brasilia, 2648",Coronel Fabriciano,MG,-19.528289,-42.577135,http://www.netvale.psi.br,0.0,isp_or_network
+5667,MGcloud,MGCLOUD SOLUCOES EM TIC LTDA - ME,"Rua Nelson Soares de Faria, 187 - Cidade Nova",Belo Horizonte,MG,-19.892764,-43.927168,http://www.mgcloud.com.br,0.0,data_center
+5694,Sebratel - São Leopoldo,Sebratel Tecnologia LTDA,"Rua Pinto Bandeira, 345",São Leopoldo,RS,-29.729544,-51.153239,http://www.sebratel.com.br/,1.0,isp_or_network
+5718,Insidesign IDC RPO,Insidesign Tecnologia Ltda EPP,Av. Saudade 1210,Ribeirão Preto,SP,-21.162173,-47.801185,http://www.insidesign.com.br,0.0,data_center
+5728,TCA Internet - TQR1,TCA Internet,"Rua Ernesto Alves, 2797",Taquara,RS,-29.646198,-50.784745,http://www.tca.com.br,0.0,isp_or_network
+5733,Vescnet,VESCNET PROVEDORES DO BRASIL,"Rua Blumenai, 174",Recife,PE,-8.108574,-34.919154,http://www.vescnet.com.br,0.0,isp_or_network
+5744,FURB-IX Datacenter,FURB Internet Exchange,"Rua Antônio da Veiga, 140",Blumenau,SC,-26.905736,-49.079004,https://ix.furb.br/,3.0,data_center
+5837,GD Telecomunicações,GD Telecomunicações LTDA - ME,"Rua Hilda Bergo Duarte, 775 - sala 7 - CENTRO",Dourados,MS,-22.224723,-54.806084,https://www.gdtelecomunicacoes.com.br/,14.0,isp_or_network
+5873,Qnax Data Center do Brasil,QNAX LTDA,"Av. Paulista, 1765 - Cerqueira César,  São Paulo - SP",São Paulo,SP,-23.560762,-46.657847,https://qnax.com.br,1.0,data_center
+5883,Acesso10 Datacenter Maceio,Acesso10 Datacenter,61 R. Antenor Marinho de Melo,Maceió,AL,-9.628538,-35.736342,http://www.acesso10.com.br,5.0,data_center
+5888,BRDrive,BRDrive,"Rua Frederico Bortolaz, 971, Videira - SC",Videira,SC,-27.00187,-51.167471,https://www.brdrive.net,1.0,isp_or_network
+5927,Avato DC01-SMA (Brasil TecPar),Brasil TecPar,Dr. Bozzano 1293,Santa Maria,RS,-29.686757,-53.808063,http://www.avato.com.br,2.0,data_center
+5961,Maxiweb Internet Provider,G2G Internet Jundiai,Rua Santa Catarina 519,Jundiai,SP,-23.208805,-46.869404,https://www.g2gtelecom.com.br/,0.0,isp_or_network
+5985,Virtual Ariki Tecnologia,Arikinet Internet Ltda - EPP,"Av. Ana Costa, 146",Santos,SP,-23.949691,-46.331029,http://www.virtualariki.com.br,0.0,isp_or_network
+6094,PoP - telnet - CGE,TELNET - SERVIÇOS EM TELECOMUNICAÇÕES LTDA,"R. Vice-prefeito Antônio de Carvalho Sousa, 450 -Sala 706 - Estacao Velha",Campina Grande,PB,-7.232546,-35.886092,http://www.telnetfast.com.br,0.0,network_pop
+6119,VSX - Maringá - PIX IX-MGF,VSX Networks,"Av Advogado Horácio Raccanello Filho, 5570",Maringá,PR,-23.417925,-51.935422,http://www.vsx.com.br/,1.0,ix_node
+6220,Minutes4all Telecomunicações Ltda,MINUTES4ALL TELECOMUNICAÇÕES LTDA,Av Roque Petroni Junior 1089 Sl 208,São Paulo,SP,-23.623276,-46.698727,http://www.minutes4all.com,0.0,isp_or_network
+6265,Nova Rede (Brasil TecPar),Brasil TecPar,Rua Ari Teixeira da Costa 180,Ribeirão das Neves,MG,-19.776695,-44.082398,http://www.rnova.com.br,1.0,isp_or_network
+6329,Open IT Group,OPEN IT SOLUTIONS EIRELI,"Rua Minas Gerais, 260",Cabreúva,SP,-23.253249,-47.055839,http://www.openitgroup.com.br,0.0,isp_or_network
+6362,Neogrid Datacenter Joinville (Brasil TecPar),Brasil TecPar,"Avenida Santos Dumont, 935 - Bairro Santo Antônio",Joinville,SC,-26.264056,-48.851541,http://www.neogriddatacenter.com,3.0,data_center
+6434,Latitude.sh MH1,Latitude.sh,"Rua Eduardo Martinelli, 100",São Paulo,SP,-23.580004,-46.641081,https://latitude.sh,6.0,data_center
+6563,ProveNET - IDC-FLA - Fortaleza,ProveNET,"Rua Isaias Domingos da Silveira, 215",Fortaleza,CE,-3.735615,-38.466709,http://www.provenet.com.br,12.0,data_center
+6585,Fraga Comunicação,FRAGA COMUNICACAO E MANUTENCAO DE EQUIPAMENTOS,Areia Branca,Rio de Janeiro,RJ,-22.932525,-43.690446,http://peering.pluglink.net.br/,0.0,isp_or_network
+6604,BR.Digital Recife (RCE1),BR.Digital,"Rua General Joaquim Inácio, 41, Ilha do Leite",Recife,PE,-8.063685,-34.891558,https://br.digital/,17.0,data_center
+6702,AngoNAP Fortaleza,Angola Cables,Avenida Trajano de Medeiros 1851 – Praia do Futuro 60182-185,Fortaleza,CE,-3.734736,-38.462636,https://www.angolacables.co.ao,60.0,data_center
+6713,BR.Digital Goiânia (GNA1),BR.Digital,"Condomínio Executive Tower, 7º andar, Sala 703 - Rua 136, 960, Setor Marista",Goiânia,GO,-16.697437,-49.254463,https://br.digital/,7.0,data_center
+6851,Pronto Net Belém,Pronto Net Ltda.,"Rod. Mário Covas, nº 9",Belém,PA,-1.362778,-48.426014,http://www.pronto.net.br,3.0,isp_or_network
+6871,Ferenz Networks DC,Ferenz Networks,"R. Gov. Irineu Bornhausen, 473",Xaxim,SC,-26.96825,-52.525447,https://www.ferenz.com.br,5.0,data_center
+6892,BB Host Datacenter - COA1,BB Host LTDA,"Av. Eid Mansur, 666",Cotia,SP,-23.597933,-46.848808,https://www.bbhost.com.br,1.0,tenant (BB Host at Cirion SAO1)
+6980,JSX TELECOM - IDC - Salvador,JSX TELECOM,"Av. Tancredo Neves, 620 - Caminho das Árvores,",Salvador,BA,-12.979049,-38.460817,http://www.jsx.net.br,1.0,data_center
+7071,BJNEt PROVEDOR DE INTERNET LTDA,BJNEt PROVEDOR DE INTERNET LTDA,"Trav Malossi, 55",Brusque,SC,-27.090806,-48.908856,http://www.bjnet.com.br,0.0,isp_or_network
+7090,NDX NET Servicos de Informatica,NDX Telecomunicacoes Ltda.,"Av. das Américas, 7935",Rio de Janeiro,RJ,-23.001086,-43.390426,http://www.ndxnet.com.br,0.0,isp_or_network
+7126,PIX Defferrari - Porto Alegre,Defferrari Informática Ltda.,"Rua Mariante, 193 - Sala 101",Porto Alegre,RS,-30.029477,-51.204482,http://dsi.net.br,2.0,ix_node
+7230,NWI Datacenter Brasília SIG,NWI Telecom,"SIG Quadra 1, 725 - Zona Industrial",Brasília,DF,-15.792094,-47.910153,https://nwi.com.br/servicos-ti/,2.0,data_center
+7311,SpeedTravel Telecom,Speed Travel Comunicação Multimídia Ltda,"Av. São Paulo, 2929",Cacoal,RO,-11.433839,-61.449507,http://www.speedtravel.com.br,0.0,isp_or_network
+7338,UEPG Datacenter UVN,Universidade Estadual de Ponta Grossa,"Avenida General Carlos Cavalcanti, 4748",Ponta Grossa,PR,-25.089498,-50.103436,https://ix.uepg.br,3.0,data_center
+7370,READYTI-THE-01,Ready Tecnologia da Informacao LTDA,,Teresina,PI,,,,,data_center
+7553,STAR - TQR,,,,,,,,,isp_or_network
+7554,STAR - GTI,STAR SERVICOS DE INTERNET LTDA,"Av. José Loureiro da Silva, 2251",Gravataí,RS,-29.935797,-50.996802,http://startelecom.com.br,2.0,isp_or_network
+7579,Ascenty SPO01 - São Paulo,Ascenty DataCenters e Telecom,"Av. Roberto Pinto Sobrinho, 350",Osasco,SP,-23.492259,-46.777232,https://www.ascenty.com/data-centers/sao-paulo-capital/sao-paulo-1/,41.0,data_center
+7580,Ascenty SPO02 - São Paulo,Ascenty DataCenters e Telecom,"Av. Roberto Pinto Sobrinho, 350",Osasco,SP,-23.492259,-46.777232,https://www.ascenty.com/data-centers/sao-paulo-capital/sao-paulo-2/,99.0,data_center
+7581,Ascenty SPO03 - São Paulo,Ascenty DataCenters e Telecom,"Av. Roberto Pinto Sobrinho, 350",Osasco,SP,-23.492259,-46.777232,https://www.ascenty.com/data-centers/sao-paulo-capital/sao-paulo-3/,78.0,data_center
+7582,Ascenty JDI01 - Jundiaí,Ascenty DataCenters e Telecom,"R. Presbítero Plinio Alves de Souza, 757",Jundiai,SP,-23.191744,-46.974604,https://www.ascenty.com/data-centers/jundiai/jundiai-1/,10.0,data_center
+7583,Ascenty JDI02 - Jundiaí,Ascenty DataCenters e Telecom,"R. Presbítero Plinio Alves de Souza, 757",Jundiai,,-23.191744,-46.974604,https://www.ascenty.com/data-centers/jundiai/jundiai-2/,2.0,data_center
+7584,Ascenty SUM01 - Sumaré,Ascenty DataCenters e Telecom,,Sumaré,SP,,,,,data_center
+7585,Ascenty SUM02 - Sumaré,Ascenty DataCenters e Telecom,,Sumaré,SP,,,,,data_center
+7586,Ascenty HTL01 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel",Hortolandia,SP,-22.896022,-47.179246,https://www.ascenty.com/data-centers/hortolandia/hortolandia-1/,11.0,data_center
+7587,Ascenty HTL02 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel",Hortolandia,SP,-22.896022,-47.179246,https://www.ascenty.com/data-centers/hortolandia/hortolandia-2/,2.0,data_center
+7588,Ascenty HTL03 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel",Hortolandia,SP,-22.896022,-47.179246,https://www.ascenty.com/data-centers/hortolandia/hortolandia-3/,1.0,data_center
+7589,Ascenty VIN01 - Vinhedo,Ascenty DataCenters e Telecom,,Vinhedo,SP,,,,,data_center
+7590,Ascenty VIN02 - Vinhedo,Ascenty DataCenters e Telecom,,Vinhedo,SP,,,,,data_center
+7591,Ascenty PLN01 - Paulínia,Ascenty DataCenters e Telecom,,Paulínia,SP,,,,,data_center
+7592,Ascenty RJO01 - Rio de Janeiro,Ascenty DataCenters e Telecom,"Av. Cel. Phidias Távora, 513 - Pavuna",Rio de Janeiro,RJ,-22.804912,-43.335097,https://www.ascenty.com/data-centers/rio-de-janeiro/rio-de-janeiro-1/,7.0,data_center
+7593,Ascenty RJO02 - Rio de Janeiro,Ascenty DataCenters e Telecom,"Av. Cel. Phidias Távora, 513 - Pavuna",Rio de Janeiro,RJ,-22.804912,-43.335097,https://www.ascenty.com/data-centers/rio-de-janeiro/rio-de-janeiro-2//,5.0,data_center
+8020,PIX MTI,CENTRO DE PROC. DE DADOS DO ESTADO DE MATO GROSSO,"Palácio Paiaguás - Rua Des. Carlos Avalone, s/n - Centro Político Administrativo",Cuiabá,MT,-15.568165,-56.076266,http://www.mti.mt.gov.br,0.0,ix_node
+8092,PIX Certto Telecom,Certto Telecom,"R. Paraná, 3033",Cascavel,PR,-24.954365,-53.459599,http://www.certto.com.br,2.0,ix_node
+8205,RGK4IT,EXATA TECNOLOGIA DA INFORMACAO LTDA. - EPP,"Av. José Alves Nendo, 467",Maringá,PR,-23.455539,-51.915259,https://www.rgk4it.com/data-center/,0.0,isp_or_network
+8259,RNP/POP-PR,Ponto de Presença da Rede Nacional de Ensino e Pesquisa no Estado do Paraná,UFPR - AGTIC,Curitiba,PR,-25.447474,-49.232784,https://www.pop-pr.rnp.br,4.0,network_pop
+8274,SecrelNet Informática Fortaleza,SECRELNET INFORMATICA LTDA,"Rua Pe. Chevalier, 885 - Joaquim Távora",Fortaleza,CE,-3.748265,-38.513652,https://www.secrel.com.br,0.0,isp_or_network
+8277,Hostweb Data Center e Serviços,Hostweb Data Center e Serviços EIRELI,"Rua Doutor Justa Araújo, 631 - Serrinha",Fortaleza,CE,-3.781599,-38.551995,https://www.hostweb.com.br/,2.0,data_center
+8309,Agência Municipal de Tecnologia da Informação,Prefeitura Municipal de Campo Grande,"Rua Anhandui, 343 - Vila Carvalho",Campo Grande,MS,-20.470631,-54.620926,http://www.campogrande.ms.gov.br,0.0,data_center
+8350,Omid Solutions Barueri,OMID SOLUTIONS TECNOLOGIA LTDA,"Av. Aruanã, 452 - Barueri/SP",Barueri,SP,-23.493228,-46.83566,http://www.omidsolutions.com.br/,1.0,data_center
+8351,Omid Solutions São Paulo,OMID SOLUTIONS TECNOLOGIA LTDA,"Rua Texas, 676 - Brooklin/SP",São Paulo,SP,-23.604649,-46.681851,http://www.omidsolutions.com.br/,1.0,data_center
+8401,FREE WAY,Free Way Tecnologia,"R. Pernambuco, 2059",Campo Grande,MS,-20.447784,-54.598336,http://WWW.FREEWAYNET.COM.BR,0.0,isp_or_network
+8518,CONSTEL TECNOLOGIA,Constel Tecnologia LTDA,"Rua Pará, 812 Country",Cascavel,PR,-24.939446,-53.441516,https://www.constel.com.br,2.0,isp_or_network
+8553,Telxius Fortaleza DC,Telxius Cable,,Fortaleza,CE,,,,,data_center
+8555,Telxius Salvador DC,Telxius Cable,"R.José A. Tourinho Dantas, Praia do Flamengo,",Salvador de Bahia,,-12.904138,-38.362818,http://telxius.com,16.0,data_center
+8619,Azureweb,J J T SANTOS - SERVICOS WEB E SOLUCOES PARA INTERN,,Rio de Janeiro,RJ,,,,,data_center
+8676,Scala Data Centers HQ,Scala Data Centers,"Alameda Tocantins, 350",Barueri,SP,-23.502219,-46.851191,https://www.uoldiveo.com.br/en/infrastructure/data-center-and-colocation/,1.0,excluded (Scala HQ office?)
+8677,Scala Data Centers SGRUSP02,Scala Data Centers,"Alameda Glete, 700",São Paulo,SP,-23.535779,-46.647566,https://www.uoldiveo.com.br/en/infrastructure/data-center-and-colocation/,7.0,data_center
+8720,Link Sete Servicos de Internet e Redes,Link Sete Servicos de Internet e Redes Ltda,"Avenida Doutor Renato Azeredo, 1072",Sete Lagoas,MG,-19.468161,-44.247883,http://www.linksete.com.br,0.0,isp_or_network
+8740,Net Company Telecom,Net Company Telecom,"Rua Reno Cardoso, 169 Vila Rica",Suzano,SP,-23.641223,-46.31512,https://www.gruponct.com/services/,0.0,isp_or_network
+8751,MARKTEC,MARKTEC TELECOM,"Rua José Augusto Tourinho Dantas, 344",Salvador,BA,-12.932121,-38.327901,http://www.softdados.net,1.0,isp_or_network
+8752,SOFTDADOS,MARKTEC TELECOM,"Av. Antonio Carlos Magalhães, 3244,",Salvador,BA,-12.987891,-38.466741,http://www.softdados.net,1.0,isp_or_network
+8957,4wnet Telecomunicações - Roraima,4WNET ES TELECOMUNICAÇÕES LTDA,"Av. General Ataide Teive , 2822, Terreo - Buritis",Boa Vista,RR,2.819289,-60.705592,https://www.4wnet.com.br,6.0,isp_or_network
+9058,VITORIA NET,VITÓRIA NET,,Raposa,MA,,,,,isp_or_network
+9069,Virtu@lnet Telecom,Virtu@lnet Telecom,"Rua Capitão Camboim, 191",Sapucaia do Sul,RS,-29.823691,-51.147227,https://virtualnet-telecom.com.br,0.0,isp_or_network
+9083,V micali Telecomunicações,V Micali Telecomunicacoes,Rua Ernesto Fioravente 135,Taquaritinga,SP,-21.399117,-48.483301,http://www.guari.net.br,0.0,isp_or_network
+9235,STAYBOX SERVICOS DE HOSPEDAGEM NA INTERNET,STAYBOX SERVICOS DE HOSPEDAGEM NA INTERNET LTDA,,Frederico Westphalen,RS,,,,,data_center
+9408,Tecto TGIG1 (ex Globenet CLS RJ),Tecto Data Centers,"Estrada dos Bandeirantes, 12742",Rio de Janeiro,RJ,-22.99121,-43.44514,https://tecto.com/,17.0,data_center
+9459,PIX Defferrari - Novo Hamburgo,Defferrari Informática Ltda.,"Rua Bento Gonçalves, 2399 - Sala 1003",Novo Hamburgo,RS,-29.685272,-51.127764,https://www.dsi.net.br,1.0,ix_node
+9484,NetCaster,NetCaster Solutions,"Rua São Paulo, 155",São José do Rio Preto,SP,-20.794776,-49.357403,http://www.netcaster.com.br,1.0,isp_or_network
+9501,Migtel Telecomunicacoes,Migtel Telecomunicações,Av. das Nacoes unidas 13797 - bloco 2 - 9. andar,São Paulo,SP,-23.619838,-46.699673,http://www.evotelecom.com.br,0.0,isp_or_network
+9702,Tyna Host - Datacenter no Brasil,Tyna Host - Datacenter no Brasil,Rua Valdemar Vaz Pereira,Muriaé,,-21.126894,-42.357551,https://tynahost.com,1.0,data_center
+9792,SECRELNET INFORMATICA,INSTALE TELECOM LTDA,"Av. Dom Luis, 500 - 20 Andar",Fortaleza,CE,-3.734043,-38.4969,http://www.secrel.com.br,0.0,isp_or_network
+10094,IDC Infortel,Infortel Comunicacoes LTDA,"Rua Paulino Mendes Lima,350",Eunapolis,BA,-16.378557,-39.588659,https://www.infortel.net.br,3.0,data_center
+10656,HOTlink Internet LTDA,HOTLINK INTERNET LTDA,R. Manuel Bezerra 165 - Madalena,Recife,PE,-8.055171,-34.91045,https://www.hotlink.com.br/,2.0,isp_or_network
+10834,PoP-MG,FUNDEP - Fundação de Desenvolvimento da Pesquisa,Av. Pres. Antônio Carlos 6627,Belo Horizonte,MG,-19.869623,-43.964573,https://www.pop-mg.rnp.br,1.0,network_pop
+10944,ITRIO EDGE SP3,ITRIO SERVIÇOS DE INTERNET LTDA,"Avenida Marcos Penteado De Ulhôa Rodrigues, 249",Santana de Parnaiba,SP,-23.466334,-46.863288,https://itrio.tech,0.0,tenant (ITRIO at Equinix SP3)
+10982,BR.Digital Brasília (BSA1),BR.Digital,SHS - QD. 6 - CJ. A - BL. C,Brasília,DF,-15.825206,-47.921065,https://br.digital/,5.0,data_center
+11082,Softdados Aracaju POP,Softdados Telecomunicações,"Rua Pacatuba, 254",Aracaju,SE,-10.916278,-37.049269,https://softdados.com,1.0,network_pop
+11093,1 Telecom,1 Telecom Servicos de Internet LTDA,"Rua José da Silva Lucena, 131- Imbiribeira",Recife,PE,-8.114813,-34.907091,http://www.umtelecom.com.br,6.0,isp_or_network
+11123,BIT-TEC POP.BR.FOZ,BIT-TEC Tecnologia Ltda,"Rua Oswaldo Cruz, 404",Foz do Iguacu,PR,-25.511012,-54.595215,http://www.bit-tec.com.py,1.0,network_pop
+11125,BIT-TEC POP.BR.PPR,BIT-TEC Tecnologia Ltda,"Rua Guia Lopes, 963",Ponta Porã,MS,-22.53667,-55.721347,http://www.bit-tec.com.py,1.0,network_pop
+11150,PIX DBUG,Hoinaski & Sklasky Ltda,"Rua José De Alencar, 60",Curitiba,PR,-25.434845,-49.254228,https://www.dbugtelecom.com.br,14.0,ix_node
+11193,PIX Bitcom,Bitcom Provedor de Servicos de Internet Ltda,"Rua Bento Gonçalves, 1012",Caxias Do Sul,RS,-29.165828,-51.171375,http://www.bitcom.com.br,0.0,ix_node
+11201,Maila Datacenter 01 (Porto Alegre),Maila Networks,"Rua Baronesa do Gravataí, 738",Porto Alegre,RS,-30.028392,-51.229706,https://www.maila.net.br,0.0,data_center
+11229,PIX Nossa Telecom PAE,Nossa Telecom Telecomunicações Ltda,"Rua Furriel Luíz Antônio de Vargas, 250 - Bela Vista",Porto Alegre,RS,-30.027268,-51.182641,https://nossatelecom.com.br,14.0,ix_node
+11295,Megasnet IDC - FSA,Rede MegasNet,"Rua Ana Brandão, 315",Feira De Santana,BA,-12.269025,-38.961615,http://redemegasnet.com.br,0.0,data_center
+11316,Direct Lan SOR1,DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA,"RUA: GONÇALVES DIAS, 99",Sorocaba,SP,-23.484762,-47.451306,http://www.directlan.com.br,1.0,isp_or_network
+11317,Direct Lan SOR2 (PIRAMIDE),DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA,"Rua Doutor Arthur Martins, 63",Sorocaba,SP,-23.502609,-47.458521,http://www.directlan.com.br,1.0,isp_or_network
+11609,Elea SPO1 - São Paulo,Elea Data Centers,"Avenida Guido Caloi, 1000",São Paulo,SP,-23.653242,-46.725456,https://www.eleadatacenters.com,15.0,data_center
+11610,Elea BSB2 - Brasília,Elea Data Centers,SIG QD 2 lote 470,Brasília,DF,-15.789087,-47.910974,https://eleadatacenters.com/datacenters/bsb2-brasilia/,34.0,data_center
+11611,Elea BSB1 - Brasília,Elea Data Centers,Setor Comercial Norte Q 3,Brasília,DF,-15.788525,-47.885663,https://eleadatacenters.com/datacenters/bsb1-brasilia/,11.0,data_center
+11612,Elea POA1 - Porto Alegre,Elea Data Centers,"Rua Engenheiro Afonso Cavalcanti, 100",Porto Alegre,RS,-30.034458,-51.1911,https://eleadatacenters.com/datacenters/poa1-porto-alegre/,11.0,data_center
+11613,Elea CTA1 - Curitiba,Elea Data Centers,"Travessa Teixeira De Freitas, 73",Curitiba,PR,-25.424768,-49.281141,https://www.eleadigital.com/7/data-centers#a33,8.0,data_center
+11646,PIX ATI,Agencia de Tecnologia da Informação do Tocantins,"Quadra 103 Norte, Rua NO-05",Palmas,,-10.182018,-48.340503,https://ati.to.gov.br,3.0,ix_node
+11647,PIX TMK NET,ZAP TELECOMUNICAÇÕES LTDA-ME,501 Sul Av. Teotônio Segurado Cj. 01 Lt. 03 8o Andar Sala 810 - Executive Center,Palmas,,-10.21677,-48.334105,https://www.zaptelecom.com.br,0.0,ix_node
+11653,PIX Emgetis,Emgetis,"Av. Adélia Franco, 3165, Grageru",Aracaju,SE,-10.944059,-37.068584,https://www.emgetis.se.gov.br/,0.0,ix_node
+11654,PIX Prodepa,Prodepa,"Rod. Augusto Montenegro, Km 10",Belém,PA,-1.316392,-48.453077,https://www.prodepa.pa.gov.br/,2.0,ix_node
+11657,PIX Prodabel,Prodabel,"Rua Espírito Santo, 605",Belo Horizonte,MG,-19.919973,-43.937308,https://prefeitura.pbh.gov.br/prodabel,0.0,ix_node
+11658,PIX Vogel Telecom BH,Vogel Soluções em Telecom e Informática S/A,Conj 309,Belo Horizonte,MG,-19.942111,-43.923669,https://vogel.algartelecom.com.br/,1.0,ix_node
+11661,PIX Telebrás,Telebrás - Telecomunicações Brasileiras S.A.,"SIA - Setor de Áreas Públicas, Lote A, Trecho 1, Zona Industrial - Guará",Brasília,DF,-15.8029,-47.957295,https://www.telebras.com.br/,0.0,ix_node
+11662,PIX Serpro,SERVICO FEDERAL DE PROCESSAMENTO DE DADOS - SERPRO,SGAN Quadra 601 Módulo V,Brasília,DF,-15.783974,-47.869808,https://www.serpro.gov.br/,4.0,ix_node
+11663,PIX G8 Brasília,G8,"SCN, Quadra 06, Bloco A",Brasília,DF,-15.708703,-47.914375,https://g8.net.br/,14.0,ix_node
+11664,Eletronet - Brasília,ELETRONET S.A.,SAI (Setor de Indústria e Abastecimento) Área de Serviços A - Guará,Brasília,DF,-15.797577,-47.947875,https://eletronet.com,4.0,isp_or_network
+11665,PIX IMA,Informatica de Municipios Associados SA - IMA,"Av. Anchieta, 200",Campinas,SP,-22.900974,-47.057459,https://ima.sp.gov.br/,1.0,ix_node
+11666,PIX Unicamp,Universidade Estadual de Campinas,"Rua Saturnino de Brito, 45",Campinas,SP,-22.817439,-47.062779,https://www.unicamp.br/unicamp/,0.0,ix_node
+11667,PIX Unioeste,UNIVERSIDADE ESTADUAL DO OESTE DO PARANA,"Rua Universitária, n. 1619",Cascavel,PR,-24.987764,-53.45063,https://www.unioeste.br/portal/,1.0,ix_node
+11668,PIX Dipelnet,DIGITAL DESIGN SERVIÇOS DE TELECOMUNICAÇÕES EIRELI,"Rua Minas Gerais, 1332",Cascavel,PR,-24.94549,-53.444846,http://www.dipelnet.com.br/,1.0,ix_node
+11669,BR.Digital Caxias do Sul (CSL1),BR.Digital,"Rua Garibaldi, 789",Caxias Do Sul,RS,-29.168144,-51.183052,https://br.digital/data-centers,3.0,data_center
+11681,PIX Nova Fibra,NOVA FIBRA TELECOM S.A.,"Rua Augusto Stresser, 453",Curitiba,PR,-25.417061,-49.257395,http://www.sul.com.br/,1.0,ix_node
+11682,PIX Celepar,CIA. DE TECNOL. DA INFOR. E COMUNICAÇÃO DO PARANÁ,"R. Mateus Leme, 1561",Curitiba,PR,-25.413608,-49.272183,https://www.celepar.pr.gov.br/,1.0,ix_node
+11686,Ascenty HTL04 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel (Campus)",Hortolandia,SP,-22.896309,-47.178493,https://www.ascenty.com/data-centers/hortolandia/hortolandia-4/,1.0,data_center
+11687,Ascenty HTL05 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel (Campus)",Hortolandia,SP,-22.896309,-47.178493,https://www.ascenty.com/data-centers/hortolandia/hortolandia-5/,1.0,data_center
+11688,PIX CIASC,CIASC,"Rua Murilo Andriani, 327",Florianópolis,SC,-27.587402,-48.499814,https://www.ciasc.sc.gov.br/,2.0,ix_node
+11689,PIX IFSC-SJ,IFSC,"Rua José Lino Kretzer, 608 - Praia Comprida",São José,SC,-27.608476,-48.633269,https://www.ifsc.edu.br/web/campus-sao-jose,0.0,ix_node
+11690,Cirion Fortaleza,Cirion,"Avenida Dioguinho, 2950",Fortaleza,CE,-3.741857,-38.453857,http://www.ciriontechnologies.com,21.0,data_center
+11691,PIX Telgo Telecom,Telgo Telecomunicações Goiás,"Av. T-63, 3182 - 8 Andar",Goiânia,GO,-16.714439,-49.26442,http://www.telgo.com.br,2.0,ix_node
+11692,PIX UEL,UNIVERSIDADE ESTADUAL DE LONDRINA,Rodovia Celso Garcia Cid - PR 445 Km 380,Londrina,PR,-23.326811,-51.203821,https://portal.uel.br/home/,1.0,ix_node
+11693,PIX Univates,Fundação Vale do Taquari de Educação e Des. Social,"Rua Avelino Talini, 171",Lajeado,RS,-29.44453,-51.954833,http://www.univates.br,2.0,ix_node
+11698,PIX Prodam,PRODAM Processamento de Dados Amazonas S.A,"Rua Jonathas Pedrosa, 1937",Manaus,AM,-3.120493,-60.014328,https://www.prodam.am.gov.br/,2.0,ix_node
+11699,PIX Eyes Nwhere,Eyes Nwhere Sistemas Inteligentes de Imagem Ltda,"Av. Ephigênio Salles, 711",Manaus,AM,-3.089192,-60.008626,https://enw.com.br/,3.0,ix_node
+11702,PIX NexFibra,Sygo Internet,"Av. Independência, 1275",Porto Alegre,RS,-30.02912,-51.208078,http://www.sygo.com.br,0.0,ix_node
+11705,PIX Renovare,RENOVARE TELECOM,"Avenida Carlos Gomes, 141 Sala 309",Porto Alegre,RS,-30.023646,-51.184129,http://renovaretelecom.com.br,2.0,ix_node
+11707,PIX Embratel RJ,Embratel,"Rua Senador Pompeu, 119 Andar 17O",Rio de Janeiro,RJ,-22.900642,-43.188142,http://www.embratel.com.br,1.0,ix_node
+11712,PIX UFSM,UNIVERSIDADE FEDERAL DE SANTA MARIA,"Av Roraima, 1000",Santa Maria,RS,-29.721549,-53.718371,https://www.ufsm.br/,0.0,ix_node
+11717,PIX USP,UNIVERSIDADE DE SAO PAULO,"Av. Professor Luciano Gualberto - travessa 3, nº 71",São Paulo,SP,-23.56174,-46.721256,https://www5.usp.br/,0.0,ix_node
+11718,PIX ALGAR-PIAF,Algar,"Rua Casa do Ator, 415",São Paulo,SP,-23.599544,-46.677678,http://www.algartelecom.com.br,6.0,ix_node
+11719,PIX ALGAR-CENESP,Algar,"Avenida Maria Coelho Aguiar, 215 Sala 102F",São Paulo,SP,-23.648726,-46.728887,http://www.algartelecom.com.br,3.0,ix_node
+11721,PIX Locaweb,,,,,,,,,ix_node
+11723,TIM Celular SA,TIM Celular SA,"Av. Alfredo Egídio de Souza Aranha, 100",São Paulo,SP,-23.632891,-46.712391,https://www.tim.com.br/rj,0.0,network_pop
+11725,PIX Telefonica-JD,TELEFÔNICA BRASIL S.A,"Rua Júlio Diniz, 190",São Paulo,SP,-23.59912,-46.685078,http://www.telefonica.com.br,0.0,ix_node
+11728,PIX Vero,America-NET Ltda.,"Avenida Brigadeiro Faria Lima, 1912 6F",São Paulo,SP,-23.574408,-46.689351,https://americanet.com.br/,0.0,ix_node
+11729,PIX Embratel SP,Embratel,"Rua dos Ingleses, 600",São Paulo,SP,-23.563686,-46.646687,http://www.embratel.com.br,4.0,ix_node
+11730,PIX Samm Itaim,SAMM Sociedade de Atividades em Multimidia LTDA,"Av. Chedid Jafet 222, Bloco C",São Paulo,SP,-23.592622,-46.690693,http://www.sammnet.com.br,2.0,ix_node
+11731,PIX Prodest,Prodest,Edificio,Vitória,ES,-20.313323,-40.296617,https://prodest.es.gov.br/,5.0,ix_node
+11732,PIX Dinâmica,Dinâmica Telecomunicações Ltda.,"Rua Amélia da Cunha Ornelas, 145",Vitória,ES,-20.311241,-40.308272,http://www.dinamicatelecom.com.br,4.0,ix_node
+12037,Scala Data Centers SGRUTB03,Scala Data Centers,"Av. Ceci, 1750",Barueri,,-23.493166,-46.810793,https://scaladatacenters.com/,0.0,data_center
+12038,Scala Data Centers SVCPCP01,Scala Data Centers,"Rua Guido de Camargo Penteado Sobrinho, 3685",Campinas,SP,-22.820539,-47.100058,https://scaladatacenters.com/,0.0,data_center
+12072,PIX Bemol,BENCHIMOL IRMAO & CIA LTDA,"Rua Miranda Leão, 41",Manaus,AM,-3.138094,-60.023892,https://www.bemol.com.br,0.0,ix_node
+12111,Armazém Datacenter - Joinville,Centro de Tecnologia Armazem Datacenter Ltda.,Cond Perini Business Park Bloco,Joinville,SC,-26.240561,-48.882035,https://www.armazem.cloud,3.0,data_center
+12113,Armazém Datacenter - Brusque,Centro de Tecnologia Armazem Datacenter Ltda.,"Rua Atílio Battistoti, 199",Brusque,SC,-27.107696,-48.918689,https://www.armazem.cloud,1.0,data_center
+12197,Ascenty HTL06 - Hortolândia,Ascenty DataCenters e Telecom,"R. Papa João Paulo II, 4 - Jardim Santa Izabel (Campus)",Hortolandia,SP,-22.896447,-47.178489,https://www.ascenty.com/data-centers/hortolandia/hortolandia-6/,1.0,data_center
+12214,PIX Rivernet,Rivernet,"Rua Álvaro Maia, 2357 - Sala 806",Manaus,,-3.115364,-60.01181,http://river.net.br,2.0,ix_node
+12267,Scala Data Centers SGRUTB04,Scala Data Centers,Av. Ceci 1650,Barueri,,-23.498104,-46.81614,https://scaladatacenters.com/,0.0,data_center
+12365,tryideas/minidc mcr1,tryideas ltda,"Rua Santa Catarina, 311, Sala 3, Centro",Marechal Cândido Rondon,PR,-24.564786,-54.053784,https://minidc.com.br,1.0,data_center
+12438,4wnet Telecomunicações - Amazonas,4WNET ES TELECOMUNICAÇÕES LTDA,"Rua Belo Horizonte, 19 - Adrianópolis",Manaus,AM,-3.106199,-60.012623,https://www.4wnet.com.br/colocation,1.0,isp_or_network
+12446,BR.Digital Rio de Janeiro (RJO3),BR.Digital,"Rua Figueira de Melo, 232 - São Cristóvão",Rio de Janeiro,RJ,-22.904367,-43.214564,https://br.digital/,2.0,data_center
+12449,BR.Digital São Paulo (SPO2),BR.Digital,"Rua Cenno Sbrighi, 45",São Paulo,SP,-23.51474,-46.694942,https://br.digital/data-centers,3.0,data_center
+12481,IDC19,IDC19 - Intelligent Data Center,"Rua Aratans, 333",Vinhedo,SP,-23.013528,-46.963309,https://www.idc19.com.br,1.0,isp_or_network
+12523,DATACENTER - AMAZONIA TELECOM,AMAZONIA TELECOMUNICACOES LTDA,,Boa Vista,RR,,,,,data_center
+12556,NUV BRASIL DC01,NUV BRASIL,"Rua Fioravante Cassini, 28",Serra,ES,-20.221521,-40.270879,https://nuvdatacenter.com.br/,11.0,data_center
+12557,NUV BRASIL DC02,NUV BRASIL,"Rua Professor Almeida Cousin, 125",Vitória,ES,-20.314127,-40.294357,https://nuvdatacenter.com.br/,6.0,data_center
+12935,OpenX - Verbo Divino,Open X Tecnologia Ltda,"Rua Verbo Divino, 2001",São Paulo,SP,-23.631157,-46.713528,http://www.openx.com.br,6.0,isp_or_network
+12984,Elea POA2 - Porto Alegre,Elea Data Centers,"R. Voluntários da Pátria, 1555",Porto Alegre,RS,-30.020302,-51.214206,https://www.eleadigital.com,2.0,data_center
+13051,PIX-Tri Telecom,Tri Telecom,"Avenida Assis Brasil, 7802",Porto Alegre,RS,-29.985864,-51.120506,http://www.tri.com.br,0.0,ix_node
+13052,PIX Telium Porto Alegre,Telium Telecomunicações Ltda,"Av. Independência, 1299",Porto Alegre,RS,-30.029201,-51.207881,http://www.telium.com.br,11.0,ix_node
+13128,PIX K3G Manaus,4WNET ES TELECOMUNICAÇÕES LTDA,"R. Mandala, 8 - Cidade Nova",Manaus,,-3.004277,-59.976028,https://www.k3gsolutions.com.br/,5.0,ix_node
+13345,TELLCORP - INTERNET DATA CENTER,TELLCORP - TELECOMUNICACOES CORPORATIVAS LTDA,"Rua Sobral 1155, Tabapuã",Caucaia,,-3.739784,-38.618587,https://www.tellcorpce.com.br/,3.0,data_center
+13381,ODATA DC RJ01,ODATA S.A.,"Rodovia Presidente Dutra, 4684",Sao Joao de Meriti,RJ,-22.798287,-43.356709,https://odatacolocation.com,0.0,data_center
+13397,Scala Data Centers SGRUTB05,Scala Data Centers,Av. Ceci 1650,Barueri,SP,-23.498104,-46.81614,https://scaladatacenters.com/,0.0,data_center
+13398,Scala Data Centers SGIGSM01,Scala Data Centers,"Rodovia Presidente Dutra, 4300",Sao Joao de Meriti,RJ,-22.799883,-43.353842,https://scaladatacenters.com/,0.0,data_center
+13424,PIX DTEL RECIFE,DTEL,"Av. Caxangá, 871",Recife,PE,-8.053432,-34.916676,https://dtel.com.br/,4.0,ix_node
+13720,Ascenty SPO04 - São Paulo,Ascenty DataCenters e Telecom,"Av. Roberto Pinto Sobrinho, 350",Osasco,SP,-23.49128,-46.777629,https://ascenty.com/data-centers/sao-paulo-capital/sao-paulo-4/,75.0,data_center
+13801,Eletronet - Belo Horizonte,ELETRONET S.A.,"Rua Falcão, 722",Belo Horizonte,MG,-19.998807,-43.99296,https://eletronet.com,2.0,isp_or_network
+13802,PIX Century Telecom - Belo Horizonte,CENTURY TELECOM,"Rua José Perminio da Silva, 80 Galpão 7",Contagem,MG,-19.931735,-44.062243,http://www.century.net.br,4.0,ix_node
+13803,PIX Giganetsul - Porto Alegre,GIGANETSUL - ME,"Rua Fátima, 457",Alvorada,RS,-29.992443,-51.051317,https://www.gnsfibra.com.br,1.0,ix_node
+13804,Telxius Santos DC,Telxius Cable,,Praia Grande,SP,,,,,data_center
+13806,IDX Data Centers,IDX Data Centers,"Q. 103 Sul Rua SO 5, 30 - Plano Diretor Sul, Palmas - TO, 77015-018",Palmas,TO,-10.187602,-48.341163,http://www.idxdatacenters.com.br,2.0,data_center
+13827,Pecorari Cloud,Pecorari Cloud,"Avenida República Argentina, 1505",Curitiba,PR,-25.459633,-49.288987,https://pecoraricloud.com.br,0.0,data_center
+13843,Telxius Rio DC,Telxius Cable,,Rio de Janeiro,RJ,,,,,data_center
+13862,BR.Digital Cuiabá (CBA1),BR.Digital,"Av. Dr. Meirelles, 325 - Tijucal",Cuiabá,MT,-15.637312,-56.024933,https://br.digital/,2.0,data_center
+13865,BR.Digital Cuiabá (CBA2),BR.Digital,"Rua Barão de Melgaço, 2754 - Centro Sul",Cuiabá,MT,-15.602172,-56.101585,https://br.digital/,3.0,data_center
+13914,PIX Sempre (Brasil TecPar),Brasil TecPar,"Avenida Marcelo Diniz Xavier, 649",Belo Horizonte,MG,-19.929073,-44.024492,https://ix.br/adesao/mg,3.0,ix_node
+14022,Aranet AUX1,Aranet,"Rua Canta Galo, 238, Loteamento Panorama",Araguaína,TO,-7.180588,-48.206546,http://www.aranet.net.br,4.0,network_pop
+14023,Aranet AUX2,Aranet,,Araguaína,TO,,,,,network_pop
+14059,Hostzone Data Center CGE1,Hostzone Tecnologia LTDA,,Campina Grande,PB,,,,,data_center
+14140,UPIX EDGE SAO JOSE DOS CAMPOS,UPIX NETWORKS INTERNATIONAL LLC,"R. Euclídes Miragaia, 145",São José dos Campos,SP,-23.192051,-45.891168,https://www.upixnetworks.com/en/colocation/,0.0,data_center
+14156,PJM NET - IDC-CG,PJM Net,R. Maria Cândida da Silva,Campina Grande,PB,-7.270324,-35.92206,http://www.pjm.net.br,4.0,data_center
+14336,Scala Data Centers SPOAPA01,Scala Data Centers,"Av. Pernambuco, 1124",Porto Alegre,RS,-30.002768,-51.198149,https://scaladatacenters.com/en/data-centers-en/,8.0,data_center
+14338,PIX Hilan,Hilan Telecom Ltda,SCS QUADRA 7 BLOCO A ED. TORRE DO PATIO BRASIL,Brasília,DF,-15.796123,-47.891871,https://hilan.com.br/colocation/,6.0,ix_node
+14467,Viva Tecnologia Telecom,VIVA TECNOLOGIA TELECOMUNICACOES LTDA,"Rua Campinas, Shopping Linha Verde",Camaçari,BA,-12.772889,-38.192777,http://vivatecnologia.com.br,2.0,isp_or_network
+14597,MASTER DA WEB,MASTER DA WEB DATACENTER LTDA,Rua Pirapetinga 196,Belo Horizonte,MG,-19.940889,-43.924084,https://masterdaweb.com,1.0,isp_or_network
+14820,Scala Data Centers SGRUTB08,Scala Data Centers,"Av. Ceci, 1649 - Bloco 02",Barueri,SP,-23.497787,-46.816241,https://scaladatacenters.com/,0.0,data_center
+14821,Scala Data Centers SGRUTB12,Scala Data Centers,"Av. Ceci, 1649 - Bloco 05",Tamboré,SP,-23.497787,-46.816241,https://scaladatacenters.com/,0.0,data_center
+14845,Equinix SP5x - São Paulo,"Equinix, Inc.",,Santana de Parnaiba,SP,,,,,data_center
+14953,DC CORE IP TELECOM,IP Telecom,"Avenida Nossa Senhora de Fátima, 1260 Loja 2",Teresina,PI,-5.069206,-42.792438,http://www.grupoip.net.br,0.0,data_center
+15001,Dataweb Tramandaí - DCTRM01,Websul Telecom,"Av Fernandes Bastos, 2201",Tramandaí,RS,-29.997709,-50.149829,http://www.websul.com.br,1.0,isp_or_network
+15047,Equinix SP6 - São Paulo,"Equinix, Inc.","Av. Marcos Penteado de Ulhoa Rodrigues, 1229",Santana de Parnaiba,SP,-23.460369,-46.859912,https://www.equinix.com.br/data-centers/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp6,3.0,data_center
+15048,Equinix RJ3 - Rio de Janeiro,"Equinix, Inc.",,Sao Joao de Meriti,RJ,,,,,data_center
+15093,Odata DC SP02,ODATA S.A.,R José Blumer 150,Hortolandia,SP,-22.89953,-47.195261,http://www.odatacolocation.com,0.0,data_center
+15163,Vix Datacenter,CONECTJA TELECOMUNICACOES LTDA - ME,Rua Sergio Cardoso 75,Cariacica,ES,-20.336156,-40.390571,https://vixdatacenter.com.br,1.0,data_center
+15218,BR.Digital Foz do Iguaçu (FOZ1),BR.Digital,,Foz do Iguacu,PR,,,,,data_center
+15422,PIX-Setic,,,,,,,,,ix_node
+15423,PIX-Olá Telecom,,,,,,,,,ix_node
+15424,PIX-NBS Telecom,,,,,,,,,ix_node
+15433,Elea SPO2 - São Bernardo do Campo,Elea Data Centers,"Av. Marginal Direita Anchieta, 1241 - Jordanópolis, São Bernardo do Campo",São Bernardo do Campo,SP,-23.677319,-46.569368,https://www.eleadatacenters.com,0.0,data_center
+15488,SITELBRA DC SOFN BSA,SITELBRA TELECOMUNICAÇÕES LTDA,,Brasília,DF,,,,,data_center
+15494,PIX-Core3,,,,,,,,,ix_node
+15495,PIX-TuxNet,,,,,,,,,ix_node
+15496,BR.Digital Feira de Santana (FSA1),BR.Digital,,Feira De Santana,BA,,,,,data_center
+15542,BR.Digital Caruaru (CRU1),BR.Digital,"Av. Bom Pastor, 246 - Petrópolis",Caruaru,PE,-8.29971,-35.97465,https://br.digital/,2.0,data_center
+15543,1 Telecom Caruaru,,,,,,,,,isp_or_network
+15692,Cometa Internet,Maila Networks,R. Gomes de Freitas 340,Porto Alegre,RS,-30.0131,-51.143024,https://www.cometa.net.br,1.0,isp_or_network
+15772,Elea SPO3 - Tamboré,Elea Data Centers,"Al. Rio Negro, 530",Barueri,SP,-23.501359,-46.847323,http://www.eleadatacenters.com,0.0,data_center
+15825,Click IP Data Centers - Manaus,CLICKIP PROVEDORES DE ACESSO LTDA,"Rua Presidente João Batista Figueiredo, 15 - QD 15",Manaus,AM,-3.055564,-59.989801,https://www.clickip.com.br/,1.0,data_center
+15905,SP4,Entel S.A. - EntelNet,"DIRECCIÓN 1: Avenida Ceci, 1900, Barueri, 06460 120",São Paulo,SP,-23.493133,-46.810674,https://www.equinix.com/locations/americas-colocation/brazil-colocation/sao-paulo-data-centers/sp4/,0.0,tenant/network (Entel PoP)
+15908,Angola Cables,Angola Cables,Avenida Trajano de Medeiros 1851 – Praia do Futuro 60182-185,Fortaleza,CE,-3.735243,-38.4623,https://www.angolacables.co.ao,6.0,network (Angola Cables landing/PoP)
+16028,FIBRAREDE GESTAO E SERVICOS DE INFRAESTRUTURA,FibraRede Gestao e Serviços de Infraestrutura Ltda,"Rua do Paraíso, 595",São Paulo,SP,-23.574363,-46.637398,https://www.fibrarede.com.br,0.0,isp_or_network
+16079,PIX-Ultranet,,,,,,,,,ix_node
+16117,PIX-MP - Ministério Público do Estado de Roraima,,,,,,,,,ix_node
+16340,ClouDC - PAC1,Mais Internet,"Avenida dos Lagos, 41 - Pedra Branca",Palhoça,SC,-27.625711,-48.679549,http://www.cloudc.com.br,5.0,data_center
+16450,NEXUS RJ01,NEXUSLINK DATACENTER LTDA,"Estrada Adhemar Bebiano,1813 - Inhaúma",,RJ,-22.874394,-43.277288,https://nexusdatacenter.com.br/,4.0,data_center
+16516,PIX Amplitude,,,,,,,,,ix_node
+16574,Tecto TGIG2 (ex Arcos),Tecto Data Centers,"Rua do Lavradio, 71",Rio de Janeiro,RJ,-22.909135,-43.182802,http://www.tecto.com,1.0,data_center
+16578,Tecto TFOR3 (ex Mega Lobster),Tecto Data Centers,Av. Dioguinho & R. Francisco Montenegro,Fortaleza,CE,-3.75561,-38.447676,https://tecto.com/,2.0,data_center
+16589,PIX-3AX,,,,,,,,,ix_node
+16590,PIX-Samm-RAO,,,,,,,,,ix_node
+16592,PIX-Coderp,,,,,,,,,ix_node
+16750,PIX Everest Digital,,,,,,,,,ix_node
+16753,PIX-Samm Serra Dourada,,,,,,,,,ix_node
+16948,Ascenty SPO05 - São Paulo,Ascenty DataCenters e Telecom,,Osasco,SP,-23.49119,-46.777679,,,data_center
+16962,Data Center Santa Maria da Vitoria BA - AS269244,DEAN MURILO GONCALVES OLIVEIRA - ME,,Santa Maria da Vitória,BA,,,,,data_center
+17197,PATIO BRASIL - EDGE,EDGE TELECOM LTDA,,Brasilia,DF,-15.796107,-47.892013,,,network_pop
+17249,Takoda SP01,Takoda Data Centers,,São Paulo,SP,-23.650729,-46.720574,,,data_center
+17251,Takoda RJ01,Takoda Data Centers,,Rio de Janeiro,RJ,-22.983145,-43.431313,,,data_center
+17477,PIX-NICNET,,,,,,,,,ix_node
+17478,PIX-Client,,,,,,,,,ix_node
+17528,FALCAO NET DC Garanhuns (GUS),FALCAO NET PROVEDOR DE INTERNET LTDA,,Garanhuns,PE,-8.899114,-36.49112,,,data_center
+17529,FALCAO NET POP Garanhuns (BRD),,,,,,,,,network_pop
+17530,FALCAO NET POP Garanhuns (TREND),,,,,,,,,network_pop
+17531,FALCAO NET POP Jupi (JUI),,,,,,,,,network_pop
+17532,FALCAO NET POP Calçado (CDK),,,,,,,,,network_pop
+17533,FALCAO NET POP Iati (IKI),,,,,,,,,network_pop
+17534,FALCAO NET POP Arcoverde (ACV),,,,,,,,,network_pop
+17535,FALCAO NET POP Itaíba (IYB),,,,,,,,,network_pop
+17536,FALCAO NET POP Águas Belas (AGB),,,,,,,,,network_pop
+17537,FALCAO NET POP Caetés (CEK),,,,,,,,,network_pop
+17538,FALCAO NET POP Paranatama (PMK),,,,,,,,,network_pop
+17539,FALCAO NET POP Saloá (SLX),,,,,,,,,network_pop
+17540,FALCAO NET POP Buíque (BQU),,,,,,,,,network_pop
+17552,FALCAO NET POP Tupanatinga (TUP),,,,,,,,,network_pop
+17583,PIX-POP-AP,,,,,,,,,ix_node
+17584,PIX-Prodap,,,,,,,,,ix_node
+17660,BR.Digital Campo Grande (CPE1),BR.Digital,,Campo Grande,MS,-20.459741,-54.62644,,,data_center

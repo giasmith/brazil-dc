@@ -1,5 +1,87 @@
 # Brazil Sovereign Compute Nexus Pipeline
 
+> **Branch `hpc-agu-validation` (2026-12-03).** This branch adds the AGU26 national hydrology analysis (poster
+> GC33D-0415) and everything needed to validate it on UVA Rivanna. Start with the section below, then `CLAUDE.md`,
+> `HANDOFF.md`, `DATA_MANIFEST.md` and `FINDINGS_PROVENANCE.md`. The rest of this README (from "Last updated:
+> 2026-09-21") describes the earlier Ceará siting pipeline on `main` and is unchanged.
+
+## AGU26 hydrology on UVA Rivanna
+
+*Mapping the Water and Territorial Feasibility of Data-Center Expansion in Brazil* (AGU26 GC33D-0415, 9 Dec 2026):
+water stress at each data center's own river reach vs its basin (ANA, 2020/2040/2040 climate), groundwater trends
+(GRACE/GRACE-FO, GLDAS-2.2, 2003–2024), and ReData's 0.05 L/kWh water cap against reach low flow.
+
+### 1. Clone and set up (login node, once)
+
+```bash
+git clone --branch hpc-agu-validation https://github.com/giasmith/brazil-dc.git ~/brazil-dc
+cd ~/brazil-dc
+cp hpc/config.example.sh hpc/config.local.sh     # edit paths if you like; defaults use /scratch/$USER
+bash hpc/setup_env.sh                             # module load miniforge; conda env -> /scratch/$USER/envs/brazil-agu
+```
+
+### 2. Validate the poster findings (no network, no credentials, ~1 min)
+
+Batch (submit from the repo root):
+
+```bash
+sbatch -A <your_allocation> hpc/slurm/validate_agu.slurm
+cat slurm-agu-validate-<jobid>.out                # ends with the report path; expect 0 FAIL, 1 WARN
+```
+
+Or interactively:
+
+```bash
+module load miniforge && source activate /scratch/$USER/envs/brazil-agu
+export MPLBACKEND=Agg
+python analysis/national_hydrology_agu26/validate_agu_findings.py --run-dir /scratch/$USER/brazil-agu/runs/v1
+( cd agu26/poster && python -m pytest -q -p no:cacheprovider test_poster_kit.py )          # 33 tests
+```
+
+The validator re-runs `national_hydrology_figures.py` into the run folder and compares every headline number, both
+tables, the poster's hard-coded numbers and Table 1 against `analysis/national_hydrology_agu26/expected/`. It never
+writes into the analysis folder.
+
+### 3. Pipeline execution order
+
+| Order | Command | Needs |
+|---|---|---|
+| 0 | `scripts/pull_brazil_water.py` (QGIS console, `exec`) | QGIS, network → `clean_data/water/brazil_water.gpkg` |
+| 0 | `python scripts/update_dc_inventory_2026_12.py <root> <work> <out>` | territorial GeoPackage, PeeringDB table |
+| 1–5 | `python analysis/national_hydrology_agu26/pull_national_hydrology_qgis.py --out <dir> --steps sites,microbasins,grace,gldas,rasters,export` | GDAL, network, Earth Engine, the two GeoPackages |
+| 6 | `python analysis/national_hydrology_agu26/national_hydrology_figures.py --out <dir>` | committed inputs only |
+| 7 | `python analysis/national_hydrology_agu26/validate_agu_findings.py --run-dir <dir>` | committed inputs only |
+| 8 | `python -c "import sys; sys.path.insert(0,'agu26/poster'); import build_poster_hydro5 as b; b.build('<dir>/poster.pptx')"` | python-pptx |
+
+Steps 1–5 are done and committed; re-pull them only to check the inputs (`hpc/slurm/repull_*.slurm`).
+
+### 4. Configuration (environment variables; defaults reproduce the poster)
+
+| Variable | Default | Used by |
+|---|---|---|
+| `BRAZIL_REPO` | repo root (from the script's location) | pull scripts |
+| `AGU_PULL_OUT` | `analysis/national_hydrology_agu26/` | pull script (pass `--out` for re-pulls) |
+| `BRAZIL_WATER_GPKG` | `clean_data/water/brazil_water.gpkg` | pull script |
+| `BRAZIL_TERRITORIAL_GPKG` | `clean_data/brazil_territorial_layers.gpkg` | pull script |
+| `AGU_MICROBASIN_SRC` | ANA's GeoPackage via `/vsicurl/` | pull script, step `microbasins` |
+| `EE_PROJECT` | `studied-union-325415` | pull script, Earth Engine steps |
+| `BRAZIL_WATER_DL` | `/tmp/brazil_water_dl` | `scripts/pull_brazil_water.py` |
+
+`national_hydrology_figures.py` options: `--inputs`, `--out`, `--inventory`, `--near-max` (sensitivity only; default
+0.005°). Environments: `environment/agu-analysis.yml` (analysis, validation, poster), `environment/agu-pull.yml`
+(GDAL + earthengine-api), versions actually used in `environment/VERSIONS_RECORDED.md`.
+
+### 5. Slurm scripts (`hpc/slurm/`)
+
+| Script | What | Resources |
+|---|---|---|
+| `validate_agu.slurm` | validator + poster tests + poster rebuild into the run folder | 1 core, 8 GB, 30 min |
+| `near_max_sensitivity.slurm` | array of 6 NEAR_MAX values; summarise with `hpc/summarize_sensitivity.py` | 6 × (1 core, 6 GB, 20 min) |
+| `repull_microbasins.slurm` | independent re-read of ANA's catchment balance at 164 sites, diffed against the committed JSON | 1 core, 4 h, outbound HTTPS |
+| `repull_earth_engine.slurm` | independent GRACE/GLDAS re-pull | 1 core, 3 h, Earth Engine credentials (Gia's, set up interactively) |
+
+---
+
 Last updated: 2026-09-21
 
 This repository is now a geospatial energy, data-center, and socio-ecological siting pipeline for Brazil. It started as a cleaned Global Energy Monitor style energy dataset, but the recent work expanded it into a reproducible research stack for the **Sovereign Compute Nexus** framework: a policy-aware digital twin that tests where hyperscale data-center infrastructure can be sited without violating power-grid, water, land-cover, protected-land, or indigenous-territory constraints.
