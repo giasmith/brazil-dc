@@ -206,13 +206,20 @@ moves 148–152 and the share ≥ 30 % stays 63–64 %; at 0.02° (the search ra
 6. Inventory: verify the 31 "as recorded (unverified)" coordinates and the 13 possible double counts.
 7. ReData: which MW figure does the law's WUE apply to, and should the cap be compared with Q95 or with Q95 − demand?
 
-## AGU poster status (draft 5, 2026-12-03)
+## AGU poster status (draft 6, 2026-12-03 evening)
 
-`agu26/poster/GC33D-0415_poster_draft5_44x36.pptx` (44 × 36 in), built by `build_poster_hydro5.py`; preview PDF beside
-it (LibreOffice render, substitutes the font). 33/33 kit tests pass; preflight fails only on the email TODO.
-Open before printing at UVA (after Friday 4 Dec): (1) contact email; (2) check the JHU affiliation text against the AGU
-program and whether Peter Beling stays under UVA; (3) the QR points to the 17 Sep map-explorer build: refresh or
-retarget; (4) Duke may prefer an official blue logo file; (5) export the print PDF from PowerPoint.
+`agu26/poster/GC33D-0415_poster_draft6_44x36.pptx` (44 × 36 in), built by `build_poster_hydro5.py` (the builder keeps its
+name; it now writes draft 6); `GC33D-0415_poster_draft6_preview.pdf` beside it (LibreOffice render, substitutes the
+font). Draft 5 files are kept unchanged. **Preflight: 0 FAIL, 0 WARN**; 33/33 kit tests pass.
+- Contact email filled: nqj5zk@virginia.edu.
+- QR now points to https://github.com/giasmith/brazil-dc (main holds the AGU analysis after PR #1); label "Code, data &
+  methods: scan the code". `figs/qr_explorer.png` (map explorer) is kept: swap `QR_IMAGE, QR_LABEL` back if the
+  explorer is rebuilt with the 235-row inventory (it still shows the 17 Sep build, 110 sites).
+- Affiliations confirmed by Gia: Venkataraman Lakshmi = Johns Hopkins; Kathryn A. Geoffroy = Duke; J. (Jess) Reia =
+  UVA School of Data Science.
+- Validated on Rivanna (job 23867060): 0 FAIL / 1 WARN (reservoir reaches, explained) / 5 INFO.
+Left before printing at UVA (after Friday 4 Dec): export the print PDF from PowerPoint; optional limits-box line on
+ANA's 1:1,000,000 scale; Duke may prefer an official blue logo file.
 
 ## Second study on this branch: the incentive–feasibility framework (`analysis/incentive_feasibility/`)
 
