@@ -196,8 +196,17 @@ def catchment_join(cells: gpd.GeoDataFrame, layer: gpd.GeoDataFrame, prefix: str
             out[col] = pd.to_numeric(out[col], errors="coerce")
     if q in out and b in out:
         out[f"{prefix}_class"] = [ana_class(x, y) for x, y in zip(out[q], out[b])]
-        out[f"{prefix}_high_plus"] = out[f"{prefix}_class"].map(
-            lambda k: None if k is None else k in ("High", "Very high", "Critical"))
+        out[f"{prefix}_high_plus"] = pd.array([None if k is None or pd.isna(k) else k in ("High", "Very high", "Critical")
+                                               for k in out[f"{prefix}_class"]], dtype="boolean")
+    c = f"{prefix}_classe"
+    if c in out:
+        # ANA's own label, kept as a flag (Gia, 2026-12-04): ANA stores Q95 = 5e-5 (not 0) on intermittent catchments,
+        # so the class stays Critical under the AGU rule; this flag lets later phases filter or down-weight them.
+        lab = out[c].map(lambda v: None if v is None or pd.isna(v) else str(v).strip().lower())   # values end in '\n'
+        out[c] = lab
+        # explicit object array: Series.map on a string dtype turns a missing label into False, not NULL
+        out[f"{prefix}_ana_intermittent"] = pd.array([None if v is None or pd.isna(v) else v == "intermitente"
+                                                      for v in lab], dtype="boolean")
     return out
 
 

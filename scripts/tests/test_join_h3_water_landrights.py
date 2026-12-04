@@ -46,7 +46,7 @@ def world():
     cat = box(LON - 0.2, LAT - 0.2, coast - 0.003, LAT)
     cat2 = box(LON - 0.2, LAT, coast - 0.003, LAT + 0.2)
     gpd.GeoDataFrame({"cotrecho": [10, 20], "disp_q95": [1.0, 0.5], "dem_acm": [0.01, 2.0],
-                      "bal_perc": [1.0, np.nan], "classe": ["baixo", "critico"]},
+                      "bal_perc": [1.0, np.nan], "classe": ["baixo\n", "intermitente\n"]},
                      geometry=[cat, cat2], crs="EPSG:4674").to_file(water, layer="surface_water_balance_microbasin_2020_ceara")
     terr = d / "territorial.gpkg"
     gpd.GeoDataFrame({"source_layer": ["municipalities", "municipalities"], "code_muni": [2304400.0, 2312403.0],
@@ -126,3 +126,13 @@ def test_refuses_to_overwrite_baseline(tmp_path):
     r = subprocess.run([sys.executable, str(HERE.parent / "join_h3_water_landrights.py"),
                         "--out", str(tmp_path / "phase1_h3_baseline.csv")], capture_output=True, text=True)
     assert r.returncode != 0 and "overwrite" in r.stderr
+
+
+def test_ana_intermittent_flag(world):
+    o = world["out"]
+    assert (o.loc[o.mb_2020_cotrecho.eq(20), "mb_2020_ana_intermittent"] == True).all()   # noqa: E712
+    assert (o.loc[o.mb_2020_cotrecho.eq(10), "mb_2020_ana_intermittent"] == False).all()  # noqa: E712
+    assert set(o["mb_2020_classe"].dropna()) <= {"baixo", "intermitente"}                  # trailing newline stripped
+    assert o.loc[o.mb_2020_status.eq("offshore"), "mb_2020_ana_intermittent"].isna().all()
+    # no class -> high_plus must be NULL, not False (pandas .map turned it into False before 2026-12-04)
+    assert o.loc[o.mb_2020_class.isna(), "mb_2020_high_plus"].isna().all()
