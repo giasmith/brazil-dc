@@ -194,3 +194,36 @@ The framework's settings are provisional (folder README, "Provisional choices");
 - Save a clean validation report (0 FAIL) as `analysis/national_hydrology_agu26/validation/2026-12-03_rivanna_<jobid>_report.md`
   and commit it; a report from a run that died early is not worth keeping. `git pull` before committing.
 
+
+## 11. Roles and experiments for Rivanna (added 2026-12-03 evening, scientific lead)
+
+Roles (Gia, 2026-12-03): the **scientific lead** (Claude on Gia's desktop) owns methodology, literature, legal and policy
+verification, Earth Engine data, manuscripts and the AGU poster, on this branch (`hpc-agu-validation`). The **Rivanna
+instance** implements and runs approved experiments on `rivanna-experiments`. Neither modifies the other's branch or
+`main`. Nothing is pushed without Gia's approval; Rivanna has no GitHub credentials, so Gia pushes from a normal SSH
+terminal.
+
+What Rivanna does next, in order:
+1. **Preserve the baseline of record** (no compute): copy `/scratch/nqj5zk/brazil-agu/runs/framework_23868529/` (the
+   50 sweep CSVs, `configs.csv`, `summary_by_config.csv`, `summary_by_setting.csv`, `cv_by_config.csv`,
+   `baseline_cells.parquet`, `baseline_robust_top_decile.png`, `REPORT.md`, the Slurm logs of 23868529 and 23868530) to
+   persistent storage, record SHA-256 of every file, and commit the small files to `rivanna-experiments` under
+   `results/framework_23868529/`. Never overwrite them.
+2. Read `experiments/specifications/` (README first). Implement **E01** (main sweep without the +30 % nudge) and **E02**
+   (cross-validation correction) together; run the validation tests in E02 §7 on a login node only if they take
+   seconds, otherwise as a short Slurm job.
+3. Show Gia the implementation diff and the SU estimate (`rivanna-su-estimator`, expected and maximum) for E01+E02, and
+   wait for explicit approval before `sbatch`.
+4. After E02's results pass validation and Gia approves: **E03** (internet-exchange and substation ablations), same
+   procedure.
+5. For each finished experiment: results tables, figures, diagnostics, configuration and seeds, git commit and input
+   SHA-256, Slurm job IDs and actual SU, a short results report, limits and open issues; before vs after for anything
+   that replaces a baseline number.
+
+Known problems the specs fix (found in the lead's audit, 2026-12-03; code by the lead): R's weight selection
+degenerates to draw 0 when most training facilities are excluded (`run_sweep.py` line 165); 8 of 32 folds have a
+training facility within 50 km of a test facility; 164 facilities in 92 cells are counted as independent; the +30 %
+nudge is not statutory. Not yet specified (needs the lead's legal and data work first): the legal-category re-run
+(prohibition / consultation / licensing trigger / precaution / unassessed; includes the Portaria 60 regional split,
+10 km in the Legal Amazon and 8 km elsewhere, which `run_sweep.py` lines 57 and 115–116 apply nationwide as strictness
+levels), the unassessed share, weight-draw convergence, and the statutory region table for E01's supplement.
