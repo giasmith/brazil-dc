@@ -25,7 +25,7 @@ from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, DEMI, GREY, M, 
                             W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, todo)
 from build_poster_draft import caption, figure, numbered, table_auto  # noqa: E402
 
-OUT = HERE / "GC33D-0415_poster_draft7_44x36.pptx"
+OUT = HERE / "GC33D-0415_poster_draft8_44x36.pptx"
 EMAIL = "nqj5zk@virginia.edu"
 # QR target (Gia, 2026-12-03): the GitHub repo, whose main branch holds the full AGU analysis. The map explorer
 # (figs/qr_explorer.png, giasmith.github.io/brazil-dc/map_explorer/) still shows the 17 Sep inventory (110 sites),
@@ -101,8 +101,9 @@ def build(out=OUT):
     # ---- left: abstract, methods, ReData cap, limits ---------------------------------
     h1(L, "Abstract", rule=False)
     h3(L, "The Context")
-    body(L, ["Brazil's ReData law (2026) ties data-center tax relief to clean power and a water cap. "
-             f"We list {INV_ROWS} sites, 58 % in the Southeast."])
+    body(L, ["Brazil's ReData law (2026) ties data-center tax relief to renewable or low-emission electricity and a "
+             "water cap. "
+             f"We list {INV_ROWS} sites, 58\u00a0% in the Southeast."])   # no-break space keeps "58 %" on one line
     h3(L, "The Challenge")
     body(L, ["Basin statistics can hide stress at a site's reach."])
     h3(L, "The Objective")
@@ -143,8 +144,8 @@ def build(out=OUT):
     lb = BODY_BOTTOM - LOGO_BAND
     C1 = Stack(s, XC, SIDE, "Centre lower left", top=y, bottom=lb - 0.3)
     C2 = Stack(s, XC + CENTRE - SIDE, SIDE, "Centre lower right", top=y, bottom=lb - 0.3)
-    figure(C1, FIGS / "fig_nat_reach_vs_basin.png", gap=0.0)
-    caption(C1, "Figure 3.", f"Basin's typical reach vs. the reach at the {COVERED} mapped sites (colours: Fig. 1). "
+    figure(C1, FIGS / "fig_nat_reach_vs_basin_v2.png", gap=0.0)   # draft 8 labels; draft 7 used fig_nat_reach_vs_basin.png
+    caption(C1, "Figure 3.", f"Basin modal stress class vs. site-associated reach, {COVERED} sites (colours: Fig. 1). "
                              f"Match tolerances of 0–{NEAR_KM} km give {NEAR_SHARE_RANGE[0]}–{NEAR_SHARE_RANGE[1]} % at ≥ 30 % "
                              f"(2020); {INSIDE_SITES} of {COVERED} keep their reach.")
     h2(C2, "Table 1. Basins with the most sites")
@@ -155,8 +156,8 @@ def build(out=OUT):
     foot_h = 2.6
     R.bottom = BODY_BOTTOM - foot_h - 0.25
     h1(R, "Findings", rule=False)
-    numbered(R, 1, f"Basin averages hide stress: {LOW_BASIN_HIGHPLUS_2020} of {LOW_BASIN} sites in basins whose typical "
-                   "reach is Low map to reaches at ≥ 30 % of Q95. On ANA's classes (no 30 % cutoff), "
+    numbered(R, 1, f"Basin averages hide stress: {LOW_BASIN_HIGHPLUS_2020} of {LOW_BASIN} sites in basins whose modal "
+                   "class is Low map to reaches at ≥ 30 % of Q95. On ANA's classes (no 30 % cutoff), "
                    f"{CLASS_HIGHER} of {CLASS_RANKED} ({CLASS_PCT} %) sit above their basin's class, none below.")
     numbered(R, 2, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are on reaches at ≥ 30 % of Q95 in 2020, "
                    f"{HIGHPLUS['2040mc']} under the 2040 climate scenario; {WORSEN_2040MC} worsen, none improve.")
@@ -195,7 +196,7 @@ def build(out=OUT):
         x += w + gap
 
     s.notes_slide.notes_text_frame.text = (
-        "DRAFT 7 final (2026-12-03 evening; changelog agu26/poster/CHANGELOG_draft7.md): draft 6 + robustness checks, mapped-reach wording, ANA NT 75/2020 and scale citations (methods 2 and 4, findings 1-3, Figures 1, 3-5 captions, limits; numbers from robustness_checks.py and the near_max sensitivity table). Draft 6: draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
+        "DRAFT 8 (2026-12-03 evening; changelog agu26/poster/CHANGELOG_draft8.md): draft 7 + 'renewable or low-emission electricity' (Law 15.504/2026) and Figure 3 relabelled (site-associated reach, basin modal stress class). DRAFT 7: draft 6 + robustness checks, mapped-reach wording, ANA NT 75/2020 and scale citations (methods 2 and 4, findings 1-3, Figures 1, 3-5 captions, limits; numbers from robustness_checks.py and the near_max sensitivity table). Draft 6: draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
         "analysis/national_hydrology_agu26/dc_sites_hydrology.csv, ugrh_hydrology_trends.csv. "
         "The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
     prs.save(out)

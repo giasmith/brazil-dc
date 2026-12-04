@@ -143,8 +143,10 @@ TXT = {"Very high": "white", "Critical": "white"}
 STEP = 1.45
 fig, ax = plt.subplots(figsize=(9.9, 5.4))
 fig.subplots_adjust(left=0.035, right=0.955, top=0.985, bottom=0.235)
-bars = [("Basin's typical reach, 2020", cov.basin_2020), ("Site's own reach, 2020", cov.reach_2020),
-        ("Own reach, 2040", cov.reach_2040), ("Own reach, 2040 climate", cov.reach_2040mc)]
+# Labels (Gia, 2026-12-03, poster draft 8): "site-associated reach" (the catchment the site falls in, not a confirmed
+# water source) and "basin modal stress class" (ANA's dsclasse, the class with the largest share of the basin's network).
+bars = [("Basin modal stress class, 2020", cov.basin_2020), ("Site-associated reach, 2020", cov.reach_2020),
+        ("Site-associated reach, 2040", cov.reach_2040), ("Site-associated reach, 2040 climate", cov.reach_2040mc)]
 for i, (lab, ser) in enumerate(bars):
     y, left = (len(bars) - 1 - i) * STEP, 0
     counts = ser.value_counts()

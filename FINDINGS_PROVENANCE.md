@@ -1,6 +1,6 @@
 # Findings provenance: every poster figure, table and number → the script and key that make it
 
-Poster: `agu26/poster/GC33D-0415_poster_draft7_44x36.pptx` (drafts 5 and 6 kept), built by `agu26/poster/build_poster_hydro5.py`.
+Poster: `agu26/poster/GC33D-0415_poster_draft8_44x36.pptx` (drafts 5, 6 and 7 kept; draft 8 embeds `figs/fig_nat_reach_vs_basin_v2.png`), built by `agu26/poster/build_poster_hydro5.py`.
 Analysis folder: `analysis/national_hydrology_agu26/` (`A/` below). "Key" = path in `A/headline_numbers.json`,
 written by `A/national_hydrology_figures.py` (section "headline numbers") and checked by `A/validate_agu_findings.py`
 against `A/expected/headline_numbers.json` and against the constants in `build_poster_hydro5.py`.
@@ -11,7 +11,7 @@ against `A/expected/headline_numbers.json` and against the constants in `build_p
 |---|---|---|---|---|
 | Figure 1: surface-water stress, 2040 climate; (a) Brazil, (b) SP–Campinas–Rio corridor | `A/fig_nat_surface_map_ab.png` (10.1 × 17.2 in, 400 ppi) | `national_hydrology_figures.py` → `make_map(..., draw_surface, ...)` | `ugrh_balance_gw.geojson` (shares), `dc_sites_hydrology` reach classes (2040mc), `states.geojson` | grey = `share_high_plus_2040mc`; dots = `reach_2040mc`; white = Not covered; × = city only |
 | Figure 2: groundwater storage trend 2003–2024 | `A/fig_nat_groundwater_map_ab.png` | same → `make_map(..., draw_gw, ...)` | `gldas_gws_trend_2003_2024.tif` | caption numbers: `groundwater.pixel_decline_share`, `groundwater.pixel_median_mm_yr` |
-| Figure 3: basin's typical reach vs site's own reach | `A/fig_nat_reach_vs_basin.png` (9.9 in) | same, "figures" section, first plot | `cov.basin_2020`, `cov.reach_{2020,2040,2040mc}` | bar totals = `sites.covered`; segments = `surface.class_counts` |
+| Figure 3: basin modal stress class vs site-associated reach (labels since draft 8; drafts 5–7: "basin's typical reach" / "site's own reach") | `A/fig_nat_reach_vs_basin.png` (9.9 in) | same, "figures" section, first plot | `cov.basin_2020`, `cov.reach_{2020,2040,2040mc}` | bar totals = `sites.covered`; segments = `surface.class_counts` |
 | Figure 4: storage anomalies, six basins | `A/fig_nat_gw_timeseries.png` (9.9 in) | same, "Figure 4" section (`anom`) | `grace_tws_ugrh_monthly.csv`, `gldas_clsm_gws_ugrh_monthly.csv` | panel trends = `table1[].gws_trend_mm_yr ± gws_2se`; counts in brackets = sites per basin |
 | Figure 5: ReData cap vs reach Q95 | `A/fig_nat_redata_cap.png` (9.9 in) | same, "Figure 5" section | `dc_sites_microbasin_raw.json` (2020 Q95, demand), MW from the inventory | `redata.*`; jitter seed 7 |
 | QR code | `agu26/poster/figs/qr_explorer.png` | `agu26/poster/poster_tools.py` (`make_qr`) | URL `giasmith.github.io/brazil-dc/map_explorer/` | points to the 17 Sep build |
