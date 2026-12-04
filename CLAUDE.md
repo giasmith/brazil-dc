@@ -213,7 +213,13 @@ poster's AR(1) test is the strictest of these.
 6. Inventory: verify the 31 "as recorded (unverified)" coordinates and the 13 possible double counts.
 7. ReData: which MW figure does the law's WUE apply to, and should the cap be compared with Q95 or with Q95 − demand?
 
-## AGU poster status (draft 8, 2026-12-03 evening)
+## AGU poster status (draft 9, 2026-12-03 evening)
+
+**Draft 9** = draft 8 + readability (Gia, 19:16): key-finding box at the top of Findings (94.7 % = 124 of 131; 68 of 123
+below), findings renumbered 1–3, plain-language glosses (reach, Q95, GRACE), presenter notes in the speaker notes.
+Numbers unchanged; drafts 5–8 kept. `agu26/poster/CHANGELOG_draft9.md`. Preflight 0 FAIL / 0 WARN; validator 0 FAIL.
+
+Draft 8 (kept as built):
 
 **Draft 8** = draft 7 + two approved corrections (Gia, 19:05): "renewable or low-emission electricity" for "clean power"
 (Law 15.504/2026) and Figure 3 relabelled "Basin modal stress class" / "Site-associated reach" (Finding 1: "modal class").

@@ -1,6 +1,6 @@
 # Findings provenance: every poster figure, table and number → the script and key that make it
 
-Poster: `agu26/poster/GC33D-0415_poster_draft8_44x36.pptx` (drafts 5, 6 and 7 kept; draft 8 embeds `figs/fig_nat_reach_vs_basin_v2.png`), built by `agu26/poster/build_poster_hydro5.py`.
+Poster: `agu26/poster/GC33D-0415_poster_draft9_44x36.pptx` (drafts 5–8 kept; drafts 8–9 embed `figs/fig_nat_reach_vs_basin_v2.png`). Draft 9 moved finding 1 into a key-finding box (94.7 %, 124 of 131; 68 of 123) and renumbered findings 2–4 as 1–3; the rows below use draft-7 numbering, built by `agu26/poster/build_poster_hydro5.py`.
 Analysis folder: `analysis/national_hydrology_agu26/` (`A/` below). "Key" = path in `A/headline_numbers.json`,
 written by `A/national_hydrology_figures.py` (section "headline numbers") and checked by `A/validate_agu_findings.py`
 against `A/expected/headline_numbers.json` and against the constants in `build_poster_hydro5.py`.

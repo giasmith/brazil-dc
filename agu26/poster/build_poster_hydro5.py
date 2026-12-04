@@ -21,11 +21,11 @@ from pptx import Presentation  # noqa: E402
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
 from pptx.util import Inches  # noqa: E402
 
-from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, DEMI, GREY, M, NAVY, ORANGE, PT, SLOT, WHITE,  # noqa: E402
-                            W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, todo)
+from build_template import (BAND_H, BODY_BOTTOM, BODY_TOP, BOOK, BRICK, DEMI, GREY, M, NAVY, ORANGE, PEACH, PT, SLOT,  # noqa: E402
+                            WHITE, W, H, Stack, add_box, add_text, body, h1, h2, h3, picture, text_h, todo)
 from build_poster_draft import caption, figure, numbered, table_auto  # noqa: E402
 
-OUT = HERE / "GC33D-0415_poster_draft8_44x36.pptx"
+OUT = HERE / "GC33D-0415_poster_draft9_44x36.pptx"
 EMAIL = "nqj5zk@virginia.edu"
 # QR target (Gia, 2026-12-03): the GitHub repo, whose main branch holds the full AGU analysis. The map explorer
 # (figs/qr_explorer.png, giasmith.github.io/brazil-dc/map_explorer/) still shows the 17 Sep inventory (110 sites),
@@ -68,6 +68,27 @@ BASINS = [("Basin (city)", "Sites", "Reach ≥ 30 % Q95, 2040 clim.", "Groundwat
           ("Paranaíba (Brasília)", "13", "1 of 7", "−12.4 ± 4.3 *"),
           ("RS coast (Porto Alegre)", "12", "9 of 10", "−0.1 ± 4.1 †")]
 
+PRESENTER_NOTES = """PRESENTER NOTES (draft 9; not printed)
+
+10 SECONDS (anyone): "Brazil is offering tax breaks to attract data centers. I'm asking whether the rivers and groundwater where they sit are already under stress."
+
+30 SECONDS (any scientist): "Brazil's ReData law gives data centers tax relief if they use renewable or low-emission electricity and stay under a water-efficiency cap. Water statistics for a whole basin can hide stress on the particular river stretch at a site. I matched 149 mapped data-center sites to ANA's river stretches and compared each with its basin, now, in 2040 and under a 2040 climate scenario, plus 22 years of satellite groundwater change."
+
+2 MINUTES (technical): (1) Inventory: 235 records, 231 placed, 149 matched to an ANA catchment. (2) Surface water: ANA's balance = demand / Q95 per stretch; classes Low to Critical; 94 of 149 sites at >= 30 % of Q95 in 2020, 102 in 2040 climate; 22 worsen, none improve. (3) Basin vs stretch: 124 of 131 sites sit on a stretch in a higher class than the basin's modal class, none lower. (4) Groundwater: GRACE and GLDAS-2.2 trends 2003-2024; storage fell beyond 2 SE beneath 47 sites, steepest near Brasilia; holds under other error models and windows. (5) Policy: the 0.05 L/kWh cap is tiny next to most rivers (median 0.08 % of Q95), but 17 of 58 sites sit on stretches already past low flow. (6) Checks: reproduced on UVA's Rivanna; matching tolerance 0-2 km keeps 63-65 %.
+
+ANALOGY: "If someone tells you your whole county has plenty of water, that doesn't mean the creek behind your house does. Basin averages are the county; the river stretch at a data center is the creek."
+
+SAY ALOUD (limits): The mapped stretch is where a site sits, not a confirmed water source; utilities may import water. ANA advises against local use of its 1:1,000,000 balance, so treat stretch values as indicative. GLDAS has no pumping, so declines are not attributed to any user. The 94.7 % is large partly because a basin's modal class is set by many small headwater streams; that is the point: basin summaries are what siting decisions read.
+
+PLAIN WORDS: Q95 = the low flow a river exceeds 95 % of the time. Reach = one stretch of river. Basin modal stress class = the most common stress class across a basin's rivers. GRACE = satellites that weigh changes in water through gravity. GLDAS = a land-surface model that estimates water storage. ReData = Brazil's 2026 tax regime for data centers (Law 15.504).
+
+OPENERS: "Would you like the quick version?" / "Do you work more on surface water or groundwater?" / "Have you looked at data-center water use before?"
+
+WHAT TO STRESS: hydrologist: basin vs stretch, Q95, reservoir reaches (ANA NT 75/2020). Climate scientist: 2040 climate scenario, groundwater trends. Data scientist: matching, robustness, reproducibility. Policy: ReData's cap and what the law does not cover. Public: AI infrastructure meets local water.
+
+AT THE BOARD: stand beside the poster, not in front of the findings; give people a few seconds to read; point to the figures instead of reading text; ask about their background; when you don't know, say so and offer to follow up.
+"""
+
 
 def title_band(s):
     add_box(s, 0, 0, W, BAND_H, fill=NAVY)
@@ -91,6 +112,22 @@ def title_band(s):
     add_box(s, 0, H - 0.55, W, 0.55, fill=NAVY)
 
 
+def key_finding(st, number, side, below, num_w=3.3, num_pt=72, side_pt=24, pad=0.18):
+    """Draft 9: the poster's 10-foot message. A tinted box at the top of the Findings column: a large number with one
+    sentence beside it, and one line below. Text stays >= 24 pt."""
+    side_w, below_w = st.w - num_w - 2 * pad - 0.1, st.w - 2 * pad - 0.1
+    row_h = max(num_pt * 1.08 * 1.2 / 72, text_h(side, side_w, side_pt, pad=0.05, space_after=0))
+    below_h = text_h(below, below_w, PT["body"], pad=0.05, space_after=0)
+    h = pad + row_h + 0.08 + below_h + pad
+    y = st.take(h, 0.12)
+    add_box(st.s, st.x, y, st.w, h, fill=PEACH)
+    add_box(st.s, st.x, y, 0.12, h, fill=ORANGE)
+    x0 = st.x + pad + 0.1
+    add_text(st.s, x0, y + pad, num_w, row_h, number, num_pt, DEMI, BRICK, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    add_text(st.s, x0 + num_w, y + pad, side_w, row_h, side, side_pt, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    add_text(st.s, x0, y + pad + row_h + 0.08, below_w, below_h, below, PT["body"], space_after=0)
+
+
 def build(out=OUT):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
@@ -105,22 +142,22 @@ def build(out=OUT):
              "water cap. "
              f"We list {INV_ROWS} sites, 58\u00a0% in the Southeast."])   # no-break space keeps "58 %" on one line
     h3(L, "The Challenge")
-    body(L, ["Basin statistics can hide stress at a site's reach."])
+    body(L, ["Basin statistics can hide stress on the river stretch (reach) at a data-center site."])
     h3(L, "The Objective")
     body(L, ["Compare each site's mapped reach with its basin, now and in 2040, plus 22 years of groundwater change."])
     h1(L, "Data & Methods")
     numbered(L, 1, f"Sites: {PLACED} of {INV_ROWS} rows placed; {SITE_LEVEL} at facility level, "
                    f"{COVERED} inside ANA's catchments ({REACHES} reaches).")
-    numbered(L, 2, "Surface water: ANA's balance (demand ÷ Q95 low flow) per catchment and basin, 2020, 2040 and "
-                   "2040 climate; classes recomputed: Low < 5, Medium 5–30, High 30–70, Very high 70–100, "
-                   f"Critical > 100 %. On {RES_REACHES} reservoir reaches supply includes regulation (ANA 2020).")
-    numbered(L, 3, "Groundwater: GRACE/GRACE-FO mascons and GLDAS-2.2 with GRACE assimilation, 2003–2024. "
+    numbered(L, 2, "Surface water: ANA's balance, demand ÷ Q95 (flow exceeded 95 % of the time), per catchment "
+                   "and basin, 2020, 2040, 2040 climate; classes recomputed: Low < 5, Medium 5–30, High 30–70, "
+                   f"Very high 70–100, Critical > 100 %. Reservoir reaches ({RES_REACHES}) add regulation (ANA 2020).")
+    numbered(L, 3, "Groundwater: GRACE/GRACE-FO satellite gravity and GLDAS-2.2 (assimilates GRACE), 2003–2024. "
                    "Basin trends ± 2 SE, allowing for seasonality and autocorrelation.")
     numbered(L, 4, "Checks: numbers reproduced exactly (macOS, Rivanna); re-pulled ANA and GRACE data matched; "
                    "GLDAS only partly checked.")
     h1(L, "ReData's Water Cap")
-    body(L, [f"The law caps water use at 0.05 L per kWh, measured yearly: {CAP_LPS_100MW} L/s per 100 MW at full "
-             "load. It limits volume, not where the water comes from."])
+    body(L, [f"The cap is 0.05 L/kWh, measured yearly: {CAP_LPS_100MW} L/s per 100 MW at full load. "
+             "It limits volume, not source."])
     figure(L, FIGS / "fig_nat_redata_cap.png")
     caption(L, "Figure 5.", f"Cap water as a share of reach low flow, for the {CAP_SITES} mapped sites "
                             "with a published capacity (an upper bound).")
@@ -156,16 +193,17 @@ def build(out=OUT):
     foot_h = 2.6
     R.bottom = BODY_BOTTOM - foot_h - 0.25
     h1(R, "Findings", rule=False)
-    numbered(R, 1, f"Basin averages hide stress: {LOW_BASIN_HIGHPLUS_2020} of {LOW_BASIN} sites in basins whose modal "
-                   "class is Low map to reaches at ≥ 30 % of Q95. On ANA's classes (no 30 % cutoff), "
-                   f"{CLASS_HIGHER} of {CLASS_RANKED} ({CLASS_PCT} %) sit above their basin's class, none below.")
-    numbered(R, 2, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are on reaches at ≥ 30 % of Q95 in 2020, "
+    key_finding(R, f"{CLASS_PCT}\u00a0%",
+                f"of mapped sites ({CLASS_HIGHER} of {CLASS_RANKED}) sit on a river stretch more stressed than their "
+                "basin's modal class; none less.",
+                f"In basins whose modal class is Low, {LOW_BASIN_HIGHPLUS_2020} of {LOW_BASIN} sites sit on reaches at ≥ 30 % of Q95.")
+    numbered(R, 1, f"Stress grows: {HIGHPLUS['2020']} of {COVERED} sites are on reaches at ≥ 30 % of Q95 in 2020, "
                    f"{HIGHPLUS['2040mc']} under the 2040 climate scenario; {WORSEN_2040MC} worsen, none improve.")
-    numbered(R, 3, f"Groundwater fell beyond 2 SE beneath {GWS_SIG_SITES} sites, most steeply around Brasília "
+    numbered(R, 2, f"Groundwater fell beyond 2 SE beneath {GWS_SIG_SITES} sites, most steeply around Brasília "
                    f"(−12.4 ± 4.3 mm/yr), in all {GW_ROBUST_BASINS} basins under every estimator and window tested.")
-    numbered(R, 4, f"The cap is small next to most rivers (median {CAP_MEDIAN_PCT} % of Q95), but "
-                   f"{CAP_NO_HEADROOM} of {CAP_SITES} sites sit on reaches already past low flow, and on "
-                   f"{CAP_OVER_Q95} Ceará reaches the cap water alone exceeds it.")
+    numbered(R, 3, f"The cap is small beside most rivers (median {CAP_MEDIAN_PCT} % of Q95), but "
+                   f"{CAP_NO_HEADROOM} of {CAP_SITES} sites sit on reaches past low flow; on "
+                   f"{CAP_OVER_Q95} Ceará reaches the cap alone exceeds it.")
     h1(R, "Groundwater Through Time")
     figure(R, FIGS / "fig_nat_gw_timeseries.png")
     caption(R, "Figure 4.", "Anomalies vs 2004–2009, 12-month means, six basins with most sites (count). "
@@ -195,8 +233,8 @@ def build(out=OUT):
         picture(s, HERE / "assets" / f, x, lb + (LOGO_BAND - h) / 2, h=h)
         x += w + gap
 
-    s.notes_slide.notes_text_frame.text = (
-        "DRAFT 8 (2026-12-03 evening; changelog agu26/poster/CHANGELOG_draft8.md): draft 7 + 'renewable or low-emission electricity' (Law 15.504/2026) and Figure 3 relabelled (site-associated reach, basin modal stress class). DRAFT 7: draft 6 + robustness checks, mapped-reach wording, ANA NT 75/2020 and scale citations (methods 2 and 4, findings 1-3, Figures 1, 3-5 captions, limits; numbers from robustness_checks.py and the near_max sensitivity table). Draft 6: draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
+    s.notes_slide.notes_text_frame.text = PRESENTER_NOTES + "\n\nBUILD HISTORY\n" + (
+        "DRAFT 9 (2026-12-03 evening; changelog agu26/poster/CHANGELOG_draft9.md): draft 8 + readability (key-finding box with 94.7 %, plain-language glosses, findings renumbered). DRAFT 8: draft 7 + 'renewable or low-emission electricity' (Law 15.504/2026) and Figure 3 relabelled (site-associated reach, basin modal stress class). DRAFT 7: draft 6 + robustness checks, mapped-reach wording, ANA NT 75/2020 and scale citations (methods 2 and 4, findings 1-3, Figures 1, 3-5 captions, limits; numbers from robustness_checks.py and the near_max sensitivity table). Draft 6: draft 5 + email + QR to github.com/giasmith/brazil-dc. Draft 5: maps front and centre; affiliations and logos for UVA SDS, Duke CEE and JHU Whiting. Numbers as in draft 3: "
         "analysis/national_hydrology_agu26/dc_sites_hydrology.csv, ugrh_hydrology_trends.csv. "
         "The Duke logo was supplied in white and is recoloured to Duke Navy Blue (#012169).")
     prs.save(out)
