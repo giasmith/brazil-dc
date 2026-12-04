@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -20,8 +21,73 @@ OUT_DIR = SCN_DIR / "phase2_rs"
 BASELINE_GEOJSON = SCN_DIR / "phase1_h3_baseline.geojson"
 TERRITORIAL_GPKG = ROOT / "clean_data" / "brazil_territorial_layers.gpkg"
 LULC_LEGEND = ROOT / "clean_data" / "lulc_water" / "lulc_class_legend.csv"
-DEFAULT_SENTINEL_FEATURES = ROOT / "phase2_rs_features_for_solver.csv"
+# Colab-extracted Sentinel H3 table (the INPUT). It used to share its name with the Phase 2 OUTPUT
+# below, so copying it into phase2_rs/ under that name meant the first run overwrote it.
+DEFAULT_SENTINEL_FEATURES = OUT_DIR / "sentinel_h3_features_ceara_box_r8_20260101_20260401.csv"
+LEGACY_SENTINEL_FEATURES = ROOT / "phase2_rs_features_for_solver.csv"  # committed copy at the repo root
+SOLVER_FEATURES_CSV = OUT_DIR / "phase2_rs_features_for_solver.csv"  # Phase 2 OUTPUT read by Phase 3/4
 PROJECTED_CRS = "EPSG:3857"
+
+
+# Evidence levels (Gia's seven, plus the territorial boundary layers and AlphaEarth, which fit none of them).
+EV_ONS = "official ONS"
+EV_FACILITY = "OSM/PeeringDB facility proxy"
+EV_LULC = "LULC candidate"
+EV_LOCAL_RS = "local RS proxy"
+EV_SENTINEL = "Sentinel-extracted RS features"
+EV_TERRITORIAL = "official territorial boundary"
+EV_AEF = "AlphaEarth learned RS embedding"
+
+# Column -> evidence level(s). A column built from several sources lists all of them.
+COLUMN_EVIDENCE = {
+    "rs_lulc_vulnerability": [EV_LULC],
+    "rs_surface_water_sensitivity": [EV_LULC],
+    "rs_infrastructure_pressure": [EV_ONS, EV_FACILITY],
+    "rs_transmission_access_score": [EV_ONS],
+    "rs_nearby_renewable_score": [EV_ONS],
+    "rs_reconstruction_error_norm": [EV_LOCAL_RS],
+    "rs_edge_exposure": [EV_TERRITORIAL],
+    "boundary_fray_cell": [EV_TERRITORIAL],
+    "protected_fray_cell": [EV_TERRITORIAL],
+    "indigenous_fray_cell": [EV_TERRITORIAL],
+    "treatment_proxy_near_infrastructure_fray": [EV_TERRITORIAL, EV_ONS, EV_FACILITY],
+    "did_ready_status": [EV_TERRITORIAL, EV_ONS, EV_FACILITY],
+    "rs_aef_change_signal": [EV_AEF],
+}
+for _col in (
+    "rs_sentinel_ndvi", "rs_sentinel_ndwi", "rs_sentinel_vv", "rs_sentinel_vh",
+    "rs_sentinel_optical_stress", "rs_sentinel_water_signal", "rs_sentinel_sar_pressure",
+    "rs_sentinel_signal", "rs_sentinel_available",
+    "ndvi_s2_median", "ndwi_s2_median", "vv_s1_median", "vh_s1_median",
+):
+    COLUMN_EVIDENCE[_col] = [EV_SENTINEL]
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_sentinel_input(path: Path | None, force_proxy: bool) -> Path | None:
+    """Fail loudly instead of silently running the proxy-only model, and never read the file this script writes."""
+    if force_proxy:
+        return None
+    if path is None:
+        raise SystemExit("No Sentinel feature table given. Pass --sentinel-features PATH, or --force-proxy for a proxy-only run.")
+    if path.resolve() == SOLVER_FEATURES_CSV.resolve():
+        raise SystemExit(
+            f"--sentinel-features points at the Phase 2 output {SOLVER_FEATURES_CSV}, which this run overwrites. "
+            f"Copy the Colab table to {DEFAULT_SENTINEL_FEATURES} and pass that instead."
+        )
+    if not path.exists():
+        hint = ""
+        if path == DEFAULT_SENTINEL_FEATURES and LEGACY_SENTINEL_FEATURES.exists():
+            hint = f" The committed copy is at {LEGACY_SENTINEL_FEATURES}: cp it to {DEFAULT_SENTINEL_FEATURES}."
+        raise SystemExit(f"Sentinel feature table not found: {path}.{hint} Use --force-proxy for a proxy-only run.")
+    return path
 
 
 LULC_VULNERABILITY = {
@@ -249,7 +315,9 @@ def add_pca_autoencoder_proxy(gdf: gpd.GeoDataFrame, pca_components: int) -> tup
 
 
 def add_sentinel_features(gdf: gpd.GeoDataFrame, sentinel_features: Path | None) -> tuple[gpd.GeoDataFrame, dict]:
-    if sentinel_features is None or not sentinel_features.exists():
+    if sentinel_features is not None and not sentinel_features.exists():
+        raise SystemExit(f"Sentinel feature table not found: {sentinel_features}")
+    if sentinel_features is None:
         return gdf, {
             "enabled": False,
             "source": str(sentinel_features) if sentinel_features else None,
@@ -257,6 +325,8 @@ def add_sentinel_features(gdf: gpd.GeoDataFrame, sentinel_features: Path | None)
         }
 
     sentinel = pd.read_csv(sentinel_features)
+    source_rows = int(len(sentinel))
+    duplicate_ids = int(sentinel["h3_id"].duplicated().sum()) if "h3_id" in sentinel.columns else 0
     if "h3_id" not in sentinel.columns:
         raise SystemExit(f"Sentinel feature table is missing h3_id: {sentinel_features}")
 
@@ -312,6 +382,9 @@ def add_sentinel_features(gdf: gpd.GeoDataFrame, sentinel_features: Path | None)
     return gdf, {
         "enabled": True,
         "source": str(sentinel_features),
+        "sha256": sha256_of(sentinel_features),
+        "source_rows": source_rows,
+        "duplicate_h3_ids_dropped": duplicate_ids,
         "rows": int(len(sentinel)),
         "matched_h3_cells": int(gdf["rs_sentinel_available"].sum()),
         "unmatched_h3_cells": int((~gdf["rs_sentinel_available"]).sum()),
@@ -401,6 +474,7 @@ def check_rs_coverage(gdf: gpd.GeoDataFrame, sentinel_meta: dict, aef_meta: dict
 
 def add_degradation_probability(gdf: gpd.GeoDataFrame, use_sentinel: bool, aef_weight: float = 0.0) -> gpd.GeoDataFrame:
     gdf = gdf.copy()
+    w = 0.0
     water = pd.to_numeric(gdf["water_surface_share_proxy"], errors="coerce").fillna(0).clip(0, 1)
     proxy_p_deg = (
         0.32 * gdf["rs_edge_exposure"]
@@ -458,9 +532,17 @@ def add_degradation_probability(gdf: gpd.GeoDataFrame, use_sentinel: bool, aef_w
             "NDVI/NDWI/NBR/SAR tensors for publication-grade remote sensing."
         )
 
-    p_deg = p_deg.mask(gdf["protected_overlap"] | gdf["indigenous_overlap"], np.maximum(p_deg, 0.90))
+    territorial_floor = (gdf["protected_overlap"] | gdf["indigenous_overlap"]).astype(bool)
+    water_floor = (water >= 0.5) & ~territorial_floor
+    p_deg = p_deg.mask(territorial_floor, np.maximum(p_deg, 0.90))
     p_deg = p_deg.mask(water >= 0.5, np.maximum(p_deg, 0.85))
     gdf["p_deg_rs"] = p_deg.clip(0, 1)
+    gdf = add_p_deg_evidence(gdf, use_sentinel and "rs_sentinel_signal" in gdf.columns, w if use_sentinel and "rs_sentinel_signal" in gdf.columns else 0.0)
+    gdf["p_deg_rs_floor_applied"] = np.select(
+        [territorial_floor, water_floor],
+        ["protected_or_indigenous_overlap_min_0.90", "water_surface_share_ge_0.5_min_0.85"],
+        default="",
+    )
     gdf["treatment_proxy_near_infrastructure_fray"] = (
         gdf["boundary_fray_cell"]
         & (
@@ -475,6 +557,42 @@ def add_degradation_probability(gdf: gpd.GeoDataFrame, use_sentinel: bool, aef_w
         "control_or_nonedge_cell_needs_time_series_outcome",
     )
     return gdf
+
+
+def add_p_deg_evidence(gdf: gpd.GeoDataFrame, sentinel_scored: bool, aef_weight: float) -> gpd.GeoDataFrame:
+    """Tag each cell's p_deg_rs with its primary evidence level and every level that enters the score.
+
+    The input list is ordered by the term weights in add_degradation_probability(); no ranking of the
+    evidence levels themselves is implied.
+    """
+    gdf = gdf.copy()
+    proxy_inputs = [EV_TERRITORIAL, EV_LOCAL_RS, EV_LULC, EV_ONS, EV_FACILITY]  # 0.32 edge, 0.24 PCA, 0.19+0.08 LULC, 0.17 infra
+    sentinel_inputs = [EV_SENTINEL, EV_TERRITORIAL, EV_LULC, EV_ONS, EV_FACILITY, EV_LOCAL_RS]  # 0.54 S1/S2, 0.24 edge, 0.11 LULC, 0.08 infra, 0.03 PCA
+    if aef_weight > 0:
+        sentinel_inputs = sentinel_inputs + [EV_AEF]
+    if sentinel_scored:
+        available = gdf["rs_sentinel_available"].astype(bool)
+        gdf["p_deg_rs_evidence_level"] = np.where(available, EV_SENTINEL, EV_LOCAL_RS)
+        gdf["p_deg_rs_input_evidence_levels"] = np.where(available, "; ".join(sentinel_inputs), "; ".join(proxy_inputs))
+    else:
+        gdf["p_deg_rs_evidence_level"] = EV_LOCAL_RS
+        gdf["p_deg_rs_input_evidence_levels"] = "; ".join(proxy_inputs)
+    return gdf
+
+
+def evidence_manifest(columns: list[str]) -> dict:
+    return {
+        "note": (
+            "Evidence level of every column in phase2_rs_features_for_solver.csv. A column built from several "
+            "sources lists all of them. p_deg_rs is tagged per cell: see p_deg_rs_evidence_level and "
+            "p_deg_rs_input_evidence_levels. 'LULC candidate' applies until the MapBiomas collection replaces the "
+            "candidate raster in the Phase 1 baseline."
+        ),
+        "columns": {
+            col: COLUMN_EVIDENCE.get(col, ["per-cell: see p_deg_rs_evidence_level"] if col.startswith("p_deg_rs") else ["identifier / status"])
+            for col in columns
+        },
+    }
 
 
 def write_map(gdf: gpd.GeoDataFrame) -> str | None:
@@ -580,8 +698,9 @@ def write_outputs(gdf: gpd.GeoDataFrame, model_meta: dict, sentinel_meta: dict, 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     csv_path = OUT_DIR / "phase2_rs_edge_effects.csv"
     geojson_path = OUT_DIR / "phase2_rs_edge_effects.geojson"
-    solver_path = OUT_DIR / "phase2_rs_features_for_solver.csv"
+    solver_path = SOLVER_FEATURES_CSV
     summary_path = OUT_DIR / "phase2_rs_summary.json"
+    evidence_path = OUT_DIR / "phase2_rs_evidence_levels.json"
 
     gdf.to_file(geojson_path, driver="GeoJSON")
     gdf.drop(columns="geometry", errors="ignore").to_csv(csv_path, index=False)
@@ -589,6 +708,9 @@ def write_outputs(gdf: gpd.GeoDataFrame, model_meta: dict, sentinel_meta: dict, 
         "h3_id",
         "p_deg_rs",
         "p_deg_rs_source",
+        "p_deg_rs_evidence_level",
+        "p_deg_rs_input_evidence_levels",
+        "p_deg_rs_floor_applied",
         "phase2_status",
         "boundary_fray_cell",
         "protected_fray_cell",
@@ -621,6 +743,7 @@ def write_outputs(gdf: gpd.GeoDataFrame, model_meta: dict, sentinel_meta: dict, 
         if col in gdf.columns
     ]
     gdf[solver_cols].to_csv(solver_path, index=False)
+    evidence_path.write_text(json.dumps(evidence_manifest(solver_cols), ensure_ascii=False, indent=2))
     map_path = write_map(gdf)
 
     summary = {
@@ -639,6 +762,9 @@ def write_outputs(gdf: gpd.GeoDataFrame, model_meta: dict, sentinel_meta: dict, 
         "sentinel_matched_h3_cells": int(gdf["rs_sentinel_available"].sum()) if "rs_sentinel_available" in gdf.columns else 0,
         "mean_p_deg_rs": float(gdf["p_deg_rs"].mean()),
         "p95_p_deg_rs": float(gdf["p_deg_rs"].quantile(0.95)),
+        "p_deg_evidence_level_counts": {
+            str(key): int(value) for key, value in gdf["p_deg_rs_evidence_level"].value_counts(dropna=False).items()
+        },
         "p_deg_source_counts": {
             str(key): int(value) for key, value in gdf["p_deg_rs_source"].value_counts(dropna=False).items()
         },
@@ -655,6 +781,7 @@ def write_outputs(gdf: gpd.GeoDataFrame, model_meta: dict, sentinel_meta: dict, 
             "solver_features_csv": str(solver_path),
             "interactive_map": map_path,
             "summary_json": str(summary_path),
+            "evidence_levels_json": str(evidence_path),
         },
         "next_rs_upgrade": [
             "Add additional quarterly Sentinel-2 NDVI/NDWI/NBR composites as Drive exports finish.",
@@ -675,7 +802,10 @@ def parse_args() -> argparse.Namespace:
         "--sentinel-features",
         type=Path,
         default=DEFAULT_SENTINEL_FEATURES,
-        help="Optional H3-level Sentinel feature table extracted from GEE GeoTIFFs.",
+        help=(
+            "Colab-extracted H3 Sentinel feature table (input). Must exist unless --force-proxy; "
+            "must not be the Phase 2 output phase2_rs/phase2_rs_features_for_solver.csv."
+        ),
     )
     parser.add_argument(
         "--alphaearth-features",
@@ -710,7 +840,7 @@ def main() -> None:
     gdf = nearest_constraint_context(gdf)
     gdf = add_rs_feature_proxies(gdf, args.edge_decay_km)
     gdf, model_meta = add_pca_autoencoder_proxy(gdf, args.pca_components)
-    sentinel_path = None if args.force_proxy else args.sentinel_features
+    sentinel_path = resolve_sentinel_input(args.sentinel_features, args.force_proxy)
     gdf, sentinel_meta = add_sentinel_features(gdf, sentinel_path)
     gdf, aef_meta = add_alphaearth_features(gdf, None if args.force_proxy else args.alphaearth_features, args.aef_weight)
     sentinel_meta["alphaearth"] = aef_meta

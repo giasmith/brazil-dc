@@ -123,16 +123,18 @@ This is the probability-like degradation gradient used later as a hard or soft c
 Current local runner:
 
 ```bash
-python3 scripts/run_scn_phase2_rs.py
+python3 scripts/run_scn_phase2_rs.py --require-rs-coverage   # Sentinel input: phase2_rs/sentinel_h3_features_ceara_box_r8_20260101_20260401.csv
+python3 scripts/run_scn_phase2_rs.py --force-proxy             # proxy-only run
 ```
 
-This produces an auditable local proxy named `p_deg_rs` using H3 fray cells, MapBiomas LULC, water presence, protected/indigenous proximity, and infrastructure pressure. Because raw Sentinel tensors are not yet loaded, the script uses a PCA reconstruction-error proxy rather than the final convolutional autoencoder. The output is solver-ready, but should be described as a Phase 2 scaffold until Sentinel-1/2 time series are added.
+Without `--force-proxy` the script stops if the Sentinel table is missing. `--force-proxy` produces an auditable local proxy named `p_deg_rs` using H3 fray cells, MapBiomas LULC, water presence, protected/indigenous proximity, and infrastructure pressure. Because raw Sentinel tensors are not yet loaded, the script uses a PCA reconstruction-error proxy rather than the final convolutional autoencoder. The output is solver-ready, but should be described as a Phase 2 scaffold until Sentinel-1/2 time series are added.
 
 Default outputs:
 
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effects.csv`
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effects.geojson`
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_features_for_solver.csv`
+- `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_evidence_levels.json`
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effect_map.html`
 
 ### Seasonal Water Stress Forecast

@@ -98,7 +98,7 @@ AI-use disclosure: Claude Code assisted with implementation scaffolding, refacto
 | `gee/` | The Earth Engine Code Editor script for the Sentinel-1/2 exports. |
 | `docs/` | Phase 1 data manifest, SCN methodology note, the Phase 3 ReData policy corpus (Markdown + JSON), and the advisor progress memo. |
 | `map_explorer/` | A self-contained interactive map of every layer and all four phases. Open `map_explorer/index.html`, or serve the folder on GitHub Pages. |
-| `phase2_rs_features_for_solver.csv` | The Sentinel-derived H3 feature table produced in Colab and consumed by Phase 2. |
+| `phase2_rs_features_for_solver.csv` | The Sentinel-derived H3 feature table produced in Colab (Phase 2 **input**). Copy it to `clean_data/sovereign_compute_nexus/phase2_rs/sentinel_h3_features_ceara_box_r8_20260101_20260401.csv` before running Phase 2; the Phase 2 **output** in that folder has the same file name as this one. |
 
 Not tracked here, because it is large and fully reproducible: `clean_data/` and `data/`
 (rebuild with the scripts), `papers/` and `gov_docs/` (third-party PDFs, all cited in the
@@ -691,8 +691,15 @@ This phase proves the core data-engineering move: energy, water, LULC, topology,
 Script:
 
 ```bash
-python3 scripts/run_scn_phase2_rs.py --sentinel-features phase2_rs_features_for_solver.csv
+mkdir -p clean_data/sovereign_compute_nexus/phase2_rs
+cp phase2_rs_features_for_solver.csv \
+   clean_data/sovereign_compute_nexus/phase2_rs/sentinel_h3_features_ceara_box_r8_20260101_20260401.csv
+python3 scripts/run_scn_phase2_rs.py --require-rs-coverage
 ```
+
+The Colab table is the input and is landed under its own name, because the script writes its output to
+`phase2_rs/phase2_rs_features_for_solver.csv`; the script refuses an input path equal to that output, and stops if the
+input is missing instead of falling back to the proxy (use `--force-proxy` for a proxy-only run).
 
 Purpose:
 
@@ -743,7 +750,8 @@ Outputs:
 
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effects.csv`
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effects.geojson`
-- `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_features_for_solver.csv`
+- `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_features_for_solver.csv` (now with `p_deg_rs_evidence_level`, `p_deg_rs_input_evidence_levels`, `p_deg_rs_floor_applied`)
+- `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_evidence_levels.json` (evidence level of every solver column)
 - `clean_data/sovereign_compute_nexus/phase2_rs/phase2_rs_edge_effect_map.html`
 
 Findings:
@@ -775,7 +783,7 @@ python3 -m pip install h3 earthengine-api
 python3 scripts/request_alphaearth_h3_exports.py --dry-run                      # Ceará box, res 8, 2021-2024
 python3 scripts/request_alphaearth_h3_exports.py --ee-project studied-union-325415       # submit ~8 table tasks
 python3 scripts/ingest_alphaearth_h3.py --drive-dir "<Drive>/SCN_GEE_AlphaEarth"
-python3 scripts/run_scn_phase2_rs.py --sentinel-features phase2_rs_features_for_solver.csv \
+python3 scripts/run_scn_phase2_rs.py \
     --alphaearth-features clean_data/sovereign_compute_nexus/phase2_rs/alphaearth_h3_ceara_case_study_box_r8.parquet --aef-weight 0.25
 ```
 
@@ -972,7 +980,10 @@ python3 scripts/request_sentinel_gee_exports.py --dry-run
 python3 scripts/ingest_sentinel_drive_exports.py
 python3 scripts/build_phase1_h3_baseline.py
 python3 scripts/run_scn_mvp_pareto.py
-python3 scripts/run_scn_phase2_rs.py --sentinel-features phase2_rs_features_for_solver.csv
+mkdir -p clean_data/sovereign_compute_nexus/phase2_rs
+cp phase2_rs_features_for_solver.csv \
+   clean_data/sovereign_compute_nexus/phase2_rs/sentinel_h3_features_ceara_box_r8_20260101_20260401.csv
+python3 scripts/run_scn_phase2_rs.py --require-rs-coverage
 python3 scripts/run_scn_phase3_policy.py --policy-corpus docs/phase3_redata_policy_corpus.json
 python3 scripts/run_scn_phase4_optimization.py
 python3 scripts/build_hosting_bundle.py
