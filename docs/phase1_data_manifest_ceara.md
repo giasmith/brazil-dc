@@ -46,6 +46,27 @@ This anchor is only a starting point. Replace it with the exact project coordina
 | Sentinel-1 | SAR time series | Cloud-penetrating structural-change signals |
 | Sentinel-2 | Multispectral time series | NDVI/NDWI/NBR and edge degradation signals |
 
+## Water and Land-Rights Join (added 2026-12-04)
+
+`scripts/join_h3_water_landrights.py` joins these onto the H3 cells and writes a separate table,
+`clean_data/sovereign_compute_nexus/phase1_h3_water_landrights.csv` (+ `_summary.json` with null and status counts).
+The Phase 1 baseline is not modified, and `hard_exclusion` is unchanged: land-rights overlaps are flags for review.
+
+| Prefix | Layer | Source package | Join rule |
+|---|---|---|---|
+| `rhi`, `uph`, `ugrh_{2020,2040,2040mc}` | ANA regions, planning units, UGRH balance | `clean_data/water/brazil_water.gpkg` | majority area |
+| `mb_{2020,2040,2040mc}` | ANA catchment balance (Ceará) | same | majority area; else nearest catchment within 0.005° (AGU rule); class recomputed from `bal_perc` |
+| `ish_{2017,2035}` | ANA Water Security Index (Ceará) | same | majority area |
+| `waterbody` | ANA water bodies 2019 | same | covered share |
+| `gw_direct`, `gw_exploit`, `aquifer`, `hydrogeo`, `aqavail_*` | ANA groundwater availability, aquifers, domains | same | majority area |
+| `wells` | GWDBrazil SIAGAS wells (quality-controlled) | same | count in cell |
+| `quilombola` | INCRA quilombola areas | `clean_data/land_rights/land_rights.gpkg` (`scripts/pull_land_rights.py`) | majority area + covered share |
+| `isa` | ISA territories (licence to confirm before committing derived data) | same | majority area + covered share |
+| `muni`, `backhaul_*` | IBGE municipality; ANATEL backhaul by municipality | territorial gpkg; `clean_data/land_rights/anatel_backhaul.csv` | majority municipality, then 7-digit IBGE code (6-digit codes by prefix) |
+
+Every `<prefix>_status` is `matched`, `nearest`, `offshore` (cell outside the state, no polygon), `no_polygon` or
+`not_covered`. Unmatched cells are NULL, never 0. Shares are computed in ESRI:102033 (equal-area).
+
 ## Phase 1 Output Contract
 
 Primary table:
